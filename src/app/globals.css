@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================================
+   Vasanthan A. — Portfolio Design System Tokens
+   Terminal/CLI-inspired, dark-only, monospace-forward.
+   ========================================================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surface */
+  --color-bg-0: #080809;
+  --color-bg-1: #0e0e10;
+  --color-bg-2: #15151a;
+  --color-bg-3: #1d1d23;
+  --color-bg-code: #0b0b0d;
+
+  /* Foreground */
+  --color-fg-0: #f5f5f7;
+  --color-fg-1: #c7c7cf;
+  --color-fg-2: #8a8a94;
+  --color-fg-3: #5a5a63;
+  --color-fg-4: #3a3a42;
+
+  /* Borders */
+  --color-border-0: #1f1f25;
+  --color-border-1: #2a2a32;
+  --color-border-2: #3a3a44;
+
+  /* Accent (violet) */
+  --color-accent: #7c5cff;
+  --color-accent-hover: #9478ff;
+  --color-accent-dim: #5a3fd9;
+  --color-accent-glow: rgba(124, 92, 255, 0.18);
+
+  /* Semantic */
+  --color-ok: #5eead4;
+  --color-warn: #fbbf24;
+  --color-err: #f87171;
+  --color-info: #60a5fa;
+  --color-magenta: #e879f9;
+
+  /* Fonts */
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Type scale */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 44px;
+  --text-5xl: 60px;
+  --text-6xl: 80px;
+
+  /* Spacing (4px base) */
+  --spacing-s-1: 4px;
+  --spacing-s-2: 8px;
+  --spacing-s-3: 12px;
+  --spacing-s-4: 16px;
+  --spacing-s-5: 20px;
+  --spacing-s-6: 24px;
+  --spacing-s-8: 32px;
+  --spacing-s-10: 40px;
+  --spacing-s-12: 48px;
+  --spacing-s-16: 64px;
+  --spacing-s-20: 80px;
+  --spacing-s-24: 96px;
+  --spacing-s-32: 128px;
+
+  /* Radii */
+  --radius-r-0: 0;
+  --radius-r-1: 2px;
+  --radius-r-2: 4px;
+  --radius-r-3: 6px;
+  --radius-r-4: 8px;
+  --radius-r-pill: 999px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px #1f1f25;
+  --shadow-2: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px #1f1f25;
+  --shadow-glow: 0 0 0 1px #7c5cff, 0 0 24px rgba(124, 92, 255, 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-med: 200ms;
+  --duration-slow: 320ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Base ---- */
+html {
+  background: var(--color-bg-0);
+  color: var(--color-fg-1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "calt", "ss01", "ss02";
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-0);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-1);
+  border-radius: 3px;
 }
