@@ -73,8 +73,8 @@ export function ClatGraph() {
         </Branch>
       </div>
       <p className="mt-4 mb-0 font-mono text-[11px] leading-[1.6] text-fg-3">
-        Each ContentBlock TEACHES the concepts shown on it. I keep concepts and prerequisites by
-        hand with each batch; no model extracts them.
+        Each ContentBlock TEACHES the concepts shown on it. Concepts and prerequisites are written
+        by hand with each batch; nothing here is extracted by a model.
       </p>
     </Panel>
   );

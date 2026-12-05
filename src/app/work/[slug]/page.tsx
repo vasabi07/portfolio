@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <section className="mt-10">
           <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">See it running</h2>
           <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-            Captures from my running system and charts drawn from my real runs. Tap a
+            Captures from the running system and charts drawn from real runs. Tap a
             capture to open it full size.
           </p>
           {d.demo && (
@@ -116,17 +116,17 @@ export default async function ProjectPage({ params }: PageProps) {
       )}
 
       <section className="mt-14">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">What I measured</h2>
+        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">The numbers</h2>
         {d.stats && d.stats.length > 0 && <StatGrid stats={d.stats} />}
         {d.metrics && d.metrics.length > 0 ? (
           <div className="mt-10">
             <h3 className="mb-1.5 font-mono text-[17px] font-medium text-fg-0">
-              {d.measured?.heading ?? "Before and after my changes"}
+              {d.measured?.heading ?? "Before and after"}
             </h3>
             <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-              I copied these from my eval reports and decision records, with the sample
-              size. Highlighted rows are what I run today. Answers were graded by reading
-              them, with no model judge wired into the pipeline.
+              Copied from the eval reports and decision records, with the sample size.
+              Highlighted rows are what runs today. Answers were graded by reading them,
+              with no model judge in the pipeline.
             </p>
             <MetricTables tables={d.metrics} />
           </div>
@@ -195,11 +195,11 @@ export default async function ProjectPage({ params }: PageProps) {
       {d.decisions && d.decisions.length > 0 && (
         <section className="mt-14">
           <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">
-            What I decided, and why
+            Decisions, and why
           </h2>
           <p className="mb-5 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-            I wrote each of these down with the options I turned down and the evidence.
-            The tags on the left are my decision records (ADRs) in the repo.
+            Each one is written down with the options turned down and the evidence. The
+            tags on the left are the decision records (ADRs) in the repo.
           </p>
           <DecisionList decisions={d.decisions} />
         </section>
@@ -207,7 +207,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <section className="mt-14">
         <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">
-          What broke, and what I changed
+          What broke, and the fix
         </h2>
         <PointGrid points={d.lessons} />
       </section>

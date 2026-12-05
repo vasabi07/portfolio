@@ -50,19 +50,19 @@ export const STORES: StoreRow[] = [
     name: "Postgres",
     role: "system of record",
     holds:
-      "Users, plans and credits, documents, exam sessions and reports, chat threads. I use row-level security and make credit changes through database functions. I verify signed JWTs against the provider's key set.",
+      "Users, plans and credits, documents, exam sessions and reports, chat threads. Row-level security and credit changes through database functions. Auth is verified with signed JWTs checked against the provider's key set.",
   },
   {
     name: "Neo4j",
     role: "knowledge and mastery graph",
     holds:
-      "Document → chapter → section → block → concept → question, plus my curated CLAT content, the GK subgraph and student mastery. Vector and full-text indexes serve hybrid retrieval fused with RRF. I run it in a container on the production server, 5 ms from the API.",
+      "Document → chapter → section → block → concept → question, plus curated CLAT content, the GK subgraph and student mastery. Vector and full-text indexes serve hybrid retrieval fused with RRF. Runs in a container on the production server, 5 ms from the API.",
   },
   {
     name: "Redis Stack",
     role: "fast state",
     holds:
-      "LangGraph checkpoints (RedisJSON), the question-paper cache with a TTL, the Celery broker and task progress. I keep the append-only log on and no eviction, so a live exam is never silently dropped.",
+      "LangGraph checkpoints (RedisJSON), the question-paper cache with a TTL, the Celery broker and task progress. Append-only log on, no eviction, so a live exam is never silently dropped.",
   },
   {
     name: "Object storage",
@@ -79,44 +79,44 @@ export interface Principle {
 
 export const PRINCIPLES: Principle[] = [
   {
-    title: "My code drives state, the model writes the language",
-    body: "I keep question order, probe caps and 'done' detection in code. I rebuilt the exam agent around this after a scripted session broke.",
+    title: "Code drives state, the model writes language",
+    body: "Question order, probe caps and 'done' detection live in code. The exam agent was rebuilt around this after a scripted session broke.",
   },
   {
-    title: "I score in code and give feedback with the model",
-    body: "I compute totals and breakdowns deterministically. The model writes the explanation over a skeleton my code builds.",
+    title: "Score in code, give feedback with the model",
+    body: "Totals and breakdowns are computed deterministically. The model writes the explanation over a code-built skeleton.",
   },
   {
-    title: "I fix the plumbing before swapping models",
-    body: "Profiling showed me caching problems that mattered more than the choice of model.",
+    title: "Fix the plumbing before swapping models",
+    body: "A profiling pass found caching problems that mattered more than the choice of model.",
   },
   {
-    title: "I would rather have two generators than one with a flag",
-    body: "Adaptive practice and fixed mock papers have different shapes, so I made them different agents.",
+    title: "Two generators beat one with a flag",
+    body: "Adaptive practice and fixed mock papers have different shapes, so they are different agents.",
   },
   {
-    title: "I use one graph with isolated subgraphs",
-    body: "My curated, uploaded and scraped content share a schema without contaminating each other.",
+    title: "One graph, isolated subgraphs",
+    body: "Curated, uploaded and scraped content share a schema without contaminating each other.",
   },
   {
-    title: "I measure before moving anything",
-    body: "I moved Neo4j onto the server only after a benchmark showed 216 ms per round trip, and reran the same 18 questions after (first word 5.31 s to 1.67 s).",
+    title: "Measure before moving anything",
+    body: "Neo4j moved onto the server only after a benchmark showed 216 ms per round trip; the same 18 questions were rerun after (first word 5.31 s to 1.67 s).",
   },
   {
-    title: "Judged by reading, not by a model judge",
-    body: "My evals use gold labels, and answers are graded by reading. I tried a model judge once: it cost money, disagreed with careful reading on 13 answers, and I dropped it.",
+    title: "Judge by reading, not by a model",
+    body: "Evals use gold labels, and answers are graded by reading. I tried a model judge once: it cost money, disagreed with careful reading on 13 answers, and was dropped.",
   },
   {
-    title: "I archive instead of deleting",
-    body: "I move replaced code to an archive with a record of why, so my comparisons stay reproducible.",
+    title: "Archive, don't delete",
+    body: "Replaced code is moved to an archive with a record of why, so comparisons stay reproducible.",
   },
 ];
 
 export const TRADEOFFS: string[] = [
-  "My voice agents run inside the API process, so a deploy ends live exams. My decision record says to revisit this when I have more than one server.",
-  "I run everything of mine on one server: one point of failure. Customer data is in managed Postgres; nightly backups of the rest are my next step.",
-  "gpt-4.1-mini, which my chat uses, retires on 14 January 2027. I keep each agent's model in one environment variable, and each has an eval to rerun on the replacement.",
-  "My evals are small and graded by one reader. I give the sample size on every page, and the ranges where they matter.",
+  "Voice agents run inside the API process, so a deploy ends live exams. Worth revisiting once there is more than one server.",
+  "Everything runs on one server: one point of failure. Customer data is in managed Postgres; nightly backups of the rest are the next step.",
+  "gpt-4.1-mini, used by chat, retires on 14 January 2027. Each agent's model is one environment variable, and each has an eval to rerun on the replacement.",
+  "Evals are small and graded by one reader. Every page gives the sample size, and the ranges where they matter.",
 ];
 
 // The system map on the home page, in the same hand-placed SVG style as the
@@ -124,7 +124,7 @@ export const TRADEOFFS: string[] = [
 export const SYSTEM_MAP: SvgDiagram = {
   title: "VOXAM: every agent, where it runs and what it talks to",
   caption:
-    "Tap a box with an arrow to open its page. The browser also uploads files straight to R2 and listens to Postgres for status changes. I run the voice agents inside the API process, reports and ingestion in their own worker containers, and the daily GK pipeline still on my machine.",
+    "Tap a box with an arrow to open its page. The browser also uploads files straight to R2 and listens to Postgres for status changes. Voice agents run inside the API process; reports and ingestion run in their own worker containers; the daily GK pipeline still runs on my machine.",
   height: 712,
   groups: [
     { x: 10, y: 12, w: 940, h: 128, label: "voxam.in · Next.js 15 on Vercel (workspace and CLAT)" },

@@ -10,9 +10,9 @@ const MARKS = [
 ];
 
 const NOTES = [
-  { head: "The heading becomes the section", text: "\"3.5 Drift of electrons and the origin of resistivity\" is read as a heading, and I make it a section of its own in the graph." },
+  { head: "The heading becomes the section", text: "\"3.5 Drift of electrons and the origin of resistivity\" is read as a heading and becomes a section of its own in the graph." },
   { head: "Equations come back as LaTeX", text: "Inline symbols and display equations, with their printed numbers such as (3.14)." },
-  { head: "The figure is cut out", text: "I store it as its own image and keep the caption as text where it sat." },
+  { head: "The figure is cut out", text: "Stored as its own image, with the caption kept as text where it sat." },
 ];
 
 function Mark({ n, className = "" }: { n: number; className?: string }) {

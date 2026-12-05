@@ -17,7 +17,7 @@ export function NumbersSlot({ measured, note }: { measured?: Measured; note?: st
       <Eyebrow>MEASURED NUMBERS · NOT YET</Eyebrow>
       <p className="mt-2 font-mono text-[13px] leading-[1.65] text-fg-2">
         {note ??
-          "I have not measured this on the current stack yet. I add numbers once I have a written eval to point to; nothing on this page is a guess."}
+          "Not measured on the current stack yet. Numbers appear here once there is a written eval to point to; nothing on this page is a guess."}
       </p>
     </div>
   );

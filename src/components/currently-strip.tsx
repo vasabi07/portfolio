@@ -9,22 +9,21 @@ export function CurrentlyStrip() {
         <div>
           <Eyebrow>NOW</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            I have VOXAM deployed at api.voxam.in. I pause the backend to save
-            cost and turn it on for recruiters on request. I share the code on
-            request.
+            VOXAM is deployed at api.voxam.in. The backend is paused to save cost
+            and turned on for recruiters on request. Code is available on request.
           </p>
         </div>
         <div>
-          <Eyebrow>MY NUMBERS</Eyebrow>
+          <Eyebrow>NUMBERS</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            Every number on these pages was measured, and I name the eval report or
-            decision record it comes from. Where I have not measured something, I say so.
+            Every number on these pages was measured and names the eval report or
+            decision record it comes from. Where nothing is measured, the page says so.
           </p>
         </div>
         <div>
           <Eyebrow>CONTACT</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            I am open to freelance work: voice agents, RAG, LLM integrations.
+            Open to freelance work: voice agents, RAG, LLM integrations.
           </p>
           {links.length === 0 && (
             <p className="mt-2 font-mono text-[12px] text-warn">TODO: add email and LinkedIn.</p>
