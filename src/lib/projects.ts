@@ -20,7 +20,7 @@ export const GROUPS: Group[] = [
   {
     id: "telephony",
     label: "Telephony",
-    blurb: "Twilio voice agents, built as side projects to push the latency budget.",
+    blurb: "Twilio voice agents: side experiments to push the latency budget. Neither is running today.",
   },
   {
     id: "method",

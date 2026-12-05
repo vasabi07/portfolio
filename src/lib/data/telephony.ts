@@ -13,9 +13,9 @@ export const TELEPHONY: Project[] = [
       "A phone line that answers product questions and books consultations over Twilio.",
     summary:
       "A Twilio number hits a signed TwiML webhook, then streams audio over a JWT-secured WebSocket. The agent streams model tokens into TTS sentence by sentence, bridges tool gaps with short phrases, checks availability and books on Cal.com, and confirms by SMS. It was built as a side project to push the tightest latency budget in the stack.",
-    status: "paused",
+    status: "experiment",
     statusNote:
-      "Paused in May 2026 when the cloud trial ended. The webhook still points at an old tunnel and needs a fresh deployment.",
+      "A working experiment, not running today: paused in May 2026 when the cloud trial ended. The webhook still points at an old tunnel, so there is no number to call.",
     tags: ["Twilio", "streaming", "tool-calling"],
     stack: [
       "Twilio Media Streams",
@@ -121,9 +121,9 @@ export const TELEPHONY: Project[] = [
       "A campaign dialer with a scripted call agent and a pre-warmed handoff to a human.",
     summary:
       "A campaign runner dials a lead list one by one. An agent follows a scripted flow (confirm identity, intro variants, qualify, handle objections, book a demo, log callbacks). Answering-machine detection filters voicemail, and when interest shows up a human is dialled into a conference, muted, so the handoff has no wait. Outcomes go to Google Sheets and an optional webhook.",
-    status: "prototype",
+    status: "experiment",
     statusNote:
-      "A prototype built to show the handoff pattern. Not run as a real campaign.",
+      "An experiment built to show the handoff pattern. Not run as a real campaign and not running today; there is no recorded call yet.",
     tags: ["Twilio", "conference handoff", "campaigns"],
     stack: [
       "Twilio Media Streams",

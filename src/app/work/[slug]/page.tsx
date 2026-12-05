@@ -87,6 +87,17 @@ export default async function ProjectPage({ params }: PageProps) {
         <span className="font-mono text-[12px] leading-[1.55] text-fg-2">{d.statusNote}</span>
       </div>
 
+      {d.modes && (
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+          {d.modes.map((m) => (
+            <div key={m.name} className="border border-border-1 bg-bg-1 rounded-[6px] p-4">
+              <Eyebrow accent>{m.name}</Eyebrow>
+              <p className="mt-2 m-0 font-mono text-[13px] leading-[1.65] text-fg-1">{m.body}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
       {((d.shots && d.shots.length > 0) || d.demo) && (
         <section className="mt-10">
           <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">Proof</h2>

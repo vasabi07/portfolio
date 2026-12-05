@@ -17,6 +17,16 @@ export const PLATFORM_A: Project[] = [
       "An AI oral examiner. It asks, listens, probes the reasoning behind an answer, and never gives the answer away.",
     summary:
       "A student takes a spoken exam in the browser. The examiner reads each question, listens to the answer, and asks a follow-up when the reasoning is thin. Code decides when to move on, how many follow-ups a question gets and what appears on screen; the model only writes the words. Passages, options and figures show on screen while the voice carries the conversation. After the exam a separate agent writes the report.",
+    modes: [
+      {
+        name: "CLAT exam",
+        body: "Legal reasoning passages shown on screen. The examiner may say \"That's right\" or \"Not quite\", then points the student back to the relevant part of the passage without saying what it shows.",
+      },
+      {
+        name: "Workspace exam",
+        body: "Built from any document the student uploads. A neutral examiner: it never says whether an answer is right or wrong, and asks follow-ups about what is missing.",
+      },
+    ],
     status: "live",
     statusNote:
       "Running on the production server since 4 December 2026. The rebuilt examiner context on gpt-6-luna is built and measured; its decision record is awaiting review.",
@@ -70,7 +80,7 @@ export const PLATFORM_A: Project[] = [
       },
     ],
     facts: [
-      { label: "modes", value: "exam (strict) · learn (tutor)" },
+      { label: "modes", value: "CLAT · workspace" },
       { label: "transport", value: "one LiveKit room per session" },
       { label: "control", value: "code-driven state machine" },
     ],
@@ -334,7 +344,7 @@ export const PLATFORM_A: Project[] = [
     mark: "R/",
     group: "platform",
     eyebrow: "RETRIEVAL · AGENTIC",
-    title: "Agentic GraphRAG Chat",
+    title: "Document Chat Agent",
     blurb:
       "Chat over a student's own documents: hybrid search in a knowledge graph, cited answers, and memory across chats.",
     summary:

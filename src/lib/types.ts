@@ -194,6 +194,8 @@ export interface Project {
   title: string;
   blurb: string;
   summary: string;
+  // Ways the same agent behaves, shown under the hook line.
+  modes?: { name: string; body: string }[];
   status: Status;
   statusNote: string;
   tags: string[];
