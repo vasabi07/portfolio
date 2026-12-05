@@ -18,7 +18,7 @@ const ENTRIES: {
     ],
   },
   {
-    place: "Cognizant",
+    place: "Cognizant, Chennai",
     role: "Associate (joined as Programmer Analyst Trainee)",
     dates: "February 2022 to July 2024",
     lines: [
