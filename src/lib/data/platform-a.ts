@@ -408,7 +408,7 @@ export const PLATFORM_A: Project[] = [
         },
         {
           value: "5.31 s → 1.67 s",
-          label: "median time to first word on document questions after the graph database moved next to the API (14 paired questions)",
+          label: "median time to first word on document questions after moving Neo4j onto the production server (14 paired questions)",
           source: "deployment_notes §7 · chat_agent_eval_notes §1.0c",
         },
         {
@@ -429,8 +429,8 @@ export const PLATFORM_A: Project[] = [
           body: "A maths symbol caused a syntax error that was swallowed, and one empty search leg emptied the whole result: 10 of 154 turns got no passages. The retrieval fixes took recall@5 from 91.6% to 98.6%.",
         },
         {
-          title: "Profile before swapping models",
-          body: "I spent hours trying models before profiling found a database driver rebuilt on every search. Caching it and one lookup cut factoid time to first byte from 4,664 ms to 1,996 ms with the same model.",
+          title: "Moving Neo4j cut the latency",
+          body: "On the production server, chat was slower than on my laptop. The cause was not the model: Neo4j was in Singapore, 216 ms a round trip, several per search. Moving it onto the server took the median first word from 5.31 s to 1.67 s.",
         },
       ],
     },

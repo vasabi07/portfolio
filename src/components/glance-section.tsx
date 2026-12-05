@@ -8,7 +8,7 @@ const NUMBERS: { value: string; label: string }[] = [
   { value: "about 10", label: "lawyers beta tested the law entrance (CLAT) voice exam" },
   { value: "4.5 s → 3.2 s", label: "median wait for the examiner's reply, with a simulated student" },
   { value: "98.6%", label: "of 145 labelled questions had the answer page in the top 5 results" },
-  { value: "5.31 s → 1.67 s", label: "median time to the first word of a document chat answer" },
+  { value: "5.31 s → 1.67 s", label: "median time to first word of a chat answer, after moving Neo4j onto the production server" },
 ];
 
 export function GlanceSection() {
