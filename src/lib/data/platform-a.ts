@@ -36,6 +36,7 @@ export const PLATFORM_A: Project[] = [
         },
       ],
       diagram: 1,
+      proofNote: "transcript, eval table, voice timeline",
       points: [
         {
           title: "Code runs the exam, the model writes the words",
@@ -398,9 +399,44 @@ export const PLATFORM_A: Project[] = [
       "Chat over a student's own documents: hybrid search in a knowledge graph, cited answers, and memory across chats.",
     summary:
       "A LangGraph agent answers questions about the student's uploaded documents. For a content question, I run the search in code before the model is called, so most answers need one model call. Search combines vector and keyword results with reciprocal rank fusion inside the student's own blocks, then hands the model whole sections with page numbers for citations. Answers stream to the browser; memory, saving and credits happen after the answer is out.",
+    brief: {
+      stats: [
+        {
+          value: "98.6%",
+          label: "of 145 labelled questions over 8 documents had the answer page in the top 5 search results",
+          source: "ADR 0027 · chat_agent_eval_report §3",
+        },
+        {
+          value: "5.31 s → 1.67 s",
+          label: "median time to first word on document questions after the graph database moved next to the API (14 paired questions)",
+          source: "deployment_notes §7 · chat_agent_eval_notes §1.0c",
+        },
+        {
+          value: "$0.0032",
+          label: "OpenAI cost per answered question",
+          source: "chat_agent_eval_report §1",
+        },
+      ],
+      diagram: 1,
+      proofNote: "cited answers, a comparison, an uncovered question, latency",
+      points: [
+        {
+          title: "Code searches before the model thinks",
+          body: "For a content question, code runs the search first and hands the result to the model, so it answers in one call. 147 of 154 eval turns needed a single model call.",
+        },
+        {
+          title: "Search was failing silently",
+          body: "A maths symbol caused a syntax error that was swallowed, and one empty search leg emptied the whole result: 10 of 154 turns got no passages. The retrieval fixes took recall@5 from 91.6% to 98.6%.",
+        },
+        {
+          title: "Profile before swapping models",
+          body: "I spent hours trying models before profiling found a database driver rebuilt on every search. Caching it and one lookup cut factoid time to first byte from 4,664 ms to 1,996 ms with the same model.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
-      "Running on the production server. gpt-4.1-mini stays the model through the demo; the offline eval is the test for its replacement.",
+      "Running on the production server. gpt-4.1-mini is the model today; the offline eval is the test for its replacement.",
     tags: ["hybrid search", "Neo4j", "LangGraph"],
     stack: [
       "LangGraph",

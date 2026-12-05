@@ -17,7 +17,9 @@ export function BriefView({ project, brief }: { project: Project; brief: Brief }
           <p className="mb-5 max-w-[760px] font-mono text-[12px] leading-[1.6] text-fg-3">
             {replays[0].caption}
           </p>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-4 gap-y-8">
+          <div
+            className={`grid grid-cols-1 gap-x-4 gap-y-8 ${replays.length > 1 ? "lg:grid-cols-2" : ""}`}
+          >
             {replays.map((r) => (
               <ReplayVideo key={r.src} replay={{ ...r, caption: "" }} />
             ))}

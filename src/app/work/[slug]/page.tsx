@@ -195,7 +195,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <BriefView project={d} brief={d.brief} />
           <div className="mt-14 border-t border-border-1">
             {d.shots && d.shots.length > 0 && (
-              <Fold title="More proof" note="transcript, eval table, voice timeline">
+              <Fold title="More proof" note={d.brief.proofNote}>
                 <ProofList shots={d.shots} />
               </Fold>
             )}

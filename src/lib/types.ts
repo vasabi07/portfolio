@@ -212,6 +212,8 @@ export interface Brief {
   // Index of the one diagram shown up front.
   diagram: number;
   points: { title: string; body: string }[];
+  // What is inside the folded "More proof" section.
+  proofNote: string;
 }
 
 export interface Project {
