@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vasanthan A. — AI Engineer",
+  title: "Vasanthan A. · AI Engineer",
   description:
-    "I build production agent systems — voice-first AI, agentic RAG pipelines, and automated content workflows.",
+    "Agent systems end to end: voice-first AI, agentic RAG over knowledge graphs, telephony agents, fine-tuning, and the tests that keep them honest.",
   icons: {
     icon: "/favicon.svg",
   },

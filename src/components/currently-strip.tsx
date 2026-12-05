@@ -1,35 +1,43 @@
 import { Eyebrow } from "./eyebrow";
+import { contactLinks } from "@/lib/site";
 
 export function CurrentlyStrip() {
+  const links = contactLinks();
   return (
-    <section className="max-w-[1100px] mx-auto px-7 pb-20">
-      <div className="bg-bg-1 border border-border-0 rounded-[6px] p-5 grid grid-cols-3 gap-6">
+    <section id="contact" className="max-w-[1100px] mx-auto px-7 pb-20">
+      <div className="bg-bg-1 border border-border-0 rounded-[6px] p-5 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <Eyebrow>CURRENTLY</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            Shipping voice agents for ed-tech. Optimizing for &lt;300ms e2e on
-            commodity infra.
+            VOXAM runs in production at api.voxam.in. Recording demos and adding
+            screenshots to each page.
           </p>
         </div>
         <div>
-          <Eyebrow>WRITING</Eyebrow>
+          <Eyebrow>NUMBERS</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            <span className="text-fg-3">2026.03</span> &middot; Voice agent
-            latency, decomposed
-          </p>
-          <p className="mt-1.5 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            <span className="text-fg-3">2026.01</span> &middot; Hybrid search
-            with RRF, in practice
+            Every number on these pages is measured and names the eval report or
+            decision record it comes from. Where nothing is measured, the page says so.
           </p>
         </div>
         <div>
           <Eyebrow>CONTACT</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            Open to: contract work, collaborations, voice-AI research.
-            <br />
-            <span className="text-accent">
-              &rarr; vasanthan@example.com
-            </span>
+            Open to freelance work: voice agents, RAG, LLM integrations.
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-mono">
+            {links.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noopener noreferrer" : undefined}
+                className="text-accent no-underline hover:text-accent-hover border-none"
+              >
+                {l.label}
+                {l.external && <span className="ml-0.5">{"↗"}</span>}
+              </a>
+            ))}
           </p>
         </div>
       </div>

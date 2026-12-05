@@ -2,11 +2,21 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { StackList } from "@/components/tag";
-import { ArchDiagram } from "@/components/arch-diagram";
-import { LatencyTable } from "@/components/latency-table";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { SvgDiagramView } from "@/components/svg-diagram";
+import { StatusBadge } from "@/components/status-badge";
+import { DemoSlot } from "@/components/demo-slot";
+import { NumbersSlot } from "@/components/numbers-slot";
 import { Terminal } from "@/components/terminal";
-import { Button } from "@/components/button";
-import { PROJECTS, getProjectBySlug } from "@/lib/projects";
+import {
+  DecisionList,
+  LimitsList,
+  MetricTables,
+  ShotGrid,
+  StatGrid,
+} from "@/components/project-sections";
+import { PROJECTS, getNeighbours, getProjectBySlug } from "@/lib/projects";
+import type { Point } from "@/lib/types";
 import type { Metadata } from "next";
 
 type PageProps = {
@@ -22,15 +32,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return {
-    title: `${project.title} — Vasanthan A.`,
+    title: `${project.title} · Vasanthan A.`,
     description: project.summary,
   };
+}
+
+function PointGrid({ points }: { points: Point[] }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7 border-t border-dashed border-border-1 pt-6">
+      {points.map((f, i) => (
+        <div key={i}>
+          <Eyebrow>{f.eyebrow}</Eyebrow>
+          <h3 className="mt-1.5 font-mono text-[16px] font-medium text-fg-0">
+            {f.title}
+          </h3>
+          <p className="mt-1.5 font-mono text-[13px] leading-[1.65] text-fg-1">
+            {f.body}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const d = getProjectBySlug(slug);
   if (!d) notFound();
+  const { prev, next } = getNeighbours(slug);
 
   return (
     <div className="px-7 pt-10 pb-20 max-w-[1100px] mx-auto">
@@ -47,36 +76,52 @@ export default async function ProjectPage({ params }: PageProps) {
       </div>
 
       <h1
-        className="mt-2 font-mono font-medium text-fg-0 leading-[1.05]"
-        style={{ fontSize: "54px", letterSpacing: "-0.03em" }}
+        className="mt-2 font-mono font-medium text-fg-0 leading-[1.05] text-[32px] md:text-[54px]"
+        style={{ letterSpacing: "-0.03em" }}
       >
         <span className="text-fg-3">{d.mark} </span>
         {d.title}
       </h1>
 
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <StatusBadge status={d.status} />
+        <span className="font-mono text-[12px] leading-[1.55] text-fg-2">
+          {d.statusNote}
+        </span>
+      </div>
+
       <p className="mt-5 max-w-[680px] font-mono text-[15px] leading-[1.65] text-fg-1">
         {d.summary}
       </p>
 
-      {/* Metrics strip */}
-      <div className="mt-7 grid grid-cols-3 border-t border-dashed border-border-1 border-b py-[18px]">
-        {d.metrics.map((m, i) => (
+      {d.stats && d.stats.length > 0 && (
+        <div className="mt-8">
+          <Eyebrow>HEADLINE NUMBERS · MEASURED</Eyebrow>
+          <div className="mt-3">
+            <StatGrid stats={d.stats} />
+          </div>
+        </div>
+      )}
+
+      {/* Facts strip: structural facts only, no performance numbers */}
+      <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 border-t border-dashed border-border-1 border-b py-[18px] gap-y-4">
+        {d.facts.map((m, i) => (
           <div
             key={i}
-            className={i > 0 ? "border-l border-dashed border-border-1 pl-5" : ""}
+            className={
+              i > 0
+                ? "sm:border-l sm:border-dashed sm:border-border-1 sm:pl-5"
+                : ""
+            }
           >
             <Eyebrow>{m.label}</Eyebrow>
-            <div
-              className="mt-1.5 font-mono text-[28px] font-medium text-fg-0"
-              style={{ letterSpacing: "-0.02em" }}
-            >
+            <div className="mt-1.5 font-mono text-[14px] leading-[1.45] text-fg-0">
               {m.value}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Stack */}
       <div className="mt-6">
         <Eyebrow>STACK</Eyebrow>
         <div className="mt-2.5">
@@ -84,15 +129,26 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Architecture */}
+      <div className="mt-12">
+        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">Demo</h2>
+        <DemoSlot youtubeId={d.demo?.youtubeId} note={d.demo?.note ?? "Demo pending."} />
+      </div>
+
       <div className="mt-12">
         <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">
           Architecture
         </h2>
-        <ArchDiagram {...d.diagram} />
+        {d.diagrams && d.diagrams.length > 0 ? (
+          <div className="flex flex-col gap-10">
+            {d.diagrams.map((dg, i) => (
+              <SvgDiagramView key={i} diagram={dg} id={`${d.id}-${i}`} />
+            ))}
+          </div>
+        ) : (
+          <FlowDiagram flow={d.flow} />
+        )}
       </div>
 
-      {/* Audit callout */}
       {d.callout && (
         <div className="mt-10 border border-accent/30 bg-accent/[0.05] rounded-[6px] p-5">
           <Eyebrow accent>{d.callout.title}</Eyebrow>
@@ -102,53 +158,108 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
       )}
 
-      {/* Latency */}
       <div className="mt-12">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">
-          {d.latencyHeading || "Latency vs. providers"}
+        <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">
+          How it works
         </h2>
-        <LatencyTable rows={d.latency.rows} caption={d.latency.caption} headers={d.latency.headers} />
+        <PointGrid points={d.how} />
       </div>
 
-      {/* Features */}
-      {d.features && d.features.length > 0 && (
+      {d.decisions && d.decisions.length > 0 && (
         <div className="mt-12">
-          <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">
-            What it does
+          <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">
+            Design decisions, and why
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7 border-t border-dashed border-border-1 pt-6">
-            {d.features.map((f, i) => (
-              <div key={i}>
-                <Eyebrow>{f.eyebrow}</Eyebrow>
-                <h3 className="mt-1.5 font-mono text-[16px] font-medium text-fg-0">
-                  {f.title}
-                </h3>
-                <p className="mt-1.5 font-mono text-[13px] leading-[1.65] text-fg-1">
-                  {f.body}
-                </p>
-              </div>
-            ))}
+          <p className="mb-5 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
+            Each decision is written up in the repo as a decision record (ADR) with the
+            options that lost and the evidence.
+          </p>
+          <DecisionList decisions={d.decisions} />
+        </div>
+      )}
+
+      <div className="mt-12">
+        <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">
+          {d.measured?.heading ?? "Measured: before and after"}
+        </h2>
+        {d.metrics && d.metrics.length > 0 ? (
+          <>
+            <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
+              Numbers are copied from the eval reports and decision records in the VOXAM
+              repo, with the sample size. Highlighted rows are what runs today. Grading was
+              done by reading the answers, never by a model acting as judge.
+            </p>
+            <MetricTables tables={d.metrics} />
+          </>
+        ) : (
+          <div className="mt-4">
+            <NumbersSlot measured={d.measured} note={d.metricsNote} />
+          </div>
+        )}
+      </div>
+
+      {d.shots && d.shots.length > 0 && (
+        <div className="mt-12">
+          <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">Proof</h2>
+          <p className="mb-5 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
+            Screenshots from the running system.
+          </p>
+          <ShotGrid shots={d.shots} />
+        </div>
+      )}
+
+      <div className="mt-12">
+        <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">
+          What went wrong, and what changed
+        </h2>
+        <PointGrid points={d.lessons} />
+      </div>
+
+      {d.limits && d.limits.length > 0 && (
+        <div className="mt-12 border border-border-1 bg-bg-1 rounded-[6px] p-5">
+          <Eyebrow>KNOWN LIMITS · WRITTEN DOWN, NOT HIDDEN</Eyebrow>
+          <div className="mt-3">
+            <LimitsList items={d.limits} />
           </div>
         </div>
       )}
 
-      {/* Terminal */}
-      <div className="mt-12">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">
-          Try it
-        </h2>
-        <Terminal lines={d.terminal} />
-      </div>
+      {d.commands && (
+        <div className="mt-12">
+          <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">
+            {d.commands.heading}
+          </h2>
+          <Terminal lines={d.commands.lines} />
+        </div>
+      )}
 
-      {/* Action buttons */}
-      <div className="mt-12 flex gap-2.5">
-        <Button variant="primary" arrow="external">
-          view repo
-        </Button>
-        <Button variant="secondary" arrow="external">
-          demo
-        </Button>
-      </div>
+      <nav
+        aria-label="More projects"
+        className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-dashed border-border-1 pt-6"
+      >
+        <div>
+          {prev && (
+            <Link
+              href={`/work/${prev.id}`}
+              className="block no-underline text-fg-2 hover:text-fg-0 border-none"
+            >
+              <div className="font-mono text-[11px] text-fg-3">&larr; previous</div>
+              <div className="mt-1 font-mono text-[14px] text-fg-0">{prev.title}</div>
+            </Link>
+          )}
+        </div>
+        <div className="sm:text-right">
+          {next && (
+            <Link
+              href={`/work/${next.id}`}
+              className="block no-underline text-fg-2 hover:text-fg-0 border-none"
+            >
+              <div className="font-mono text-[11px] text-fg-3">next &rarr;</div>
+              <div className="mt-1 font-mono text-[14px] text-fg-0">{next.title}</div>
+            </Link>
+          )}
+        </div>
+      </nav>
     </div>
   );
 }

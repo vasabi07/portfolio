@@ -3,26 +3,27 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Wordmark } from "./wordmark";
+import { SITE } from "@/lib/site";
 
 const NAV_LINKS = [
   { label: "work", href: "/#work" },
-  { label: "writing", href: "/writing" },
-  { label: "about", href: "/about" },
-  { label: "contact", href: "/contact" },
+  { label: "architecture", href: "/architecture" },
+  { label: "contact", href: "/#contact" },
 ];
 
 export function Nav() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    if (href === "/#work") return pathname === "/";
+    if (href === "/#work") return pathname === "/" || pathname.startsWith("/work");
+    if (href === "/#contact") return false;
     return pathname.startsWith(href);
   };
 
   return (
-    <nav className="sticky top-0 z-10 flex items-center justify-between px-7 border-b border-border-0 h-14 bg-bg-0/70 backdrop-blur-[12px]">
+    <nav className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 md:px-7 border-b border-border-0 h-14 bg-bg-0/70 backdrop-blur-[12px]">
       <Wordmark />
-      <div className="flex gap-[22px]">
+      <div className="flex gap-4 md:gap-[22px]">
         {NAV_LINKS.map((l) => (
           <Link
             key={l.label}
@@ -37,16 +38,18 @@ export function Nav() {
           </Link>
         ))}
       </div>
-      <div className="flex items-center gap-3.5">
-        <a
-          href="https://github.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-fg-2 text-[13px] font-mono no-underline hover:text-fg-0 border-none transition-colors duration-[120ms]"
-        >
-          github
-          <span className="ml-0.5">{"\u2197"}</span>
-        </a>
+      <div className="hidden sm:flex items-center gap-3.5">
+        {SITE.github && (
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-fg-2 text-[13px] font-mono no-underline hover:text-fg-0 border-none transition-colors duration-[120ms]"
+          >
+            github
+            <span className="ml-0.5">{"↗"}</span>
+          </a>
+        )}
       </div>
     </nav>
   );

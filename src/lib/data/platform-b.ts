@@ -1,0 +1,641 @@
+import type { Project } from "../types";
+
+export const PLATFORM_B: Project[] = [
+  // ── 04 CORRECTION AGENT ───────────────────────────────────────────────
+  {
+    id: "correction",
+    num: "04",
+    mark: "C/",
+    group: "platform",
+    eyebrow: "EVALUATION · POST-EXAM",
+    title: "Correction Agent",
+    blurb:
+      "Writes the exam report. Code computes every number; the model grades reasoning and writes feedback; failure is loud.",
+    summary:
+      "When an exam ends, a Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. Multiple-choice answers on a mock are scored in code with CLAT's negative marking. For voice, the model grades each answer from the transcript, because the reasoning matters, and then every total and breakdown is recomputed in code. The report is saved to Postgres and the student's mastery graph in Neo4j is updated.",
+    status: "beta",
+    statusNote:
+      "A full exam on the production server produced its report end to end on 4 December 2026 (479 s).",
+    tags: ["evaluation", "Celery", "mastery graph"],
+    stack: [
+      "Celery (correction queue)",
+      "Kimi-K2.6 on DeepInfra",
+      "Pydantic report schema",
+      "Postgres (Supabase)",
+      "Neo4j (mastery graph)",
+      "Redis (paper + checkpoint)",
+    ],
+    stats: [
+      {
+        value: "100 → 57.5",
+        label:
+          "the first real beta report gave 100/100; re-scored with a blended rubric and totals computed in code, the same session was 57.5",
+        source: "ADR 0011 · evolution/02-correction-agent",
+      },
+      {
+        value: "64, 65, 64",
+        label: "the model's grades on three transcripts, against about 63 from Claude reading the same answers",
+        source: "ADR 0024",
+      },
+      {
+        value: "479 s",
+        label: "exam end to saved report on the production server, real code path, with /end-exam called twice to test it is safe",
+        source: "VOXAM commit ce1e9fd",
+      },
+      {
+        value: "about $0.055",
+        label: "model cost per report (about 17k tokens in, 8.5k to 14k out, much of it reasoning)",
+        source: "voice_exam_correction_notes §9",
+      },
+      {
+        value: "10× → 1×",
+        label: "times each passage is sent to the model on a 120-question mock",
+        source: "evolution/02-correction-agent §3",
+      },
+      {
+        value: "4 → 8",
+        label: "'correct' count shown for a session where 8 of 10 answers had the right option (a product fix, not a maths fix)",
+        source: "evolution/02-correction-agent §3",
+      },
+    ],
+    facts: [
+      { label: "scoring", value: "numbers from code always win" },
+      { label: "voice grading", value: "option ≤ 0.5 + reasoning ≤ 0.5" },
+      { label: "failure", value: "retry twice, then FAILED" },
+    ],
+    flow: {
+      lanes: [
+        {
+          label: "one report",
+          nodes: [
+            { label: "/end-exam", sub: "charges once, queues once (Redis SET NX)" },
+            { label: "Celery worker", sub: "correction queue" },
+            { label: "Load paper + session", sub: "Redis, Postgres fallback" },
+            { label: "Score in code", sub: "MCQs · +1 / -0.25 / 0", accent: true },
+            { label: "Kimi-K2.6", sub: "grades reasoning · writes feedback" },
+            { label: "Recompute in code", sub: "totals · sections · Bloom · difficulty", accent: true },
+            { label: "Report", sub: "Postgres" },
+            { label: "Mastery update", sub: "Neo4j HAS_MASTERY / ATTEMPTED" },
+          ],
+        },
+        {
+          label: "on failure",
+          nodes: [
+            { label: "Unparseable output", sub: "raises" },
+            { label: "Retry", sub: "twice" },
+            { label: "FAILED status", sub: "results page stops polling", accent: true },
+          ],
+        },
+      ],
+      caption: "// correction · numbers from code always win",
+    },
+    how: [
+      {
+        eyebrow: "NUMBERS",
+        title: "Code computes every number",
+        body: "Totals, the correct count, marks, and the section, Bloom and difficulty breakdowns are computed in code. The model writes strengths, weaknesses and study advice over a skeleton code has already filled. On merge, numbers from code win.",
+      },
+      {
+        eyebrow: "TWO PATHS",
+        title: "Text mocks and voice exams",
+        body: "Text mocks arrive as structured attempts and are scored in code; the model only explains. Voice answers are graded from the transcript: up to 0.5 for the right option and up to 0.5 for reasoning from key-point coverage, so a bare correct letter caps at 0.5.",
+      },
+      {
+        eyebrow: "CUES",
+        title: "Credit for what the student reached",
+        body: "Half credit for a key point the student reached after the examiner cued it, none for a point the examiner stated. This matches the rubric used to grade the examiner itself.",
+      },
+      {
+        eyebrow: "FAILURE",
+        title: "No fake reports",
+        body: "If the model's output does not parse, the task raises, Celery retries twice, then the session is marked FAILED and the results page stops waiting. It never saves a placeholder 0% as if it were real.",
+      },
+      {
+        eyebrow: "ONCE",
+        title: "Safe to call twice",
+        body: "/end-exam charges minutes once and queues one correction per session through a Redis SET NX, so a retry or the voice agent's own end call cannot start a second paid report.",
+      },
+      {
+        eyebrow: "MASTERY",
+        title: "Feeds the student model",
+        body: "Each graded answer updates concept mastery in the graph, matched by question index, so the next paper and the examiner's student profile reflect it.",
+      },
+    ],
+    decisions: [
+      {
+        ref: "ADR 0011",
+        title: "Score in code, let the model write feedback",
+        why: "In the April beta the model gave 100/100 to a session that did not deserve it: its totals did not match its own per-question scores. Asking a model to grade and do arithmetic in one pass was the bug, not the model.",
+      },
+      {
+        ref: "ADR 0024",
+        title: "Kimi-K2.6 for correction",
+        why: "Kimi-K2.5 was deprecated. K2.6 grades close to a careful reading (64, 65, 64 against about 63) and the report is asynchronous, so its 94 to 236 s matters less than agreement. Output cap raised because it reasons before the JSON.",
+      },
+      {
+        ref: "ADR 0034",
+        title: "Half credit after a cue, none for a point the examiner stated",
+        status: "proposed",
+        why: "Applied so the report agrees with how the examiner's follow-ups are graded: a cue is fair, handing over the answer is not.",
+      },
+    ],
+    metrics: [
+      {
+        heading: "The April beta report, re-scored",
+        headers: ["Measure", "Original report", "After the fixes"],
+        rows: [
+          { cells: ["Total score", "100 / 100", "57.5 / 100"], best: true },
+          { cells: ["'Correct' shown (8 answers had the right option)", "4 of 10", "8 of 10"], best: true },
+          { cells: ["Question numbering", "1 to 10 (UI showed Q2 to Q11)", "0-based, fixed"] },
+          { cells: ["Foundation score", "hidden (label mismatch)", "shown"] },
+        ],
+        source: "ADR 0011 · evolution/02-correction-agent §3",
+      },
+      {
+        heading: "The grader on five live exams from the production server",
+        caption: "Each report was read against its transcript.",
+        headers: ["Exam", "Score", "Time", "Read"],
+        rows: [
+          { cells: ["Biology, strong student", "88.5", "497 s", "fair"] },
+          { cells: ["Physics, misconceptions", "41.2", "153 s", "fair; ignored a wrong key"] },
+          { cells: ["Physics, evasive", "51.2", "561 s", "mostly fair; followed the wrong key"] },
+          { cells: ["CLAT, hint-seeker", "90.0", "567 s", "about 5 points generous"] },
+          { cells: ["CLAT, bare letters", "60.0", "418 s", "fair"] },
+        ],
+        caveat:
+          "Agreement was checked on few transcripts. The two physics reports graded the same wrong-keyed question two opposite ways; the key itself is the bug.",
+        source: "voice_exam_agent_eval_report §5c",
+      },
+    ],
+    shots: [
+      {
+        file: "/shots/correction/report.png",
+        title: "A report after a voice exam",
+        caption: "Scores, per-question feedback and the '(after a cue)' marks.",
+      },
+      {
+        file: "/shots/correction/passage-breakdown.png",
+        title: "CLAT passage breakdown",
+        caption: "Per-passage and per-concept results on a CLAT report.",
+      },
+    ],
+    lessons: [
+      {
+        eyebrow: "APR 2026",
+        title: "The first real score was 100/100, and wrong",
+        body: "The model had both extracted the answers and computed the aggregates. Re-scored with a blended rubric and totals computed in code, the same session came out at 57.5.",
+      },
+      {
+        eyebrow: "DEC 2025 → OCT 2026",
+        title: "A parse failure saved a fake report",
+        body: "When the model's output did not parse, a zero-score report was saved as if it were real. It survived ten months until the FAILED state replaced it.",
+      },
+      {
+        eyebrow: "MAR → OCT 2026",
+        title: "Label vocabularies drift",
+        body: "The null check looked for 'basic' while CLAT labels questions 'foundation', so every CLAT report hid its foundation score for seven months. One mapping function and a test fixed it.",
+      },
+      {
+        eyebrow: "DEC 2026",
+        title: "Production found what local runs did not",
+        body: "On the server, /end-exam crashed when credits were already deducted, so no report was queued, and every repeat call queued another paid correction. The results page also gave up after 4 minutes while reports take 2.5 to 9.5. All three fixed and tested on the server.",
+      },
+    ],
+    callout: {
+      title: "a rubric bug, not a model bug",
+      body: "A 100/100 that did not deserve it came from asking the model to do arithmetic and judge in one pass. Never ask a model for a number you can compute.",
+    },
+    limits: [
+      "Slow: 2.5 to 9.5 minutes per report, and the student waits for it after the exam.",
+      "Agreement with a careful reading is shown on a handful of transcripts only.",
+      "On voice exams the model still grades the option pick; it could be scored in code from the answer the screen registered.",
+      "It does not score the quality of the examiner's own follow-ups.",
+      "Depends on a prepaid DeepInfra balance; when it ran out on 27 November, reports failed (as FAILED, not as fake reports).",
+    ],
+    demo: {
+      note: "Demo recording pending: the results page after a finished exam.",
+    },
+  },
+
+  // ── 05 LEARN AGENT ────────────────────────────────────────────────────
+  {
+    id: "learn",
+    num: "05",
+    mark: "L/",
+    group: "platform",
+    eyebrow: "VOICE · TUTOR",
+    title: "Learn Agent",
+    blurb:
+      "A voice tutor over the student's notes. It falls back to web search, and says so first.",
+    summary:
+      "A conversational flow (greeting, pick a document, pick a topic, teach) with a model router for content and web search when the notes do not cover a question. It announces the search before running it, then saves a summary of what the student struggled with. It started as a second prompt inside the exam agent and is now its own graph.",
+    status: "beta",
+    statusNote:
+      "Not part of the demo path. Session summaries are saved; feeding them into a student-memory model is still a proposal.",
+    tags: ["voice", "LangGraph", "tutoring"],
+    stack: [
+      "LiveKit",
+      "LangGraph",
+      "Deepgram Flux",
+      "Deepgram Aura",
+      "Web search",
+      "Neo4j",
+      "Postgres",
+    ],
+    facts: [
+      { label: "mode", value: "voice" },
+      { label: "flow", value: "greeting → document → topic → teach" },
+      { label: "fallback", value: "web search, announced" },
+    ],
+    flow: {
+      lanes: [
+        {
+          nodes: [
+            { label: "Greeting" },
+            { label: "Pick document", sub: "by voice" },
+            { label: "Pick topic" },
+            { label: "Teach", sub: "router: notes or web", accent: true },
+            { label: "Session summary", sub: "Postgres" },
+            { label: "Student memory", sub: "proposed" },
+          ],
+        },
+        {
+          label: "while teaching",
+          nodes: [
+            { label: "Retrieve", sub: "blocks from the graph" },
+            { label: "Not covered?", sub: "announce, then web search" },
+            { label: "Speak", sub: "same TTS queue as the exam agent" },
+          ],
+        },
+      ],
+      caption: "// learn-agent · its own state machine, shared voice stack",
+    },
+    how: [
+      {
+        eyebrow: "FLOW",
+        title: "A flow, not one big prompt",
+        body: "The session is a graph with states. The student picks material by voice, then the tutor teaches from retrieved blocks.",
+      },
+      {
+        eyebrow: "WEB",
+        title: "Web search with a heads-up",
+        body: "When the notes do not cover something the agent says it is looking it up before it searches, so the pause does not feel like a freeze.",
+      },
+      {
+        eyebrow: "SUMMARY",
+        title: "What the student struggled with",
+        body: "At the end the concepts that gave trouble are summarised and stored.",
+      },
+      {
+        eyebrow: "SHARED STACK",
+        title: "Same voice base as the exam agent",
+        body: "Turn handling, the cancellable TTS queue and the data channel are shared, so a fix to one helps both.",
+      },
+    ],
+    decisions: [
+      {
+        ref: "ADR 0018",
+        title: "Student memory: misconceptions plus mastery over time",
+        status: "proposed",
+        why: "The learn summaries are the planned input to one student model that every agent reads, so a tutor session changes what the next exam asks.",
+      },
+    ],
+    metricsNote:
+      "Not measured. The learn agent has no eval yet and is not on the demo path, so this page makes no performance claims.",
+    shots: [
+      {
+        file: "/shots/learn/session.png",
+        title: "A tutoring session",
+        caption: "The tutor teaching from a chosen topic, including the web-search heads-up.",
+      },
+    ],
+    lessons: [
+      {
+        eyebrow: "NOV 2025 → JAN 2026",
+        title: "It started as a second prompt",
+        body: "Learn mode was another set of instructions inside the exam agent. Giving it its own graph gave it a proper state machine.",
+      },
+      {
+        eyebrow: "OCT 2026",
+        title: "No summary had ever been saved",
+        body: "An insert was missing required ids, so no learn summary had ever been persisted. Found in a review and fixed. Still open: the summary only runs when the graph decides teaching is done, so a student who hangs up gets none.",
+      },
+      {
+        eyebrow: "DEC 2026",
+        title: "A button that always failed",
+        body: "A front-end audit found the document page's 'Learn Mode' button opened a page that needs a live session, so it showed an error on every click. Logged on the fix list.",
+      },
+    ],
+    demo: {
+      note: "Demo recording pending: a short tutoring session, including a web-search fallback.",
+    },
+  },
+
+  // ── 06 QUESTION-PAPER AGENTS ──────────────────────────────────────────
+  {
+    id: "papers",
+    num: "06",
+    mark: "Q/",
+    group: "platform",
+    eyebrow: "GENERATION · SELECTION",
+    title: "Question-Paper Agents",
+    blurb:
+      "Two generators on purpose: a model planner for adaptive practice, a deterministic blueprint for mock exams.",
+    summary:
+      "The workspace and voice generator lets a model rank and pick questions from the graph, then enforces in code that 40% of the paper targets the student's weak concepts. The CLAT mock generator builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
+    status: "beta",
+    statusNote:
+      "Both generators run. Neither has an eval yet; the known gaps are written down below.",
+    tags: ["selection", "mastery-aware", "deterministic"],
+    stack: ["LangGraph", "Structured outputs", "Neo4j", "Redis", "Postgres"],
+    facts: [
+      { label: "generators", value: "two: learn and mock" },
+      { label: "weak-concept quota", value: "40%, enforced in code" },
+      { label: "mock paper", value: "deterministic blueprint, seeded" },
+    ],
+    flow: {
+      lanes: [
+        {
+          label: "workspace and voice",
+          nodes: [
+            { label: "Student mastery + topic" },
+            { label: "Query graph" },
+            { label: "Model ranks", sub: "structured output: question ids", accent: true },
+            { label: "Quota enforcer", sub: "40% weak concepts, in code", accent: true },
+            { label: "Group by passage" },
+            { label: "Store", sub: "Postgres + Redis" },
+          ],
+        },
+        {
+          label: "CLAT mock",
+          nodes: [
+            { label: "Blueprint", sub: "sections · quotas" },
+            { label: "Sample whole passages", sub: "seeded" },
+            { label: "Bulk-fetch questions" },
+            { label: "Assemble paper", sub: "no model", accent: true },
+            { label: "Store", sub: "QuestionPaper kind = MOCK" },
+          ],
+        },
+      ],
+      caption: "// two generators, not one with a flag",
+    },
+    how: [
+      {
+        eyebrow: "PLANNER",
+        title: "The model picks, code verifies",
+        body: "Structured output returns question ids. Code then checks counts and filters before anything is stored.",
+      },
+      {
+        eyebrow: "MASTERY",
+        title: "Mastery-aware selection",
+        body: "40% of the paper comes from the student's weak concepts, and only concepts they have attempted count as weak. A soft preference in the prompt was too soft to verify or demo, so the quota is enforced in code after the model picks.",
+      },
+      {
+        eyebrow: "MOCKS",
+        title: "Mocks are deterministic",
+        body: "A fixed section blueprint and whole passages, so questions stay with their passage, the paper's shape never drifts, and a seed reproduces it.",
+      },
+      {
+        eyebrow: "GROUPING",
+        title: "Questions grouped by passage",
+        body: "Both generators keep a passage's questions together, which the exam screen and the correction agent rely on.",
+      },
+    ],
+    decisions: [
+      {
+        ref: "ADR 0010",
+        title: "Two question-paper generators, not one with a flag",
+        why: "A CLAT mock must replicate the real paper (fixed sections, quotas, whole passages); practice papers are small, topic-focused and adaptive. They share almost no logic, so a flag would tangle both.",
+      },
+      {
+        ref: "ADR 0009",
+        title: "Curated and uploaded content share one schema",
+        why: "So the same selection and mastery code works on CLAT passages and on a student's own notes.",
+      },
+    ],
+    metricsNote:
+      "Not measured: neither generator has an eval yet. The known gaps are listed below instead of a number.",
+    shots: [
+      {
+        file: "/shots/papers/mock-paper.png",
+        title: "A generated CLAT mock",
+        caption: "Sections and whole passages in the text-exam runner.",
+      },
+      {
+        file: "/shots/papers/create-exam.png",
+        title: "Creating a practice paper",
+        caption: "The create-exam wizard on a student's own document.",
+      },
+    ],
+    lessons: [
+      {
+        eyebrow: "MAY 2026",
+        title: "Two generators, not one with a flag",
+        body: "Adaptive practice and a fixed mock have different shapes, so they got separate generators. The reasoning is a decision record.",
+      },
+      {
+        eyebrow: "OCT 2026",
+        title: "Where the model planner falls short",
+        body: "A review found it can return fewer questions than asked and that a default filter drops one question category. Both are logged with fixes designed.",
+      },
+      {
+        eyebrow: "THE ARC",
+        title: "Model-planned everywhere, then deterministic where the shape is fixed",
+        body: "The same lesson as the exam agent: put constraints in code. A deterministic, explainable selector is proposed for voice papers next.",
+      },
+    ],
+    limits: [
+      "The planner can return fewer questions than asked, and it runs on gpt-4.1, which retires on the same date as gpt-4.1-mini.",
+      "The mock blueprint totals 122 questions, not 120, and mocks do not yet exclude passages a student has already seen.",
+      "No eval for either generator.",
+    ],
+    demo: {
+      note: "Demo recording pending: generating a mock paper and a mastery-aware practice paper.",
+    },
+  },
+
+  // ── 07 GK SCRAPER ─────────────────────────────────────────────────────
+  {
+    id: "gk",
+    num: "07",
+    mark: "G/",
+    group: "platform",
+    eyebrow: "PIPELINE · AUTOMATION",
+    title: "GK Scraper Pipeline",
+    blurb:
+      "Daily current-affairs content: curate, read the real article, write questions, fact-check with a second model, store.",
+    summary:
+      "A scheduled pipeline pulls stories from news feeds, and a model curates them across categories. A headless-browser crawler fetches each article and extracts the body text; stories that cannot be read are skipped and backups take their place. A writer model turns each story into notes and questions, a different judge model fact-checks them against the source text, and near-duplicates are dropped before the stories land in their own Neo4j subgraph and are rendered as image cards.",
+    status: "beta",
+    statusNote:
+      "Runs locally on a daily schedule. Not on the production server yet (no scheduler there), and the judge model is still being chosen.",
+    tags: ["LangGraph", "automation", "guardrails"],
+    stack: [
+      "Celery beat",
+      "LangGraph",
+      "RSS feeds",
+      "Headless-browser crawler",
+      "BeautifulSoup body extraction",
+      "gpt-oss-120b (writer)",
+      "Judge model (separate)",
+      "Embeddings",
+      "Neo4j",
+      "Remotion renderer",
+    ],
+    stats: [
+      {
+        value: "40 of 45",
+        label: "curated articles from one publisher had been silently replaced by a web search on the title, because a paywall check misread the page",
+        source: "ADR 0021",
+      },
+      {
+        value: "4 of 9",
+        label: "news cards in the last run before the fix contradicted or did not follow their source",
+        source: "ADR 0021",
+      },
+      {
+        value: "18 of 18",
+        label: "sample pages from 8 publishers gave body text with paragraph-density extraction, no new library",
+        source: "ADR 0021",
+      },
+      {
+        value: "62",
+        label: "new tests for the article reading, question repair and judge policy",
+        source: "ADR 0021",
+      },
+    ],
+    facts: [
+      { label: "schedule", value: "daily, Celery beat" },
+      { label: "store", value: "own Neo4j subgraph" },
+      { label: "judge", value: "different model, fails closed" },
+    ],
+    flow: {
+      lanes: [
+        {
+          label: "find and read",
+          nodes: [
+            { label: "RSS feeds", sub: "80 articles taken in turns across feeds" },
+            { label: "Model curator", sub: "best 10 + backups", accent: true },
+            { label: "Crawler", sub: "page markdown" },
+            { label: "Body extraction", sub: "paywall check on the body" },
+            { label: "Unreadable?", sub: "skip, use a backup story" },
+          ],
+        },
+        {
+          label: "write and check",
+          nodes: [
+            { label: "Writer model", sub: "notes + MCQs" },
+            { label: "Repair in code", sub: "plain options · key = option text · seeded shuffle" },
+            { label: "Judge model", sub: "fact-check against source · fails closed", accent: true },
+            { label: "Quality gate + dedupe", sub: "embedding similarity" },
+          ],
+        },
+        {
+          label: "store and render",
+          nodes: [
+            { label: "Neo4j subgraph", sub: "curriculum · domain · subtopic · story", accent: true },
+            { label: "Renderer", sub: "Express + Remotion" },
+            { label: "Image cards", sub: "R2" },
+          ],
+        },
+      ],
+      caption: "// gk-pipeline · scheduled daily",
+    },
+    how: [
+      {
+        eyebrow: "READ THE ARTICLE",
+        title: "Questions come from the real text",
+        body: "The body is extracted from the page by paragraph density and the paywall check runs on the body, not on the page header. A story that cannot be read is skipped and a backup from the curator's list takes its place, instead of falling back to a web search on the headline.",
+      },
+      {
+        eyebrow: "JUDGE",
+        title: "A second model checks the first",
+        body: "A different model from the writer fact-checks each card against the source text, so a card and its checker cannot simply agree with each other. If the judge is unreachable, cards are held back by default rather than published unchecked.",
+      },
+      {
+        eyebrow: "REPAIR IN CODE",
+        title: "Questions are fixed, not trusted",
+        body: "Options are normalised, the key is stored as option text, and the order is shuffled with a seed. The quality gate drops a card without a usable question.",
+      },
+      {
+        eyebrow: "ISOLATION",
+        title: "Its own subgraph",
+        body: "Scraped stories live under separate GK labels, so news content cannot leak into a student's document chat.",
+      },
+      {
+        eyebrow: "AUDIT",
+        title: "Every run is inspectable",
+        body: "The audit keeps the full source text, feed health, judge verdicts and estimated cost, which is how the bad cards were found by reading.",
+      },
+    ],
+    decisions: [
+      {
+        ref: "ADR 0021",
+        title: "Read the article body, back up stories, fact-check with a judge",
+        status: "judge model open",
+        why: "Twelve stored runs read by hand showed the writer was being fed a search engine's summary of the headline instead of the article, and 4 of 9 recent cards were wrong. The judge was defined in the first commit and never called.",
+      },
+      {
+        ref: "ADR 0009",
+        title: "GK lives in its own subgraph",
+        why: "Separate labels keep scraped news out of student retrieval while sharing the database.",
+      },
+    ],
+    metrics: [
+      {
+        heading: "Before and after the article-reading fix",
+        headers: ["Measure", "Before", "After"],
+        rows: [
+          { cells: ["Curated articles from the main publisher actually read", "5 of 45", "read from the page; an unreadable one is swapped for a backup story"], best: true },
+          { cells: ["Sample pages with body text (8 publishers)", "not measured", "18 of 18"] },
+          { cells: ["Live run of the reading step", "n/a", "10 stories kept from 6 publishers, a dead link skipped"] },
+          { cells: ["Cards contradicting their source (last run)", "4 of 9", "not yet re-measured on a full run"] },
+        ],
+        caveat:
+          "The first judge model spent its whole token budget thinking and failed 9 of 11 calls; the 2 that returned were right. A non-thinking judge has to be chosen and the same cards rechecked.",
+        source: "ADR 0021",
+      },
+    ],
+    shots: [
+      {
+        file: "/shots/gk/daily-page.png",
+        title: "Daily GK page",
+        caption: "The day's stories in the CLAT app.",
+      },
+      {
+        file: "/shots/gk/card.png",
+        title: "A rendered card",
+        caption: "An image card produced by the Remotion renderer.",
+      },
+    ],
+    lessons: [
+      {
+        eyebrow: "MAY 2026",
+        title: "Content shape matters",
+        body: "One question per story does not match the CLAT GK format, so curated multi-question passages were added separately for mock papers.",
+      },
+      {
+        eyebrow: "OCT 2026",
+        title: "The page that failed on every first load",
+        body: "A missing import crashed the Daily GK page on first load. It was fixed, and scrape jobs moved to the ingestion queue so they cannot delay exam reports.",
+      },
+      {
+        eyebrow: "NOV 2026",
+        title: "A hidden login dialog fooled the paywall check",
+        body: "The check read the first 1,000 characters of the page, where one publisher puts a hidden 'Subscribe now' dialog. Every article from it was flagged as paywalled although the body was on the page, and a search on the headline replaced it.",
+      },
+    ],
+    limits: [
+      "The judge model is not chosen yet; the current one fails closed and could empty a day's cards.",
+      "Some feeds are dead, and one publisher's premium teasers pass the length check.",
+      "The whole pipeline has not been run end to end on a fresh date since the fix.",
+    ],
+    commands: {
+      heading: "Entry point",
+      lines: [{ type: "cmd", text: "cd python && uv run python agents/gk_scraper_agent.py" }],
+    },
+    demo: {
+      note: "Demo recording pending: one full scrape, stage by stage, then the Daily GK page and a card.",
+    },
+  },
+];
