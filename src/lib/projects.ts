@@ -9,7 +9,7 @@ export const GROUPS: Group[] = [
     id: "platform",
     label: "VOXAM platform",
     blurb:
-      "An AI exam and study platform: voice exams, document chat and the pipelines behind them, the Next.js app in front of them, on one knowledge graph, one Postgres and one Redis.",
+      "A voice AI examination platform: voice exams, document chat and the pipelines behind them, the Next.js app in front of them, on one knowledge graph, one Postgres and one Redis.",
   },
   {
     id: "production",

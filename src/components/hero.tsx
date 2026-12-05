@@ -23,7 +23,7 @@ export function Hero() {
         {SITE.name}
       </h1>
       <p className="mt-5 max-w-[660px] font-mono text-[15px] md:text-[16px] leading-[1.6] text-fg-1">
-        I built VOXAM end to end: an exam and study platform with voice exams
+        I built VOXAM, a voice AI examination platform, end to end: voice exams
         and document chat, from the Next.js app through the agents and
         pipelines to the server they run on.
         Each part below has its own page: proof from the running system first,
