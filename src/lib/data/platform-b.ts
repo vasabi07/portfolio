@@ -458,6 +458,11 @@ export const PLATFORM_B: Project[] = [
     ],
     lessons: [
       {
+        eyebrow: "CLAT CONTENT",
+        title: "The first drafts used repealed law",
+        body: "The AI-generated topic hierarchy still used the IPC, which the BNS replaced in July 2024. A lawyer caught it. The content was redone on the current laws, and previous years' papers were checked to settle which law recent exams use.",
+      },
+      {
         eyebrow: "MAY 2026",
         title: "Two generators, not one with a flag",
         body: "Adaptive practice and a fixed mock have different shapes, so they got separate generators. The reasoning is written down.",

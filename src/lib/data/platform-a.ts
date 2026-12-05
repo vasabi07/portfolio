@@ -319,6 +319,11 @@ export const PLATFORM_A: Project[] = [
         body: "About ten lawyers beta tested the CLAT voice exam. In the 2 April session, 8 of 10 questions got no follow-up. A three-layer fix (prompt, a hard guard in code, recital detection) was verified by replaying the real beta transcripts: 10 of 10 probed.",
       },
       {
+        eyebrow: "APR 2026",
+        title: "Follow-ups too hard for the students they were for",
+        body: "Even the lawyers testing it could not always answer a follow-up at once, and aspirants are in class 11 and 12. With their examples the follow-ups were toned down, the cap went from up to four a question to at most two, and the 15-minute countdown became a count-up timer with a 30-minute limit.",
+      },
+      {
         eyebrow: "DEC 2026",
         title: "The eval found data bugs worth more than prompt tweaks",
         body: "1,070 of 1,121 stored multiple-choice questions had printed option letters out of order with the key, so the examiner could mark a right answer wrong; question 1 of a workspace exam never reached the screen; and a dropped Deepgram socket was never reopened. All three fixed and re-tested on 3 December.",
