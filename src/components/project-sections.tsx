@@ -1,4 +1,3 @@
-import { Eyebrow } from "./eyebrow";
 import type { Decision, MetricTable, Stat } from "@/lib/types";
 
 // Headline numbers. Each tile names its source so a reader can check it.

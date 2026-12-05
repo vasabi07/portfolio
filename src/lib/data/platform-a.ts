@@ -261,19 +261,22 @@ export const PLATFORM_A: Project[] = [
         caption: "Passage on the left, question card and options, the examiner's subtitle.",
       },
       {
-        file: "/shots/exam/probe-transcript.png",
+        live: "exam-probe",
         title: "A targeted follow-up in a transcript",
         caption: "A misconception answer and the examiner's follow-up that goes at the belief without correcting it.",
+        source: "python/evals/exam/results/replay_v5.jsonl (session phys_misconception, turn 13) and python/evals/exam/papers/physics.json. The student is one of five simulated personas.",
       },
       {
-        file: "/shots/exam/eval-table.png",
+        live: "exam-eval",
         title: "Eval report: good follow-ups by setting",
         caption: "The replay table from the voice exam eval report.",
+        source: "docs/topics/voice_exam_agent_eval_report.html, section 5c. Good counts targeted and cued follow-ups; leading, redundant and wrong ones count against. Run on 3 December 2026.",
       },
       {
-        file: "/shots/exam/voice-run-timeline.png",
+        live: "exam-timeline",
         title: "Voice run timeline",
         caption: "A full CLAT voice run on the server: all 10 data-channel cards arrived 330 to 580 ms before the examiner spoke them, with no order or sync issues.",
+        source: "python/evals/exam/results/nyc/voice_clat_a_1203_1450.json, a real LiveKit run on 3 December 2026.",
       },
     ],
     lessons: [
@@ -583,9 +586,10 @@ export const PLATFORM_A: Project[] = [
         caption: "The agent saying so in the first sentence.",
       },
       {
-        file: "/shots/chat/latency-table.png",
+        live: "chat-latency",
         title: "Latency before and after moving Neo4j",
         caption: "The server latency run from the deployment notes.",
+        source: "docs/topics/deployment_notes.html, section 7, and python/scripts/neo4j_latency_bench.py.",
       },
     ],
     lessons: [
@@ -839,9 +843,10 @@ export const PLATFORM_A: Project[] = [
         caption: "A physics page with headings and LaTeX as returned by the model.",
       },
       {
-        file: "/shots/ingestion/graph.png",
+        live: "ingestion-graph",
         title: "The resulting graph",
         caption: "Document, chapter, sections, blocks, concepts and questions in Neo4j.",
+        source: "queried from the production Neo4j, 5 December 2026.",
       },
     ],
     lessons: [

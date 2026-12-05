@@ -220,9 +220,10 @@ export const PRODUCTION: Project[] = [
     ],
     shots: [
       {
-        file: "/shots/deploy/compose-ps.png",
+        live: "deploy-compose",
         title: "docker compose ps",
         caption: "Every service up and healthy, only nginx publishing ports.",
+        source: "live output from the production server, 5 December 2026.",
       },
       {
         file: "/shots/deploy/crash-test.png",
@@ -230,14 +231,16 @@ export const PRODUCTION: Project[] = [
         caption: "kill -9 on the worker, Docker restarting it, the API's health checks unbroken.",
       },
       {
-        file: "/shots/deploy/https-health.png",
+        live: "deploy-https",
         title: "HTTPS health check",
         caption: "api.voxam.in/health answering over TLS 1.3 with a Let's Encrypt certificate.",
+        source: "run from a laptop against api.voxam.in, 5 December 2026.",
       },
       {
-        file: "/shots/deploy/latency-before-after.png",
+        live: "deploy-latency",
         title: "Latency before and after",
         caption: "The chat latency run against Aura and against Neo4j on the box.",
+        source: "docs/topics/deployment_notes.html, section 7.",
       },
     ],
     lessons: [
