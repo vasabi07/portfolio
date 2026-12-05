@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { LiveProof } from "@/lib/types";
+import { ClatGraph } from "./clat-graph";
 import { ExamEval } from "./exam-eval";
 import { ExamProbe } from "./exam-probe";
 import { ExamTimeline } from "./exam-timeline";
@@ -19,4 +20,5 @@ export const LIVE: Partial<Record<LiveProof, ComponentType>> = {
   "deploy-https": HttpsHealth,
   "ingestion-graph": IngestionGraph,
   "ingestion-ocr": IngestionOcr,
+  "clat-graph": ClatGraph,
 };

@@ -1,0 +1,105 @@
+{
+ "stats": {
+  "passages": 80,
+  "questions": 400,
+  "chapters": 7,
+  "sections": 54,
+  "concepts": 157,
+  "prerequisites": 167
+ },
+ "chapters": [
+  "Constitutional Law",
+  "Emerging Areas",
+  "Contract Law",
+  "Law of Torts",
+  "Criminal Law",
+  "Criminal Procedure",
+  "Evidence Law"
+ ],
+ "otherSections": 12,
+ "passagesInSection": 7,
+ "passages": [
+  {
+   "id": "P01",
+   "concepts": [
+    "Right to Equality",
+    "Reasonable Classification Test"
+   ],
+   "requires": [
+    [
+     "Reasonable Classification Test",
+     "Right to Equality"
+    ]
+   ],
+   "questions": 5
+  },
+  {
+   "id": "P02",
+   "concepts": [
+    "Right to Freedom",
+    "Reasonable Restrictions"
+   ],
+   "requires": [
+    [
+     "Reasonable Restrictions",
+     "Right to Freedom"
+    ]
+   ],
+   "questions": 5
+  },
+  {
+   "id": "P03",
+   "concepts": [
+    "Right to Life & Liberty",
+    "Due Process",
+    "Right to Privacy"
+   ],
+   "requires": [
+    [
+     "Due Process",
+     "Right to Life & Liberty"
+    ],
+    [
+     "Right to Privacy",
+     "Right to Life & Liberty"
+    ]
+   ],
+   "questions": 5
+  },
+  {
+   "id": "P12",
+   "concepts": [
+    "Freedom of Religion",
+    "Essential Religious Practices Test"
+   ],
+   "requires": [
+    [
+     "Essential Religious Practices Test",
+     "Freedom of Religion"
+    ]
+   ],
+   "questions": 5
+  },
+  {
+   "id": "P13",
+   "concepts": [
+    "Right to Constitutional Remedies",
+    "Public Interest Litigation"
+   ],
+   "requires": [
+    [
+     "Public Interest Litigation",
+     "Right to Constitutional Remedies"
+    ]
+   ],
+   "questions": 5
+  }
+ ],
+ "sample": {
+  "passage": "Article 14 of the Constitution of India guarantees to every person equality before the law and equal protection of the laws within the territory of India.",
+  "question": "Which of the following best describes the two-fold test established in Anwar Ali Sarkar for permissible classification under Article 14?",
+  "tests": [
+   "Reasonable Classification Test"
+  ]
+ }
+}

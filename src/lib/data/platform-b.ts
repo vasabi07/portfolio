@@ -418,6 +418,12 @@ export const PLATFORM_B: Project[] = [
       "Not measured: neither generator has an eval yet. The known gaps are listed below instead of a number.",
     shots: [
       {
+        live: "clat-graph",
+        title: "The curated CLAT knowledge graph the mock papers draw from",
+        caption: "Document, chapter, section, passage and concept, with hand-written prerequisite links. Legal Reasoning, one section opened out.",
+        source: "python/scripts/clat_legal_reasoning_batch1-9.json, the files the generator loads into Neo4j. Counts are of the curated files, not a query of the production graph.",
+      },
+      {
         file: "/shots/papers/mock-paper.png",
         title: "A generated CLAT mock",
         caption: "Sections and whole passages in the text-exam runner.",
