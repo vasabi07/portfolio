@@ -13,6 +13,41 @@ export const PLATFORM_B: Project[] = [
       "Writes the exam report. Code computes every number; the model grades reasoning and writes feedback; failure is loud.",
     summary:
       "When an exam ends, a Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. Multiple-choice answers on a mock are scored in code with CLAT's negative marking. For voice, the model grades each answer from the transcript, because the reasoning matters, and then every total and breakdown is recomputed in code. The report is saved to Postgres and the student's mastery graph in Neo4j is updated.",
+    brief: {
+      stats: [
+        {
+          value: "100 → 57.5",
+          label: "the first beta report's score, then the same session with totals computed in code",
+          source: "ADR 0011 · evolution/02-correction-agent",
+        },
+        {
+          value: "48 to 65 s",
+          label: "per report on three replayed 10-question transcripts; not yet timed on a live exam",
+          source: "ADR 0036",
+        },
+        {
+          value: "about $0.07",
+          label: "model cost per report",
+          source: "ADR 0036",
+        },
+      ],
+      diagram: 0,
+      shot: 0,
+      points: [
+        {
+          title: "Code computes every number",
+          body: "The first beta report gave 100 out of 100 because one model call both judged and did the arithmetic. Totals now come from code, and the same session scored 57.5.",
+        },
+        {
+          title: "A failed report stays failed",
+          body: "Output that did not parse used to be saved as a zero-score report, for ten months. Now the job retries twice, then marks the session failed.",
+        },
+        {
+          title: "Changed the model so students wait less",
+          body: "A real 3-question exam took 477 s to report. On the same transcripts gpt-6.2-sol took 48 to 65 s and applied the half-credit rule the earlier model ignored.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
       "Reports moved to gpt-6.2-sol on 5 December 2026. Its times here come from replayed exam transcripts; the live end-to-end run on the server (4 December, 479 s) was on the previous model.",
@@ -354,6 +389,27 @@ export const PLATFORM_B: Project[] = [
         body: "Fixed sections and quotas, filled with whole passages from the curated bank, with no model call (mock_qp_agent.py).",
       },
     ],
+    brief: {
+      stats: [
+      ],
+      diagram: 0,
+      shot: 1,
+      proofNote: "the workspace graph and the CLAT knowledge graph",
+      points: [
+        {
+          title: "Questions are written at ingestion",
+          body: "Each content block gets its own questions, tagged with concepts. A practice paper picks from them, and code makes 40% target the student's weak concepts.",
+        },
+        {
+          title: "Mock papers use no model",
+          body: "A CLAT mock comes from a fixed blueprint of sections and whole passages, and a seed reproduces it.",
+        },
+        {
+          title: "A lawyer caught repealed law",
+          body: "The AI-drafted topic hierarchy still used the IPC, replaced by the BNS in July 2024. The content was redone and previous years' papers checked.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
       "Both generators run. Neither has an eval yet; the known gaps are written down below.",
@@ -497,6 +553,42 @@ export const PLATFORM_B: Project[] = [
       "Daily current-affairs content: curate, read the real article, write questions, fact-check with a second model, store.",
     summary:
       "A scheduled pipeline pulls stories from news feeds, and a model curates them across categories. A headless-browser crawler fetches each article and extracts the body text; stories that cannot be read are skipped and backups take their place. A writer model turns each story into notes and questions, a different judge model fact-checks them against the source text, and near-duplicates are dropped before the stories land in their own Neo4j subgraph and are rendered as image cards.",
+    brief: {
+      stats: [
+        {
+          value: "40 of 45",
+          label: "articles from one publisher had been silently replaced by a web search on the headline",
+          source: "ADR 0021",
+        },
+        {
+          value: "4 of 9",
+          label: "cards in the last run before the fix contradicted or did not follow their source; not re-measured on a full run",
+          source: "ADR 0021",
+        },
+        {
+          value: "18 of 18",
+          label: "sample pages from 8 publishers gave readable body text after the fix",
+          source: "ADR 0021",
+        },
+      ],
+      diagram: 0,
+      shot: 1,
+      proofNote: "the Daily GK page in the app",
+      points: [
+        {
+          title: "The writer was not reading the article",
+          body: "It was being fed a search engine's summary of the headline. It now reads the article body, and an unreadable story is swapped for a backup.",
+        },
+        {
+          title: "A second model checks the first",
+          body: "A different model fact-checks each card against the source text. If it cannot be reached, cards are held back.",
+        },
+        {
+          title: "A hidden dialog fooled the paywall check",
+          body: "The check read the top of the page, where one publisher hides a subscribe box, so every article from it looked paywalled.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
       "Runs locally on a daily schedule. Not on the production server yet (no scheduler there), and the judge model is still being chosen.",

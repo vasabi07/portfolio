@@ -212,8 +212,10 @@ export interface Brief {
   // Index of the one diagram shown up front.
   diagram: number;
   points: { title: string; body: string }[];
+  // Index of the one capture or chart shown up front, for pages with no replay.
+  shot?: number;
   // What is inside the folded "More proof" section.
-  proofNote: string;
+  proofNote?: string;
 }
 
 export interface Project {

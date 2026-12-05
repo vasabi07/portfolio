@@ -769,6 +769,42 @@ export const PLATFORM_A: Project[] = [
       "PDF in, knowledge graph out: every page read by a vision model, then sections, figures, concepts and questions in Neo4j.",
     summary:
       "The browser uploads straight to object storage through a presigned URL. A Celery worker renders every page and sends it to a vision model (Qwen3-VL-30B), 16 pages at a time, which returns Markdown with headings, LaTeX and figure boxes. The worker rebuilds chapters and sections, crops figures, writes a short context line for each block, embeds it, extracts concepts, generates questions tagged to those concepts, and writes it all to Neo4j. Status lives in Postgres: READY or FAILED, and pages are charged only on success.",
+    brief: {
+      stats: [
+        {
+          value: "5 → 11-12 of 12",
+          label: "headings recovered on a 26-page physics chapter, old text path against a vision model on every page",
+          source: "ADR 0032",
+        },
+        {
+          value: "60 s",
+          label: "a 3-page PDF from upload queued to ready on the production server",
+          source: "deployment_notes §8",
+        },
+        {
+          value: "$0.0007",
+          label: "vision OCR cost per page, about $0.15 for a 214-page book",
+          source: "ADR 0032",
+        },
+      ],
+      diagram: 0,
+      shot: 0,
+      proofNote: "the graph one uploaded chapter became",
+      points: [
+        {
+          title: "Every page goes to a vision model",
+          body: "The old text path recovered 5 of 12 headings and attached none of 55 figures on one chapter. Vision got 11 to 12 headings and 12 to 13 figures, so figures are still the weak part.",
+        },
+        {
+          title: "The model was chosen by a bake-off",
+          body: "One model dropped headings and figures, one invented an image URL, the fastest dropped a minus sign in an equation. Qwen3-VL-30B got it right at $0.007 for 13 pages.",
+        },
+        {
+          title: "Reading the output found a real bug",
+          body: "Shuffled answer options kept their old letters, so 1,070 of 1,121 stored questions disagreed with their own answer key. The exam eval caught it and it was fixed.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
       "Running on the production server; a real PDF went from upload to READY in 60 seconds there.",

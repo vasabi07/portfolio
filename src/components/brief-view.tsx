@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ReplayVideo } from "./replay-video";
 import { StatGrid } from "./project-sections";
 import { SvgDiagramView } from "./svg-diagram";
+import { ProofList } from "./proof/proof-list";
 import type { Brief, Project } from "@/lib/types";
 
 // What a reader gets without opening anything: the replays, three numbers, one
@@ -9,6 +10,7 @@ import type { Brief, Project } from "@/lib/types";
 export function BriefView({ project, brief }: { project: Project; brief: Brief }) {
   const replays = project.replays ?? [];
   const diagram = project.diagrams?.[brief.diagram];
+  const shot = brief.shot === undefined ? undefined : project.shots?.[brief.shot];
   return (
     <>
       {replays.length > 0 && (
@@ -27,10 +29,19 @@ export function BriefView({ project, brief }: { project: Project; brief: Brief }
         </section>
       )}
 
-      <section className="mt-12">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">The numbers</h2>
-        <StatGrid stats={brief.stats} />
-      </section>
+      {replays.length === 0 && shot && (
+        <section className="mt-10">
+          <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">See it running</h2>
+          <ProofList shots={[shot]} />
+        </section>
+      )}
+
+      {brief.stats.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">The numbers</h2>
+          <StatGrid stats={brief.stats} />
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">Three things worth knowing</h2>

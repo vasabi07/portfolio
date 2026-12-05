@@ -16,9 +16,45 @@ export const PRODUCTION: Project[] = [
       "One DigitalOcean server running the whole backend in Docker Compose, with the graph database moved next to the API and HTTPS in front.",
     summary:
       "The whole backend runs on one DigitalOcean droplet in New York: the API with the voice agent, two background workers, Redis and Neo4j, behind nginx with a Let's Encrypt certificate at api.voxam.in. Data that matters to customers (accounts, payments, exam sessions, reports) stays in managed Postgres; everything on the box is either rebuildable or backed up. I gave each service a pinned image, a restart policy, a health check and a memory limit, so any one of them can crash and come back without taking the others down.",
+    brief: {
+      stats: [
+        {
+          value: "216 ms → 5 ms",
+          label: "round trip to Neo4j, after moving it from Singapore onto the production server",
+          source: "deployment_notes §7",
+        },
+        {
+          value: "1 s / 6 s",
+          label: "a worker killed with kill -9 was running again, then healthy; the API never missed a health check",
+          source: "deployment_notes §8",
+        },
+        {
+          value: "$48 / month",
+          label: "for the one server that ran the whole backend",
+          source: "deployment_notes §0, §1",
+        },
+      ],
+      diagram: 0,
+      shot: 2,
+      proofNote: "running services and the HTTPS check",
+      points: [
+        {
+          title: "Moving Neo4j cut the latency",
+          body: "Chat was slower on the server than on a laptop. The database was in Singapore, several round trips a search. On the box, median first word went from 5.31 s to 1.67 s.",
+        },
+        {
+          title: "Each piece can fail alone",
+          body: "Memory limits, restart policies and separate workers mean a bad PDF can only crash ingestion, and an unfinished report is queued again.",
+        },
+        {
+          title: "Only nginx faces the internet",
+          body: "A Docker port is reachable even with the firewall on, so nothing else publishes one, and Neo4j listens on the machine only.",
+        },
+      ],
+    },
     status: "live",
     statusNote:
-      "Live at api.voxam.in since 4 December 2026. Nightly backups to R2, a tested restore, an outside uptime check and the runbook are the next steps.",
+      "Went live at api.voxam.in on 4 December 2026; paused for now to save cost. Nightly backups to R2, a tested restore, an outside uptime check and the runbook are the next steps.",
     tags: ["Docker Compose", "nginx", "DigitalOcean"],
     stack: [
       "DigitalOcean droplet (NYC2, 4 vCPU, 8 GB)",

@@ -194,9 +194,9 @@ export default async function ProjectPage({ params }: PageProps) {
 
           <BriefView project={d} brief={d.brief} />
           <div className="mt-14 border-t border-border-1">
-            {d.shots && d.shots.length > 0 && (
-              <Fold title="More proof" note={d.brief.proofNote}>
-                <ProofList shots={d.shots} />
+            {d.shots && d.shots.some((_, i) => i !== d.brief?.shot) && (
+              <Fold title="More proof" note={d.brief.proofNote ?? "captures and charts"}>
+                <ProofList shots={d.shots.filter((_, i) => i !== d.brief?.shot)} />
               </Fold>
             )}
             <Fold title="All the numbers" note="before and after, with sample sizes">
