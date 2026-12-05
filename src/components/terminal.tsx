@@ -12,7 +12,7 @@ export function Terminal({ lines }: { lines: TerminalLine[] }) {
             />
           ))}
         </div>
-        <div className="text-fg-3 text-[10px] ml-1">~/project &mdash; zsh</div>
+        <div className="text-fg-3 text-[10px] ml-1">~/project &middot; zsh</div>
       </div>
       <div className="p-3.5 leading-[1.65]">
         {lines.map((l, i) => (

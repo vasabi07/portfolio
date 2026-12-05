@@ -25,8 +25,8 @@ export function Hero() {
       <p className="mt-5 max-w-[660px] font-mono text-[15px] md:text-[16px] leading-[1.6] text-fg-1">
         I built VOXAM end to end: an exam and study platform with voice exams,
         document chat, the pipelines behind them and the server they run on.
-        Each agent below has its own page, and each page starts with proof from
-        the running system before it explains any decision.
+        Each agent below has its own page: proof from the running system first
+        where it exists, then the decisions behind it.
       </p>
       <div className="mt-6 max-w-[660px] flex gap-3 items-start rounded-[6px] border border-ok/30 bg-ok/[0.05] px-4 py-3">
         <span className="mt-[6px] w-2 h-2 rounded-full bg-ok shrink-0" />

@@ -26,6 +26,9 @@ export function CurrentlyStrip() {
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
             Open to freelance work: voice agents, RAG, LLM integrations.
           </p>
+          {links.length === 0 && (
+            <p className="mt-2 font-mono text-[12px] text-warn">TODO: add email and LinkedIn.</p>
+          )}
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-mono">
             {links.map((l) => (
               <a

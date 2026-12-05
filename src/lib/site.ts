@@ -5,7 +5,7 @@ export const SITE = {
   fullName: "vasanthan arutselvan",
   role: "AI Engineer",
   location: "Chennai",
-  github: "https://github.com/vasabi07",
+  github: "", // not linked yet: code is available on request
   email: "", // add before launch
   linkedin: "", // add before launch
   upwork: "", // add before launch
