@@ -171,7 +171,7 @@ export const PLATFORM_B: Project[] = [
       {
         file: "/shots/correction/report.png",
         title: "A report after a voice exam",
-        caption: "Scores, per-question feedback and the '(after a cue)' marks.",
+        caption: "Per-question scores and feedback: a right option scored 50% because the explanation and the follow-up missed the point, with the key points covered and missed.",
       },
       {
         file: "/shots/correction/passage-breakdown.png",

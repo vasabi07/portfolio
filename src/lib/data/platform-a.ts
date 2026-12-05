@@ -273,7 +273,7 @@ export const PLATFORM_A: Project[] = [
       {
         file: "/shots/exam/voice-run-timeline.png",
         title: "Voice run timeline",
-        caption: "Data-channel cards arriving about a second before the examiner speaks them.",
+        caption: "A full CLAT voice run on the server: all 10 data-channel cards arrived 330 to 580 ms before the examiner spoke them, with no order or sync issues.",
       },
     ],
     lessons: [
