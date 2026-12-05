@@ -212,7 +212,7 @@ export const PRODUCTION: Project[] = [
           { cells: ["kill -9 the ingestion worker", "running in 1 s, healthy in 6 s, API 200 throughout"], best: true },
           { cells: ["Real 3-page PDF through the worker", "queued to READY in 60 s, then cleaned up"] },
           { cells: ["Bot student voice exam, 4 questions", "finished; median 3.7 s from student stop to voice"] },
-          { cells: ["Full exam to saved correction report", "report saved after 479 s"] },
+          { cells: ["Full exam to saved correction report", "report saved after 479 s (4 Dec, previous grading model)"] },
           { cells: ["Memory at rest, whole stack", "2.2 to 2.6 GB of 7.8 GB"] },
         ],
         source: "deployment_notes §6, §8 · commit ce1e9fd",

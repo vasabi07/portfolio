@@ -15,11 +15,11 @@ export const PLATFORM_B: Project[] = [
       "When an exam ends, my Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. I score multiple-choice answers on a mock in code with CLAT's negative marking. For voice, I let the model grade each answer from the transcript, because the reasoning matters, and then I recompute every total and breakdown in code. I save the report to Postgres and update the student's mastery graph in Neo4j.",
     status: "live",
     statusNote:
-      "I ran a full exam on my production server and got its report end to end on 4 December 2026 (479 s).",
+      "I moved reports to gpt-6.2-sol on 5 December 2026. Its times here come from replayed exam transcripts; the live end-to-end run on my server (4 December, 479 s) was on the previous model.",
     tags: ["evaluation", "Celery", "mastery graph"],
     stack: [
       "Celery (correction queue)",
-      "Kimi-K2.6 on DeepInfra",
+      "gpt-6.2-sol (OpenAI, reasoning effort low)",
       "Pydantic report schema",
       "Postgres (Supabase)",
       "Neo4j (mastery graph)",
@@ -33,19 +33,19 @@ export const PLATFORM_B: Project[] = [
         source: "ADR 0011 · evolution/02-correction-agent",
       },
       {
-        value: "64, 65, 64",
-        label: "the model's grades on three transcripts, against about 63 when I had Claude read the same answers",
-        source: "ADR 0024",
+        value: "48 to 65 s",
+        label: "per report on three saved 10-question exam transcripts, against 130 to 236 s on Kimi-K2.6 (477 s on a live exam)",
+        source: "ADR 0036",
       },
       {
-        value: "479 s",
-        label: "exam end to saved report on my production server, real code path, with /end-exam called twice to test it is safe",
-        source: "VOXAM commit ce1e9fd",
+        value: "4 of 4",
+        label: "questions where the two models differed most on which gpt-6.2-sol scored by my rubric; checked by having Claude read the transcripts, no API judge",
+        source: "ADR 0036",
       },
       {
-        value: "about $0.055",
-        label: "model cost to me per report (about 17k tokens in, 8.5k to 14k out, much of it reasoning)",
-        source: "voice_exam_correction_notes §9",
+        value: "about $0.07",
+        label: "model cost to me per report (about 17k tokens in, 3.7k out)",
+        source: "ADR 0036",
       },
       {
         value: "10× → 1×",
@@ -72,7 +72,7 @@ export const PLATFORM_B: Project[] = [
             { label: "Celery worker", sub: "correction queue" },
             { label: "Load paper + session", sub: "Redis, Postgres fallback" },
             { label: "Score in code", sub: "MCQs · +1 / -0.25 / 0", accent: true },
-            { label: "Kimi-K2.6", sub: "grades reasoning · writes feedback" },
+            { label: "gpt-6.2-sol", sub: "grades reasoning · writes feedback" },
             { label: "Recompute in code", sub: "totals · sections · Bloom · difficulty", accent: true },
             { label: "Report", sub: "Postgres" },
             { label: "Mastery update", sub: "Neo4j HAS_MASTERY / ATTEMPTED" },
@@ -128,9 +128,9 @@ export const PLATFORM_B: Project[] = [
         why: "In my April beta the model gave 100/100 to a session that did not deserve it: its totals did not match its own per-question scores. The bug was mine, asking a model to grade and do arithmetic in one pass, not the model's.",
       },
       {
-        ref: "ADR 0024",
-        title: "I chose Kimi-K2.6 for correction",
-        why: "Kimi-K2.5 was deprecated. I moved to K2.6 because it grades close to a careful reading (64, 65, 64 against about 63), and since the report is asynchronous I care more about agreement than its 94 to 236 s. I raised the output cap because it reasons before the JSON.",
+        ref: "ADR 0036",
+        title: "I moved correction from Kimi-K2.6 to gpt-6.2-sol",
+        why: "A real 3-question voice exam took 477 s to report, and the student waits on the results page. On the same three transcripts gpt-6.2-sol took 48, 65 and 53 s against Kimi's 236, 141 and 130 s, at about $0.07 a report against about $0.055. It also applies my rule that a point reached after a cue counts half, which Kimi ignored. Its scores are roughly 5 to 12 points stricter, so I do not compare reports from before 5 December one to one. Going back is one environment variable.",
       },
       {
         ref: "ADR 0034",
@@ -140,6 +140,17 @@ export const PLATFORM_B: Project[] = [
       },
     ],
     metrics: [
+      {
+        heading: "Choosing the grading model: same three transcripts",
+        caption: "Three saved 10-question Biology transcripts from a scripted student, my production correction agent and prompt; I changed only the model.",
+        headers: ["Model", "Time per report", "Total scores", "Cost per report"],
+        rows: [
+          { cells: ["Kimi-K2.6 (DeepInfra)", "236, 141, 130 s", "64, 65, 64", "about $0.055"] },
+          { cells: ["gpt-6.2-sol, reasoning effort low", "48, 65, 53 s", "61.3, 55.0, 51.9", "about $0.07"], best: true },
+        ],
+        caveat: "Three transcripts. The lower totals come from the half-credit rule now being applied, checked on four questions by having Claude read them.",
+        source: "ADR 0036",
+      },
       {
         heading: "The April beta report, re-scored",
         headers: ["Measure", "Original report", "After the fixes"],
@@ -152,8 +163,8 @@ export const PLATFORM_B: Project[] = [
         source: "ADR 0011 · evolution/02-correction-agent §3",
       },
       {
-        heading: "The grader on five live exams from the production server",
-        caption: "I had each report read against its transcript.",
+        heading: "The previous grader (Kimi-K2.6) on five live exams from my server",
+        caption: "These reports were written before I changed models. I had each one read against its transcript.",
         headers: ["Exam", "Score", "Time", "Read"],
         rows: [
           { cells: ["Biology, strong student", "88.5", "497 s", "fair"] },
@@ -178,7 +189,7 @@ export const PLATFORM_B: Project[] = [
           { x: 52, y: 73, head: "Key points covered and missed", text: "Each question carries key points from the paper; the report splits them by what the spoken answer actually covered." },
           { x: 87, y: 85.7, head: "One next step per question", text: "Plus five study steps for the whole exam higher up the page, and a short version of the report by email." },
         ],
-        source: "Captured on voxam.in (production), 5 Dec 2026. This report was written on 4 Dec by the correction model of the time (Kimi K2.6 on DeepInfra, about 8 minutes); reports now come from gpt-6.2-sol in under a minute (ADR 0036).",
+        source: "Captured on voxam.in (production), 5 Dec 2026. This report was written on 4 Dec by the correction model of the time (Kimi K2.6 on DeepInfra, about 8 minutes); I moved reports to gpt-6.2-sol the next day (ADR 0036).",
       },
       {
         file: "/shots/correction/passage-breakdown.png",
@@ -205,7 +216,7 @@ export const PLATFORM_B: Project[] = [
       {
         eyebrow: "DEC 2026",
         title: "Production found what my local runs did not",
-        body: "On the server, /end-exam crashed when credits were already deducted, so no report was queued, and every repeat call queued another paid correction. The results page also gave up after 4 minutes while reports take 2.5 to 9.5. I fixed all three and tested them on the server.",
+        body: "On the server, /end-exam crashed when credits were already deducted, so no report was queued, and every repeat call queued another paid correction. The results page also gave up after 4 minutes while reports then took 2.5 to 9.5. I fixed all three and tested them on the server.",
       },
     ],
     callout: {
@@ -213,11 +224,12 @@ export const PLATFORM_B: Project[] = [
       body: "I got a 100/100 that did not deserve it by asking the model to do arithmetic and judge in one pass. I never ask a model for a number I can compute.",
     },
     limits: [
-      "It is slow: 2.5 to 9.5 minutes per report, and the student waits for it after the exam.",
+      "A report still takes about a minute (48 to 65 s on replayed transcripts), and the student waits for it after the exam.",
+      "I have not yet measured the new model on CLAT text mocks of 120 questions.",
       "I have shown agreement with a careful reading on a handful of transcripts only.",
       "On voice exams I still let the model grade the option pick; I could score it in code from the answer the screen registered.",
       "I do not score the quality of the examiner's own follow-ups.",
-      "It depends on my prepaid DeepInfra balance; when that ran out on 27 November, reports failed (as FAILED, not as fake reports).",
+      "Each report is paid from a prepaid OpenAI balance. When a balance ran out on DeepInfra on 27 November, reports failed (as FAILED, not as fake reports).",
     ],
   },
 
