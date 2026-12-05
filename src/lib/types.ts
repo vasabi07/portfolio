@@ -29,7 +29,7 @@ export interface Fact {
   value: string;
 }
 
-// Kept for the measured-numbers table that is filled in after the demo recordings.
+// Rows of a measured-numbers table.
 export interface LatencyRow {
   name: string;
   cols: (number | string)[];
@@ -195,6 +195,16 @@ export interface Loop {
   front: Point[];
 }
 
+// A short silent replay rebuilt from a real session (not a screen recording).
+export interface Replay {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  title: string;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   num: string;
@@ -216,7 +226,7 @@ export interface Project {
   lessons: Point[];
   callout?: { title: string; body: string };
   commands?: { heading: string; lines: TerminalLine[] };
-  demo?: { youtubeId?: string; note: string };
+  replays?: Replay[];
   measured?: Measured;
   diagrams?: SvgDiagram[];
   stats?: Stat[];

@@ -264,6 +264,24 @@ export const PLATFORM_A: Project[] = [
         source: "ADR 0024",
       },
     ],
+    replays: [
+      {
+        src: "/videos/workspace-replay.mp4",
+        poster: "/videos/workspace-replay-poster.jpg",
+        width: 1200,
+        height: 820,
+        title: "Workspace exam: a follow-up on a short story",
+        caption: "Replay of a real exam session: the examiner's lines are word for word from the exam agent; the student's lines are typed stand-ins. Sound off.",
+      },
+      {
+        src: "/videos/clat-replay.mp4",
+        poster: "/videos/clat-replay-poster.jpg",
+        width: 1200,
+        height: 820,
+        title: "CLAT exam: passage on screen, two questions",
+        caption: "Replay of a real exam session: the examiner's lines are word for word from the exam agent; the student's lines are typed stand-ins. Sound off.",
+      },
+    ],
     shots: [
       {
         file: "/shots/exam/exam-room.png",
@@ -332,9 +350,6 @@ export const PLATFORM_A: Project[] = [
       "Latency numbers come from a bot student, one exam per setting; behaviour numbers from one actor and one grader.",
       "gpt-4.1-mini retires on 14 January 2027; the examiner model is one environment variable, and this eval is the test to rerun on any replacement.",
     ],
-    demo: {
-      note: "Video pending: one full voice exam with follow-ups, then its report. Until then, the captures and the run timeline below are the proof.",
-    },
   },
 
   // ── 02 CHAT AGENT ─────────────────────────────────────────────────────
@@ -577,6 +592,16 @@ export const PLATFORM_A: Project[] = [
           { cells: ["Recall across 12 synthetic chats", "12 of 12"] },
         ],
         source: "chat_agent_eval_report · chat_general_eval_report · ADR 0030, 0031",
+      },
+    ],
+    replays: [
+      {
+        src: "/videos/chat-replay.mp4",
+        poster: "/videos/chat-replay-poster.jpg",
+        width: 1600,
+        height: 1000,
+        title: "A question, a cited answer, the page",
+        caption: "Replay of a real chat on voxam.in: question and answer word for word; textbook pages blurred apart from headings.",
       },
     ],
     shots: [

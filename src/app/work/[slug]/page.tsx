@@ -5,7 +5,7 @@ import { StackList } from "@/components/tag";
 import { FlowDiagram } from "@/components/flow-diagram";
 import { SvgDiagramView } from "@/components/svg-diagram";
 import { StatusBadge } from "@/components/status-badge";
-import { DemoSlot } from "@/components/demo-slot";
+import { ReplayVideo } from "@/components/replay-video";
 import { NumbersSlot } from "@/components/numbers-slot";
 import { Terminal } from "@/components/terminal";
 import { DecisionList, LimitsList, MetricTables, StatGrid } from "@/components/project-sections";
@@ -99,16 +99,19 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
       )}
 
-      {((d.shots && d.shots.length > 0) || d.demo) && (
+      {((d.shots && d.shots.length > 0) || d.replays) && (
         <section className="mt-10">
           <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">See it running</h2>
           <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-            Captures from the running system and charts drawn from real runs. Tap a
-            capture to open it full size.
+            {d.replays ? "Short replays rebuilt from real sessions, then captures" : "Captures"} from
+            the running system and charts drawn from real runs. Tap a capture to open it
+            full size.
           </p>
-          {d.demo && (
-            <div className="mb-10">
-              <DemoSlot youtubeId={d.demo.youtubeId} note={d.demo.note} />
+          {d.replays && (
+            <div className="mb-12 flex flex-col gap-10">
+              {d.replays.map((r) => (
+                <ReplayVideo key={r.src} replay={r} />
+              ))}
             </div>
           )}
           {d.shots && <ProofList shots={d.shots} />}
