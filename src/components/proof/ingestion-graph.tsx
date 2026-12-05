@@ -73,8 +73,8 @@ export function IngestionGraph() {
         </Branch>
       </div>
       <p className="mt-4 mb-0 font-mono text-[11px] leading-[1.6] text-fg-3">
-        Section 6.1.1 is opened out. Uploads get no REQUIRES links: prerequisites are hand-curated
-        for CLAT content only, never guessed for uploads.
+        Section 6.1.1 is opened out. Uploads get no REQUIRES links: I curate prerequisites by hand
+        for CLAT content only and never guess them for uploads.
       </p>
     </Panel>
   );

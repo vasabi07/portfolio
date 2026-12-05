@@ -13,12 +13,12 @@ export const PRODUCTION: Project[] = [
     eyebrow: "INFRA · PRODUCTION",
     title: "Production Deployment",
     blurb:
-      "One DigitalOcean server running the whole backend in Docker Compose, with the graph database moved next to the API and HTTPS in front.",
+      "I run the whole backend on one DigitalOcean server in Docker Compose, with the graph database moved next to the API and HTTPS in front.",
     summary:
-      "Everything that is ours runs on one DigitalOcean droplet in New York: the API with the voice agent, two background workers, Redis and Neo4j, behind nginx with a Let's Encrypt certificate at api.voxam.in. Data that matters to customers (accounts, payments, exam sessions, reports) stays in managed Postgres; everything on the box is either rebuildable or backed up. Each service has a pinned image, a restart policy, a health check and a memory limit, so any one of them can crash and come back without taking the others down.",
+      "I run everything of mine on one DigitalOcean droplet in New York: the API with the voice agent, two background workers, Redis and Neo4j, behind nginx with a Let's Encrypt certificate at api.voxam.in. I keep the data that matters to customers (accounts, payments, exam sessions, reports) in managed Postgres; everything on the box is either rebuildable or backed up. I gave each service a pinned image, a restart policy, a health check and a memory limit, so any one of them can crash and come back without taking the others down.",
     status: "live",
     statusNote:
-      "Live at api.voxam.in since 4 December 2026. Nightly backups to R2, a tested restore, an outside uptime check and the runbook are the next steps.",
+      "Live at api.voxam.in since 4 December 2026. My next steps are nightly backups to R2, a tested restore, an outside uptime check and the runbook.",
     tags: ["Docker Compose", "nginx", "DigitalOcean"],
     stack: [
       "DigitalOcean droplet (NYC2, 4 vCPU, 8 GB)",
@@ -35,7 +35,7 @@ export const PRODUCTION: Project[] = [
     stats: [
       {
         value: "5.31 s → 1.67 s",
-        label: "chat first word on document questions, median, after moving Neo4j from Singapore onto the server (p90 8.59 s → 2.18 s)",
+        label: "chat first word on document questions, median, after I moved Neo4j from Singapore onto the server (p90 8.59 s → 2.18 s)",
         source: "deployment_notes §7",
       },
       {
@@ -45,12 +45,12 @@ export const PRODUCTION: Project[] = [
       },
       {
         value: "1 s / 6 s",
-        label: "a worker killed with kill -9 was running again in 1 s and healthy in 6 s; the API never missed a health check",
+        label: "I killed a worker with kill -9: it was running again in 1 s and healthy in 6 s, and the API never missed a health check",
         source: "deployment_notes §8",
       },
       {
         value: "7,252 / 12,736",
-        label: "nodes and relationships copied from Aura and verified, with the same top vector search hits on both sides",
+        label: "nodes and relationships I copied from Aura and verified, with the same top vector search hits on both sides",
         source: "deployment_notes §5",
       },
       {
@@ -60,7 +60,7 @@ export const PRODUCTION: Project[] = [
       },
       {
         value: "$48 / month",
-        label: "for the droplet; Neo4j moved onto it at no extra cost",
+        label: "what I pay for the droplet; moving Neo4j onto it cost nothing extra",
         source: "deployment_notes §0, §1",
       },
     ],
@@ -104,75 +104,75 @@ export const PRODUCTION: Project[] = [
     how: [
       {
         eyebrow: "WHERE",
-        title: "Next to the services it waits on",
-        body: "OpenAI, LiveKit and Deepgram all have capacity on the US east coast, and the voice exam waits on them every turn. From the New York box OpenAI is about 5 ms away.",
+        title: "I put it next to the services it waits on",
+        body: "OpenAI, LiveKit and Deepgram all have capacity on the US east coast, and my voice exam waits on them every turn. From my New York box OpenAI is about 5 ms away.",
       },
       {
         eyebrow: "WHY COMPOSE",
-        title: "Compose, not Kubernetes",
-        body: "One server and one engineer. Compose gives what matters at this size in one file: restart policies, health checks, memory limits, volumes and an internal network. Kubernetes earns its cost with many nodes, replicas and autoscaling.",
+        title: "I chose Compose, not Kubernetes",
+        body: "I am one engineer with one server. Compose gives me what matters at this size in one file: restart policies, health checks, memory limits, volumes and an internal network. Kubernetes earns its cost with many nodes, replicas and autoscaling.",
       },
       {
         eyebrow: "HARDENING",
-        title: "Locked down before any app ran",
-        body: "OS updates with unattended security patches, a firewall allowing only SSH, 80 and 443 (SSH allowed before it was switched on), a deploy user, root login off after the new login was tested, key-only SSH, and 2 GB of swap.",
+        title: "I locked it down before any app ran",
+        body: "I set up OS updates with unattended security patches, a firewall allowing only SSH, 80 and 443 (SSH allowed before I switched it on), a deploy user, root login off after I had tested the new login, key-only SSH, and 2 GB of swap.",
       },
       {
         eyebrow: "THE DOCKER TRAP",
         title: "Docker bypasses the firewall",
-        body: "A port published as 8000:8000 is open to the internet even with ufw on, because Docker's iptables rules run first. So nothing publishes a port except nginx; Neo4j listens on 127.0.0.1 only and everything else is on the internal network.",
+        body: "A port published as 8000:8000 is open to the internet even with ufw on, because Docker's iptables rules run first. So I let nothing publish a port except nginx; Neo4j listens on 127.0.0.1 only and everything else is on the internal network.",
       },
       {
         eyebrow: "CRASH ISOLATION",
-        title: "Each piece can fail alone",
-        body: "Memory limits mean a runaway process is killed and restarted instead of starving the voice agent. Jobs are acknowledged only after they finish and requeued if a worker dies, so a crash mid-report reruns the report. A bad PDF can only crash the ingestion container.",
+        title: "I let each piece fail alone",
+        body: "My memory limits mean a runaway process is killed and restarted instead of starving the voice agent. Jobs are acknowledged only after they finish and requeued if a worker dies, so a crash mid-report reruns the report. A bad PDF can only crash the ingestion container.",
       },
       {
         eyebrow: "HTTPS",
-        title: "Certificates that renew without downtime",
-        body: "Let's Encrypt with the webroot method, so nginx never stops to issue or renew. Tested with a staging dry run first, renewal runs twice a day from cron, and config changes go through nginx -t and a graceful reload.",
+        title: "I renew certificates without downtime",
+        body: "I use Let's Encrypt with the webroot method, so nginx never stops to issue or renew. I tested with a staging dry run first, renewal runs twice a day from cron, and config changes go through nginx -t and a graceful reload.",
       },
       {
         eyebrow: "DATA COPY",
-        title: "A verified migration off Aura",
-        body: "Aura Free cannot export, so a copy script reads in read-only sessions, recreates constraints and indexes, then verifies counts per label and type, embeddings, and the same vector search on both sides. Run through an SSH tunnel so no password touched the server.",
+        title: "I verified the migration off Aura",
+        body: "Aura Free cannot export, so I wrote a copy script that reads in read-only sessions, recreates constraints and indexes, then verifies counts per label and type, embeddings, and the same vector search on both sides. I ran it through an SSH tunnel so no password touched the server.",
       },
       {
         eyebrow: "DEPLOYS",
-        title: "Exactly one commit on the server",
-        body: "Code ships with git archive of one commit, unpacked into a fresh folder and swapped in, with the commit id written to a file. Secrets are piped over SSH into a mode-600 file and never baked into an image.",
+        title: "I keep exactly one commit on the server",
+        body: "I ship code with git archive of one commit, unpack it into a fresh folder and swap it in, with the commit id written to a file. I pipe secrets over SSH into a mode-600 file and never bake them into an image.",
       },
     ],
     decisions: [
       {
         ref: "Notes §1",
-        title: "Neo4j on the box, not managed Aura",
-        why: "Aura Free in Singapore cost 216 ms per round trip and about 2 s per chat search. The data in Neo4j is mostly rebuildable (curated content from git, uploads from R2), and what is not rebuildable lives in managed Postgres. Move to Aura in AWS N. Virginia once there is more than one app server.",
+        title: "I put Neo4j on the box, not on managed Aura",
+        why: "Aura Free in Singapore cost me 216 ms per round trip and about 2 s per chat search. The data in Neo4j is mostly rebuildable (curated content from git, uploads from R2), and what is not rebuildable lives in managed Postgres. I will move to Aura in AWS N. Virginia once I have more than one app server.",
       },
       {
         ref: "Notes §0",
-        title: "Back up the data, not the disk",
-        why: "DigitalOcean's disk backups image a running database mid-write and live with the same provider. A Neo4j dump and a Redis snapshot to Cloudflare R2, with one restore actually tested, is the plan instead.",
+        title: "I back up the data, not the disk",
+        why: "DigitalOcean's disk backups image a running database mid-write and live with the same provider. My plan instead is a Neo4j dump and a Redis snapshot to Cloudflare R2, with one restore actually tested.",
       },
       {
         ref: "Notes §6",
-        title: "Redis with no eviction policy",
-        why: "Redis holds live exam state and the job queue. An eviction policy would silently delete a live exam or a queued report under memory pressure; a memory limit and an alert are better than silent data loss.",
+        title: "I run Redis with no eviction policy",
+        why: "Redis holds my live exam state and job queue. An eviction policy would silently delete a live exam or a queued report under memory pressure; I would rather have a memory limit and an alert than lose data silently.",
       },
       {
         ref: "Notes §8",
-        title: "Two worker containers, not one",
-        why: "A 25-minute PDF never sits in front of a student's report, and a PDF that eats memory can only crash its own container. Same image, different command.",
+        title: "I run two worker containers, not one",
+        why: "I do not want a 25-minute PDF to sit in front of a student's report, and a PDF that eats memory should only crash its own container. Same image, different command.",
       },
       {
         ref: "ADR 0013",
-        title: "The voice agent stays inside the API process, for now",
-        why: "Fine for one server. The accepted cost: a deploy restarts live exams, which is why Docker's live-restore is on so a Docker upgrade does not.",
+        title: "I keep the voice agent inside the API process, for now",
+        why: "It is fine for one server. The cost I accept: a deploy restarts live exams, which is why I turned Docker's live-restore on, so a Docker upgrade does not.",
       },
     ],
     metrics: [
       {
-        heading: "Did moving Neo4j work? Chat latency, same 18 questions",
+        heading: "Did my Neo4j move work? Chat latency, same 18 questions",
         headers: ["Turns that search (14 paired)", "Home + Aura", "Server + Aura Singapore", "Server + Neo4j on the box"],
         rows: [
           { cells: ["First word, median", "4.29 s", "5.31 s", "1.67 s"], best: true },
@@ -181,7 +181,7 @@ export const PRODUCTION: Project[] = [
           { cells: ["Turns with no search (3), first word", "0.95 s", "0.46 s", "0.52 s"] },
         ],
         caveat:
-          "Every one of the 14 searched questions got faster, by 2.4 to 6.9 s. 12 of 15 cited exactly the same documents; the other 3 were read and are correct. OpenAI cost of the run: $0.054.",
+          "Every one of the 14 searched questions got faster, by 2.4 to 6.9 s. 12 of 15 cited exactly the same documents; I read the other 3 and they are correct. OpenAI cost of the run: $0.054.",
         source: "deployment_notes §7",
       },
       {
@@ -228,7 +228,7 @@ export const PRODUCTION: Project[] = [
       {
         file: "/shots/deploy/crash-test.png",
         title: "The crash test",
-        caption: "kill -9 on the worker, Docker restarting it, the API's health checks unbroken.",
+        caption: "I run kill -9 on the worker, Docker restarts it, and the API's health checks stay unbroken.",
       },
       {
         live: "deploy-https",
@@ -239,48 +239,48 @@ export const PRODUCTION: Project[] = [
       {
         live: "deploy-latency",
         title: "Latency before and after",
-        caption: "The chat latency run against Aura and against Neo4j on the box.",
+        caption: "My chat latency run against Aura and against Neo4j on the box.",
         source: "docs/topics/deployment_notes.html, section 7.",
       },
     ],
     lessons: [
       {
         eyebrow: "INCIDENT",
-        title: "A copied .env exposed a test endpoint for four minutes",
-        body: "The API decided it was in production from its CORS setting, and the laptop's file said localhost. So it ran in development mode, which publishes /docs and an unauthenticated /ingest-local test route. Fixed within minutes; the access log showed zero requests to it. The root cause, inferring 'production' from an unrelated setting, is on the fix list.",
+        title: "My copied .env exposed a test endpoint for four minutes",
+        body: "My API decided it was in production from its CORS setting, and my laptop's file said localhost. So it ran in development mode, which publishes /docs and an unauthenticated /ingest-local test route. I fixed it within minutes; the access log showed zero requests to it. The root cause, inferring 'production' from an unrelated setting, is on my fix list.",
       },
       {
         eyebrow: "CAUGHT BEFORE IT BIT",
-        title: "nginx would have sent traffic to a dead IP",
-        body: "nginx resolves the API's name once at load, and each deploy can give the container a new IP, which means 502s until a reload. Now nginx re-resolves through Docker's DNS every 10 s. Proved by forcing the API onto a new IP and getting 200s without a reload.",
+        title: "My nginx would have sent traffic to a dead IP",
+        body: "nginx resolves the API's name once at load, and each deploy can give the container a new IP, which means 502s until a reload. I made nginx re-resolve through Docker's DNS every 10 s, and proved it by forcing the API onto a new IP and getting 200s without a reload.",
       },
       {
         eyebrow: "GOTCHA",
-        title: "One environment variable put Neo4j in a restart loop",
-        body: "The Neo4j image turns every NEO4J_ variable into a config key. An extra NEO4J_PASSWORD became an unknown setting and strict validation refused to start. The fix came from reading the logs before changing anything.",
+        title: "One environment variable put my Neo4j in a restart loop",
+        body: "The Neo4j image turns every NEO4J_ variable into a config key. My extra NEO4J_PASSWORD became an unknown setting and strict validation refused to start. I found it by reading the logs before changing anything.",
       },
       {
         eyebrow: "GAP CLOSED",
-        title: "The server had no worker, so no report was ever made",
-        body: "Exams ended and queued corrections that nothing picked up. The two worker containers closed that gap; the first upload would also have failed because the production file lacked the OCR setting, which was added before any student hit it.",
+        title: "My server had no worker, so no report was ever made",
+        body: "Exams ended and queued corrections that nothing picked up. I closed that gap with the two worker containers; the first upload would also have failed because my production file lacked the OCR setting, which I added before any student hit it.",
       },
       {
         eyebrow: "FOUND ON VOXAM.IN",
-        title: "The first real use broke in the front end",
-        body: "Create Exam called http://localhost:8000; /end-exam crashed when credits were already deducted, so no report was queued; and each repeat call queued another paid correction. All fixed and tested on the server.",
+        title: "My first real use broke in the front end",
+        body: "Create Exam called http://localhost:8000; /end-exam crashed when credits were already deducted, so no report was queued; and each repeat call queued another paid correction. I fixed all of them and tested on the server.",
       },
     ],
     callout: {
-      title: "measure before moving anything",
-      body: "Chat was 2 seconds slower on the server than on a laptop. The benchmark showed why (216 ms per round trip to Singapore, several per search) before anything moved, and the same 18 questions were rerun after.",
+      title: "I measure before moving anything",
+      body: "Chat was 2 seconds slower on my server than on my laptop. I benchmarked why (216 ms per round trip to Singapore, several per search) before I moved anything, and reran the same 18 questions after.",
     },
     limits: [
-      "One box is one point of failure. Recovery is a new droplet, the runbook, and last night's dump from R2.",
-      "Nightly backups, a tested restore and an outside uptime check are not done yet.",
-      "Production mode is still inferred from the CORS setting; an explicit ENV=production switch is planned.",
-      "The server's .env has 47 keys, more than the services need; trimming to least privilege is noted.",
-      "Images are built on the server; a registry with commit-tagged images would make rollback one command.",
-      "Container memory limits add up to more than the box has; they are ceilings, and a 90% memory alert is the backstop.",
+      "One box is one point of failure for me. My recovery is a new droplet, the runbook, and last night's dump from R2.",
+      "I have not done nightly backups, a tested restore or an outside uptime check yet.",
+      "I still infer production mode from the CORS setting; I plan an explicit ENV=production switch.",
+      "My server's .env has 47 keys, more than the services need; I have noted that I should trim it to least privilege.",
+      "I build images on the server; a registry with commit-tagged images would make rollback one command.",
+      "My container memory limits add up to more than the box has; they are ceilings, and a 90% memory alert is my backstop.",
     ],
   },
 ];

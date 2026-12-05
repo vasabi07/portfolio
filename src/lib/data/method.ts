@@ -10,12 +10,12 @@ export const METHOD: Project[] = [
     eyebrow: "MODELS · FINE-TUNING",
     title: "Proctor Fine-Tune (LoRA)",
     blurb:
-      "A 14B open-weight model fine-tuned to behave like the exam proctor, tool calls included.",
+      "I fine-tuned a 14B open-weight model to behave like my exam proctor, tool calls included.",
     summary:
-      "The goal was an open-weight backup for the hosted examiner model. Synthetic multi-turn tool-calling data covers eight proctor behaviours. A LoRA adapter is trained on a bf16 Qwen2.5-14B-Instruct base on a rented A100, served with vLLM, and scored with a behavioural eval against the hosted baseline.",
+      "I wanted an open-weight backup for the hosted examiner model. I generated synthetic multi-turn tool-calling data covering eight proctor behaviours, trained a LoRA adapter on a bf16 Qwen2.5-14B-Instruct base on a rented A100, served it with vLLM, and scored it with a behavioural eval against the hosted baseline.",
     status: "experiment",
     statusNote:
-      "Recorded as an experiment, not an adoption. Results are added to this page after a re-run.",
+      "I record this as an experiment, not an adoption. I will add results here after a re-run.",
     tags: ["LoRA", "vLLM", "tool calling"],
     stack: [
       "Qwen2.5-14B-Instruct",
@@ -49,45 +49,45 @@ export const METHOD: Project[] = [
     how: [
       {
         eyebrow: "DATA",
-        title: "Eight behaviours per question",
-        body: "A bare option, an option with reasoning, 'I don't know', a skip request, a hint request, frustration, a blocked advance to recover from, and a probe cap reached. Each question gets three phrasings of each.",
+        title: "I cover eight behaviours per question",
+        body: "A bare option, an option with reasoning, 'I don't know', a skip request, a hint request, frustration, a blocked advance to recover from, and a probe cap reached. I give each question three phrasings of each.",
       },
       {
         eyebrow: "TOOLS",
-        title: "Tool calling is the point",
-        body: "The model must call advance_to_next_question only after probing, and must read the runner's error message and probe instead of retrying in a loop.",
+        title: "Tool calling is the point for me",
+        body: "I need the model to call advance_to_next_question only after probing, and to read the runner's error message and probe instead of retrying in a loop.",
       },
       {
         eyebrow: "WHY LORA",
-        title: "bf16 LoRA, not QLoRA or full SFT",
-        body: "Full fine-tuning does not fit one GPU. 4-bit QLoRA degrades the base the behaviour sits on. bf16 LoRA fits an 80GB card, trains under 1% of the parameters, and merges with no inference overhead.",
+        title: "I chose bf16 LoRA, not QLoRA or full SFT",
+        body: "Full fine-tuning does not fit one GPU, and 4-bit QLoRA degrades the base the behaviour sits on. bf16 LoRA fits an 80GB card, trains under 1% of the parameters, and merges with no inference overhead.",
       },
       {
         eyebrow: "SERVING",
         title: "Served like production",
-        body: "vLLM exposes an OpenAI-compatible endpoint with a tool-call parser for the model's format, so the agent code does not change.",
+        body: "I serve it with vLLM, which exposes an OpenAI-compatible endpoint with a tool-call parser for the model's format, so my agent code does not change.",
       },
       {
         eyebrow: "EVAL",
-        title: "Behaviour, not loss curves",
-        body: "Eight behavioural metrics on held-out data, including false-advance rate, correct advance, error recovery, hint refusal, skip compliance and a voice-length limit, compared with the hosted model.",
+        title: "I judge behaviour, not loss curves",
+        body: "I measure eight behavioural metrics on held-out data, including false-advance rate, correct advance, error recovery, hint refusal, skip compliance and a voice-length limit, and compare with the hosted model.",
       },
     ],
     lessons: [
       {
         eyebrow: "AUG 2026",
-        title: "Pick the model the tooling supports",
-        body: "The plan started on a multimodal 12B. It switched to Qwen2.5-14B-Instruct for native tool calling, a clean text tokenizer and a vLLM parser for its format.",
+        title: "I picked the model the tooling supports",
+        body: "I started the plan on a multimodal 12B and switched to Qwen2.5-14B-Instruct for native tool calling, a clean text tokenizer and a vLLM parser for its format.",
       },
       {
         eyebrow: "AUG 2026",
-        title: "The version matrix was the real work",
-        body: "Serving failed on driver, torch and triton mismatches. The log keeps the one combination that worked and every failure on the way, so the next run is not a rediscovery.",
+        title: "The version matrix was my real work",
+        body: "Serving failed on driver, torch and triton mismatches. I logged the one combination that worked and every failure on the way, so my next run is not a rediscovery.",
       },
       {
         eyebrow: "AUG 2026",
-        title: "Label it an experiment",
-        body: "The decision record marks it as an experiment so nobody mistakes a trained adapter for a production model.",
+        title: "I label it an experiment",
+        body: "My decision record marks it as an experiment, so nobody mistakes a trained adapter for a production model.",
       },
     ],
     commands: {
@@ -109,12 +109,12 @@ export const METHOD: Project[] = [
     eyebrow: "ENGINEERING · TESTING",
     title: "Agent Test & Eval Harnesses",
     blurb:
-      "How the agents are tested: a text-only harness, named behaviour checks, transcript replays and static guards.",
+      "How I test my agents: a text-only harness, named behaviour checks, transcript replays and static guards.",
     summary:
-      "Voice agents are slow to test by calling them. The harness drives the real LangGraph agent with scripted student turns and no STT, TTS or LiveKit, so behaviour is testable in seconds. On top of it sit named behaviour checks per scenario, replays of real beta transcripts, model-comparison runs, and offline unit tiers with static guards.",
+      "Voice agents are slow to test by calling them. My harness drives the real LangGraph agent with scripted student turns and no STT, TTS or LiveKit, so I can test behaviour in seconds. On top of it I added named behaviour checks per scenario, replays of real beta transcripts, model-comparison runs, and offline unit tiers with static guards.",
     status: "internal",
     statusNote:
-      "Developer tooling. Runs offline except the suites that call a live model.",
+      "My developer tooling. It runs offline except the suites that call a live model.",
     tags: ["pytest", "evals", "replay"],
     stack: [
       "pytest",
@@ -155,44 +155,44 @@ export const METHOD: Project[] = [
       {
         eyebrow: "TEXT HARNESS",
         title: "No audio needed",
-        body: "Scripted student turns drive the real agent graph, so a full 10-question session runs without a live call, on a laptop, with per-turn latency recorded.",
+        body: "My scripted student turns drive the real agent graph, so I can run a full 10-question session without a live call, on a laptop, with per-turn latency recorded.",
       },
       {
         eyebrow: "CHECKS",
         title: "Named behaviour checks",
-        body: "Each scenario asserts specific behaviours: asked why, no answer leaked, Bloom cap respected, advanced, legal probe, transition announced, option detected.",
+        body: "In each scenario I assert specific behaviours: asked why, no answer leaked, Bloom cap respected, advanced, legal probe, transition announced, option detected.",
       },
       {
         eyebrow: "REPLAY",
-        title: "Replay what really happened",
-        body: "Real beta transcripts are replayed against new prompts and code, so a fix is checked against the cases that actually failed.",
+        title: "I replay what really happened",
+        body: "I replay real beta transcripts against new prompts and code, so I check a fix against the cases that actually failed.",
       },
       {
         eyebrow: "COMPARE",
         title: "Model and retrieval comparisons",
-        body: "LLM-judged comparisons for the examiner, routing and time-to-first-token probes for chat, and a retrieval A/B. Decisions cite the run.",
+        body: "LLM-judged comparisons for the examiner, routing and time-to-first-token probes for chat, and a retrieval A/B. My decisions cite the run.",
       },
       {
         eyebrow: "TIERS",
-        title: "Offline tiers and static guards",
-        body: "Unit tests run offline. Integration tests sit behind a flag. Static guards cover breakages that shipped once, so they cannot ship twice.",
+        title: "I keep offline tiers and static guards",
+        body: "My unit tests run offline and integration tests sit behind a flag. I added static guards for breakages that shipped once, so they cannot ship twice.",
       },
     ],
     lessons: [
       {
         eyebrow: "APR 2026",
         title: "A harness that gates nothing is just a report",
-        body: "One harness flagged a regression and nothing was wired to stop on it.",
+        body: "One of my harnesses flagged a regression and I had nothing wired to stop on it.",
       },
       {
         eyebrow: "OCT 2026",
-        title: "Evidence has to live in the repo",
-        body: "Most eval code and reports were gitignored, so the evidence behind decisions was missing. They are tracked now.",
+        title: "My evidence has to live in the repo",
+        body: "I had gitignored most eval code and reports, so the evidence behind my decisions was missing. I track them now.",
       },
       {
         eyebrow: "ALWAYS",
-        title: "Every decision has a record",
-        body: "Options tried, what was measured, what was picked and what it cost, with links to the code or run behind it.",
+        title: "I give every decision a record",
+        body: "What I tried, what I measured, what I picked and what it cost, with links to the code or run behind it.",
       },
     ],
   },

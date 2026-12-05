@@ -13,7 +13,7 @@ export function ArchitectureSection() {
       <SvgDiagramView diagram={SYSTEM_MAP} id="system-map" />
 
       <h2 className="mt-12 mb-3 font-mono text-[18px] font-medium text-fg-0">
-        Four data stores, four jobs
+        Where I keep what: four stores, four jobs
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {STORES.map((s) => (
@@ -27,7 +27,7 @@ export function ArchitectureSection() {
         ))}
       </div>
 
-      <h2 className="mt-12 mb-3 font-mono text-[18px] font-medium text-fg-0">Design rules</h2>
+      <h2 className="mt-12 mb-3 font-mono text-[18px] font-medium text-fg-0">Rules I build by</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 border-t border-dashed border-border-1 pt-5">
         {PRINCIPLES.map((p) => (
           <div key={p.title}>
@@ -38,7 +38,7 @@ export function ArchitectureSection() {
       </div>
 
       <div className="mt-10 border border-accent/30 bg-accent/[0.05] rounded-[6px] p-5">
-        <Eyebrow accent>KNOWN TRADE-OFFS</Eyebrow>
+        <Eyebrow accent>TRADE-OFFS I ACCEPTED</Eyebrow>
         <ul className="mt-3 m-0 pl-5 list-disc flex flex-col gap-2 font-mono text-[12px] leading-[1.65] text-fg-1">
           {TRADEOFFS.map((t) => (
             <li key={t}>{t}</li>

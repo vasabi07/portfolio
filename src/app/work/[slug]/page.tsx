@@ -101,9 +101,9 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {((d.shots && d.shots.length > 0) || d.demo) && (
         <section className="mt-10">
-          <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">Proof</h2>
+          <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">See it running</h2>
           <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-            Captures from the running system and charts drawn from real runs. Tap a
+            Captures from my running system and charts drawn from my real runs. Tap a
             capture to open it full size.
           </p>
           {d.demo && (
@@ -116,17 +116,17 @@ export default async function ProjectPage({ params }: PageProps) {
       )}
 
       <section className="mt-14">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">Headline numbers</h2>
+        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">What I measured</h2>
         {d.stats && d.stats.length > 0 && <StatGrid stats={d.stats} />}
         {d.metrics && d.metrics.length > 0 ? (
           <div className="mt-10">
             <h3 className="mb-1.5 font-mono text-[17px] font-medium text-fg-0">
-              {d.measured?.heading ?? "Measured: before and after"}
+              {d.measured?.heading ?? "Before and after my changes"}
             </h3>
             <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-              Numbers are copied from the eval reports and decision records in the VOXAM
-              repo, with the sample size. Highlighted rows are what runs today. Grading was
-              done by reading the answers, never by a model acting as judge.
+              I copied these from my eval reports and decision records, with the sample
+              size. Highlighted rows are what I run today. Answers were graded by reading
+              them, with no model judge wired into the pipeline.
             </p>
             <MetricTables tables={d.metrics} />
           </div>
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: PageProps) {
       </section>
 
       <section className="mt-14">
-        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">How it works</h2>
+        <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">How I built it</h2>
         <p className="max-w-[760px] font-mono text-[14px] leading-[1.7] text-fg-1">{d.summary}</p>
 
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 border-t border-dashed border-border-1 border-b py-[18px] gap-y-4">
@@ -195,11 +195,11 @@ export default async function ProjectPage({ params }: PageProps) {
       {d.decisions && d.decisions.length > 0 && (
         <section className="mt-14">
           <h2 className="mb-1.5 font-mono text-[22px] font-medium text-fg-0">
-            Design decisions, and why
+            What I decided, and why
           </h2>
           <p className="mb-5 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-            Each decision is written up in the repo as a decision record (ADR) with the
-            options that lost and the evidence.
+            I wrote each of these down with the options I turned down and the evidence.
+            The tags on the left are my decision records (ADRs) in the repo.
           </p>
           <DecisionList decisions={d.decisions} />
         </section>
@@ -207,14 +207,14 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <section className="mt-14">
         <h2 className="mb-5 font-mono text-[22px] font-medium text-fg-0">
-          What went wrong, and what changed
+          What broke, and what I changed
         </h2>
         <PointGrid points={d.lessons} />
       </section>
 
       {d.limits && d.limits.length > 0 && (
         <div className="mt-12 border border-border-1 bg-bg-1 rounded-[6px] p-5">
-          <Eyebrow>KNOWN LIMITS · WRITTEN DOWN, NOT HIDDEN</Eyebrow>
+          <Eyebrow>WHAT IT CANNOT DO YET</Eyebrow>
           <div className="mt-3">
             <LimitsList items={d.limits} />
           </div>

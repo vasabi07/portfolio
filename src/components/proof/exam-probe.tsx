@@ -63,7 +63,7 @@ export function ExamProbe() {
           who="Examiner, 2 December"
           tone="border-border-1 bg-bg-0"
           line={<span className="line-through decoration-err/70 text-fg-2">&quot;What made you lean toward that one?&quot;</span>}
-          note="Graded redundant: the reason was already given with the option. The old prompt forced a generic probe after every answer."
+          note="Graded redundant: the reason was already given with the option. My old prompt forced a generic probe after every answer."
         />
         <Turn
           who="Examiner, after the fixes"

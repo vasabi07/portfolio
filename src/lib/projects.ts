@@ -9,23 +9,23 @@ export const GROUPS: Group[] = [
     id: "platform",
     label: "VOXAM platform",
     blurb:
-      "An AI exam and study platform: voice exams, document chat and the pipelines behind them, seven agents and the Next.js app in front of them, on one knowledge graph, one Postgres and one Redis.",
+      "My AI exam and study platform: voice exams, document chat and the pipelines behind them, seven agents and the Next.js app in front of them, on one knowledge graph, one Postgres and one Redis.",
   },
   {
     id: "production",
     label: "Production",
     blurb:
-      "How the VOXAM backend runs for real: one server, Docker Compose, HTTPS, and the incidents caught on the way.",
+      "How I run the VOXAM backend for real: one server, Docker Compose, HTTPS, and the incidents I caught on the way.",
   },
   {
     id: "telephony",
     label: "Telephony",
-    blurb: "Twilio voice agents: side experiments to push the latency budget. Neither is running today.",
+    blurb: "My Twilio voice agents: side experiments to push the latency budget. Neither is running today.",
   },
   {
     id: "method",
     label: "Models and method",
-    blurb: "Fine-tuning, and how the agents are tested.",
+    blurb: "Fine-tuning, and how I test my agents.",
   },
 ];
 

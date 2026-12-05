@@ -62,10 +62,10 @@ export function ComposePs() {
     <Window
       title="deploy@voxam: docker compose ps (5 Dec 2026)"
       notes={[
-        "API; both Celery workers run the same image.",
-        "Neo4j: bound to 127.0.0.1 only, reached over an SSH tunnel.",
-        "nginx: the only service listening on the internet (80, 443).",
-        "Redis: no published port, only the Compose network reaches it.",
+        "My API; both Celery workers run the same image.",
+        "Neo4j: I bind it to 127.0.0.1 only and reach it over an SSH tunnel.",
+        "nginx: the only service I leave listening on the internet (80, 443).",
+        "Redis: I publish no port, so only the Compose network reaches it.",
       ]}
     >
       <Cmd prompt="deploy@voxam:/opt/voxam/deploy$">docker compose -p voxam -f docker-compose.prod.yml ps</Cmd>
@@ -95,7 +95,7 @@ export function HttpsHealth() {
     <Window
       title="Laptop: HTTPS check against api.voxam.in (5 Dec 2026)"
       notes={[
-        "The health endpoint answers through nginx over HTTPS.",
+        "My health endpoint answers through nginx over HTTPS.",
         "Let's Encrypt certificate for api.voxam.in, valid to 4 March 2027.",
         "TLS 1.3.",
       ]}

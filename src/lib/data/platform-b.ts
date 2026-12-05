@@ -10,12 +10,12 @@ export const PLATFORM_B: Project[] = [
     eyebrow: "EVALUATION · POST-EXAM",
     title: "Correction Agent",
     blurb:
-      "Writes the exam report. Code computes every number; the model grades reasoning and writes feedback; failure is loud.",
+      "It writes the exam report. I compute every number in code; the model grades reasoning and writes feedback; if it fails, it fails loudly.",
     summary:
-      "When an exam ends, a Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. Multiple-choice answers on a mock are scored in code with CLAT's negative marking. For voice, the model grades each answer from the transcript, because the reasoning matters, and then every total and breakdown is recomputed in code. The report is saved to Postgres and the student's mastery graph in Neo4j is updated.",
+      "When an exam ends, my Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. I score multiple-choice answers on a mock in code with CLAT's negative marking. For voice, I let the model grade each answer from the transcript, because the reasoning matters, and then I recompute every total and breakdown in code. I save the report to Postgres and update the student's mastery graph in Neo4j.",
     status: "live",
     statusNote:
-      "A full exam on the production server produced its report end to end on 4 December 2026 (479 s).",
+      "I ran a full exam on my production server and got its report end to end on 4 December 2026 (479 s).",
     tags: ["evaluation", "Celery", "mastery graph"],
     stack: [
       "Celery (correction queue)",
@@ -29,22 +29,22 @@ export const PLATFORM_B: Project[] = [
       {
         value: "100 → 57.5",
         label:
-          "the first real beta report gave 100/100; re-scored with a blended rubric and totals computed in code, the same session was 57.5",
+          "my first real beta report gave 100/100; re-scored with a blended rubric and totals computed in code, the same session was 57.5",
         source: "ADR 0011 · evolution/02-correction-agent",
       },
       {
         value: "64, 65, 64",
-        label: "the model's grades on three transcripts, against about 63 from Claude reading the same answers",
+        label: "the model's grades on three transcripts, against about 63 when I had Claude read the same answers",
         source: "ADR 0024",
       },
       {
         value: "479 s",
-        label: "exam end to saved report on the production server, real code path, with /end-exam called twice to test it is safe",
+        label: "exam end to saved report on my production server, real code path, with /end-exam called twice to test it is safe",
         source: "VOXAM commit ce1e9fd",
       },
       {
         value: "about $0.055",
-        label: "model cost per report (about 17k tokens in, 8.5k to 14k out, much of it reasoning)",
+        label: "model cost to me per report (about 17k tokens in, 8.5k to 14k out, much of it reasoning)",
         source: "voice_exam_correction_notes §9",
       },
       {
@@ -93,50 +93,50 @@ export const PLATFORM_B: Project[] = [
       {
         eyebrow: "NUMBERS",
         title: "Code computes every number",
-        body: "Totals, the correct count, marks, and the section, Bloom and difficulty breakdowns are computed in code. The model writes strengths, weaknesses and study advice over a skeleton code has already filled. On merge, numbers from code win.",
+        body: "I compute totals, the correct count, marks, and the section, Bloom and difficulty breakdowns in code. The model writes strengths, weaknesses and study advice over a skeleton my code has already filled. On merge, the numbers from code win.",
       },
       {
         eyebrow: "TWO PATHS",
         title: "Text mocks and voice exams",
-        body: "Text mocks arrive as structured attempts and are scored in code; the model only explains. Voice answers are graded from the transcript: up to 0.5 for the right option and up to 0.5 for reasoning from key-point coverage, so a bare correct letter caps at 0.5.",
+        body: "Text mocks arrive as structured attempts and I score them in code; the model only explains. I grade voice answers from the transcript: up to 0.5 for the right option and up to 0.5 for reasoning from key-point coverage, so a bare correct letter caps at 0.5.",
       },
       {
         eyebrow: "CUES",
-        title: "Credit for what the student reached",
-        body: "Half credit for a key point the student reached after the examiner cued it, none for a point the examiner stated. This matches the rubric used to grade the examiner itself.",
+        title: "I give credit for what the student reached",
+        body: "I give half credit for a key point the student reached after the examiner cued it, and none for a point the examiner stated. This matches the rubric I use to grade the examiner itself.",
       },
       {
         eyebrow: "FAILURE",
         title: "No fake reports",
-        body: "If the model's output does not parse, the task raises, Celery retries twice, then the session is marked FAILED and the results page stops waiting. It never saves a placeholder 0% as if it were real.",
+        body: "If the model's output does not parse, the task raises, Celery retries twice, then I mark the session FAILED and the results page stops waiting. I never save a placeholder 0% as if it were real.",
       },
       {
         eyebrow: "ONCE",
         title: "Safe to call twice",
-        body: "/end-exam charges minutes once and queues one correction per session through a Redis SET NX, so a retry or the voice agent's own end call cannot start a second paid report.",
+        body: "/end-exam charges minutes once and queues one correction per session through a Redis SET NX, so I cannot start a second paid report from a retry or from the voice agent's own end call.",
       },
       {
         eyebrow: "MASTERY",
         title: "Feeds the student model",
-        body: "Each graded answer updates concept mastery in the graph, matched by question index, so the next paper and the examiner's student profile reflect it.",
+        body: "I update concept mastery in the graph with each graded answer, matched by question index, so the next paper and the examiner's student profile reflect it.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0011",
-        title: "Score in code, let the model write feedback",
-        why: "In the April beta the model gave 100/100 to a session that did not deserve it: its totals did not match its own per-question scores. Asking a model to grade and do arithmetic in one pass was the bug, not the model.",
+        title: "I score in code and let the model write the feedback",
+        why: "In my April beta the model gave 100/100 to a session that did not deserve it: its totals did not match its own per-question scores. The bug was mine, asking a model to grade and do arithmetic in one pass, not the model's.",
       },
       {
         ref: "ADR 0024",
-        title: "Kimi-K2.6 for correction",
-        why: "Kimi-K2.5 was deprecated. K2.6 grades close to a careful reading (64, 65, 64 against about 63) and the report is asynchronous, so its 94 to 236 s matters less than agreement. Output cap raised because it reasons before the JSON.",
+        title: "I chose Kimi-K2.6 for correction",
+        why: "Kimi-K2.5 was deprecated. I moved to K2.6 because it grades close to a careful reading (64, 65, 64 against about 63), and since the report is asynchronous I care more about agreement than its 94 to 236 s. I raised the output cap because it reasons before the JSON.",
       },
       {
         ref: "ADR 0034",
-        title: "Half credit after a cue, none for a point the examiner stated",
+        title: "I give half credit after a cue and none for a point the examiner stated",
         status: "proposed",
-        why: "Applied so the report agrees with how the examiner's follow-ups are graded: a cue is fair, handing over the answer is not.",
+        why: "I did this so the report agrees with how I grade the examiner's follow-ups: a cue is fair, handing over the answer is not.",
       },
     ],
     metrics: [
@@ -153,7 +153,7 @@ export const PLATFORM_B: Project[] = [
       },
       {
         heading: "The grader on five live exams from the production server",
-        caption: "Each report was read against its transcript.",
+        caption: "I had each report read against its transcript.",
         headers: ["Exam", "Score", "Time", "Read"],
         rows: [
           { cells: ["Biology, strong student", "88.5", "497 s", "fair"] },
@@ -163,7 +163,7 @@ export const PLATFORM_B: Project[] = [
           { cells: ["CLAT, bare letters", "60.0", "418 s", "fair"] },
         ],
         caveat:
-          "Agreement was checked on few transcripts. The two physics reports graded the same wrong-keyed question two opposite ways; the key itself is the bug.",
+          "I have checked agreement on only a few transcripts. The two physics reports graded the same wrong-keyed question two opposite ways; the bug is the key itself.",
         source: "voice_exam_agent_eval_report §5c",
       },
     ],
@@ -189,35 +189,35 @@ export const PLATFORM_B: Project[] = [
     lessons: [
       {
         eyebrow: "APR 2026",
-        title: "The first real score was 100/100, and wrong",
-        body: "The model had both extracted the answers and computed the aggregates. Re-scored with a blended rubric and totals computed in code, the same session came out at 57.5.",
+        title: "My first real score was 100/100, and wrong",
+        body: "I had the model both extract the answers and compute the totals. Re-scored with a blended rubric and totals computed in code, the same session came out at 57.5.",
       },
       {
         eyebrow: "DEC 2025 → OCT 2026",
-        title: "A parse failure saved a fake report",
-        body: "When the model's output did not parse, a zero-score report was saved as if it were real. It survived ten months until the FAILED state replaced it.",
+        title: "A parse failure saved me a fake report",
+        body: "When the model's output did not parse, I was saving a zero-score report as if it were real. It survived ten months until I replaced it with the FAILED state.",
       },
       {
         eyebrow: "MAR → OCT 2026",
         title: "Label vocabularies drift",
-        body: "The null check looked for 'basic' while CLAT labels questions 'foundation', so every CLAT report hid its foundation score for seven months. One mapping function and a test fixed it.",
+        body: "My null check looked for 'basic' while CLAT labels questions 'foundation', so every CLAT report hid its foundation score for seven months. I fixed it with one mapping function and a test.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "Production found what local runs did not",
-        body: "On the server, /end-exam crashed when credits were already deducted, so no report was queued, and every repeat call queued another paid correction. The results page also gave up after 4 minutes while reports take 2.5 to 9.5. All three fixed and tested on the server.",
+        title: "Production found what my local runs did not",
+        body: "On the server, /end-exam crashed when credits were already deducted, so no report was queued, and every repeat call queued another paid correction. The results page also gave up after 4 minutes while reports take 2.5 to 9.5. I fixed all three and tested them on the server.",
       },
     ],
     callout: {
-      title: "a rubric bug, not a model bug",
-      body: "A 100/100 that did not deserve it came from asking the model to do arithmetic and judge in one pass. Never ask a model for a number you can compute.",
+      title: "my rubric bug, not a model bug",
+      body: "I got a 100/100 that did not deserve it by asking the model to do arithmetic and judge in one pass. I never ask a model for a number I can compute.",
     },
     limits: [
-      "Slow: 2.5 to 9.5 minutes per report, and the student waits for it after the exam.",
-      "Agreement with a careful reading is shown on a handful of transcripts only.",
-      "On voice exams the model still grades the option pick; it could be scored in code from the answer the screen registered.",
-      "It does not score the quality of the examiner's own follow-ups.",
-      "Depends on a prepaid DeepInfra balance; when it ran out on 27 November, reports failed (as FAILED, not as fake reports).",
+      "It is slow: 2.5 to 9.5 minutes per report, and the student waits for it after the exam.",
+      "I have shown agreement with a careful reading on a handful of transcripts only.",
+      "On voice exams I still let the model grade the option pick; I could score it in code from the answer the screen registered.",
+      "I do not score the quality of the examiner's own follow-ups.",
+      "It depends on my prepaid DeepInfra balance; when that ran out on 27 November, reports failed (as FAILED, not as fake reports).",
     ],
   },
 
@@ -230,12 +230,12 @@ export const PLATFORM_B: Project[] = [
     eyebrow: "VOICE · TUTOR",
     title: "Learn Agent",
     blurb:
-      "A voice tutor over the student's notes. It falls back to web search, and says so first.",
+      "A voice tutor over the student's notes. I made it fall back to web search, and say so first.",
     summary:
-      "A conversational flow (greeting, pick a document, pick a topic, teach) with a model router for content and web search when the notes do not cover a question. It announces the search before running it, then saves a summary of what the student struggled with. It started as a second prompt inside the exam agent and is now its own graph.",
+      "I built it as a conversational flow (greeting, pick a document, pick a topic, teach) with a model router for content and web search when the notes do not cover a question. It announces the search before running it, then saves a summary of what the student struggled with. I started it as a second prompt inside the exam agent and later gave it its own graph.",
     status: "live",
     statusNote:
-      "Not part of the demo path. Session summaries are saved; feeding them into a student-memory model is still a proposal.",
+      "Not part of my demo path. I save session summaries; feeding them into a student-memory model is still only my proposal.",
     tags: ["voice", "LangGraph", "tutoring"],
     stack: [
       "LiveKit",
@@ -277,35 +277,35 @@ export const PLATFORM_B: Project[] = [
     how: [
       {
         eyebrow: "FLOW",
-        title: "A flow, not one big prompt",
-        body: "The session is a graph with states. The student picks material by voice, then the tutor teaches from retrieved blocks.",
+        title: "I built a flow, not one big prompt",
+        body: "I modelled the session as a graph with states. The student picks material by voice, then the tutor teaches from retrieved blocks.",
       },
       {
         eyebrow: "WEB",
-        title: "Web search with a heads-up",
-        body: "When the notes do not cover something the agent says it is looking it up before it searches, so the pause does not feel like a freeze.",
+        title: "I give a heads-up before web search",
+        body: "When the notes do not cover something, I have the agent say it is looking it up before it searches, so the pause does not feel like a freeze.",
       },
       {
         eyebrow: "SUMMARY",
-        title: "What the student struggled with",
-        body: "At the end the concepts that gave trouble are summarised and stored.",
+        title: "I record what the student struggled with",
+        body: "At the end I summarise and store the concepts that gave trouble.",
       },
       {
         eyebrow: "SHARED STACK",
-        title: "Same voice base as the exam agent",
-        body: "Turn handling, the cancellable TTS queue and the data channel are shared, so a fix to one helps both.",
+        title: "I share the voice base with the exam agent",
+        body: "Turn handling, the cancellable TTS queue and the data channel are shared, so when I fix one I help both.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0018",
-        title: "Student memory: misconceptions plus mastery over time",
+        title: "I plan one student memory: misconceptions plus mastery over time",
         status: "proposed",
-        why: "The learn summaries are the planned input to one student model that every agent reads, so a tutor session changes what the next exam asks.",
+        why: "I plan to feed the learn summaries into one student model that every agent reads, so a tutor session changes what the next exam asks.",
       },
     ],
     metricsNote:
-      "Not measured. The learn agent has no eval yet and is not on the demo path, so this page makes no performance claims.",
+      "I have not measured this. The learn agent has no eval yet and is not on my demo path, so I make no performance claims here.",
     shots: [
       {
         file: "/shots/learn/session.png",
@@ -316,18 +316,18 @@ export const PLATFORM_B: Project[] = [
     lessons: [
       {
         eyebrow: "NOV 2025 → JAN 2026",
-        title: "It started as a second prompt",
-        body: "Learn mode was another set of instructions inside the exam agent. Giving it its own graph gave it a proper state machine.",
+        title: "I started it as a second prompt",
+        body: "Learn mode was another set of instructions inside my exam agent. Giving it its own graph gave it a proper state machine.",
       },
       {
         eyebrow: "OCT 2026",
-        title: "No summary had ever been saved",
-        body: "An insert was missing required ids, so no learn summary had ever been persisted. Found in a review and fixed. Still open: the summary only runs when the graph decides teaching is done, so a student who hangs up gets none.",
+        title: "I had never saved a single summary",
+        body: "An insert was missing required ids, so no learn summary had ever been persisted. I found it in a review and fixed it. Still open: the summary only runs when the graph decides teaching is done, so a student who hangs up gets none.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "A button that always failed",
-        body: "A front-end audit found the document page's 'Learn Mode' button opened a page that needs a live session, so it showed an error on every click. Logged on the fix list.",
+        title: "I had a button that always failed",
+        body: "A front-end audit showed me the document page's 'Learn Mode' button opened a page that needs a live session, so it showed an error on every click. It is on my fix list.",
       },
     ],
   },
@@ -341,12 +341,12 @@ export const PLATFORM_B: Project[] = [
     eyebrow: "GENERATION · SELECTION",
     title: "Question-Paper Agents",
     blurb:
-      "Two generators on purpose: a model planner for adaptive practice, a deterministic blueprint for mock exams.",
+      "I use two generators on purpose: a model planner for adaptive practice, a deterministic blueprint for mock exams.",
     summary:
-      "The workspace and voice generator lets a model rank and pick questions from the graph, then enforces in code that 40% of the paper targets the student's weak concepts. The CLAT mock generator builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
+      "In my workspace and voice generator a model ranks and picks questions from the graph, and my code then enforces that 40% of the paper targets the student's weak concepts. My CLAT mock generator builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
     status: "live",
     statusNote:
-      "Both generators run. Neither has an eval yet; the known gaps are written down below.",
+      "Both of my generators run. Neither has an eval yet; I list the known gaps below.",
     tags: ["selection", "mastery-aware", "deterministic"],
     stack: ["LangGraph", "Structured outputs", "Neo4j", "Redis", "Postgres"],
     facts: [
@@ -383,44 +383,44 @@ export const PLATFORM_B: Project[] = [
     how: [
       {
         eyebrow: "PLANNER",
-        title: "The model picks, code verifies",
-        body: "Structured output returns question ids. Code then checks counts and filters before anything is stored.",
+        title: "The model picks, my code verifies",
+        body: "I get question ids back as structured output, then check counts and filters in code before anything is stored.",
       },
       {
         eyebrow: "MASTERY",
         title: "Mastery-aware selection",
-        body: "40% of the paper comes from the student's weak concepts, and only concepts they have attempted count as weak. A soft preference in the prompt was too soft to verify or demo, so the quota is enforced in code after the model picks.",
+        body: "I take 40% of the paper from the student's weak concepts, and I only count concepts they have attempted as weak. A soft preference in the prompt was too soft to verify or demo, so I enforce the quota in code after the model picks.",
       },
       {
         eyebrow: "MOCKS",
         title: "Mocks are deterministic",
-        body: "A fixed section blueprint and whole passages, so questions stay with their passage, the paper's shape never drifts, and a seed reproduces it.",
+        body: "I use a fixed section blueprint and whole passages, so questions stay with their passage, the paper's shape never drifts, and a seed reproduces it.",
       },
       {
         eyebrow: "GROUPING",
         title: "Questions grouped by passage",
-        body: "Both generators keep a passage's questions together, which the exam screen and the correction agent rely on.",
+        body: "Both of my generators keep a passage's questions together, which my exam screen and correction agent rely on.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0010",
-        title: "Two question-paper generators, not one with a flag",
-        why: "A CLAT mock must replicate the real paper (fixed sections, quotas, whole passages); practice papers are small, topic-focused and adaptive. They share almost no logic, so a flag would tangle both.",
+        title: "I built two question-paper generators, not one with a flag",
+        why: "A CLAT mock has to replicate the real paper (fixed sections, quotas, whole passages); practice papers are small, topic-focused and adaptive. They share almost no logic, so I knew a flag would tangle both.",
       },
       {
         ref: "ADR 0009",
-        title: "Curated and uploaded content share one schema",
-        why: "So the same selection and mastery code works on CLAT passages and on a student's own notes.",
+        title: "I use one schema for curated and uploaded content",
+        why: "That way the same selection and mastery code works on my CLAT passages and on a student's own notes.",
       },
     ],
     metricsNote:
-      "Not measured: neither generator has an eval yet. The known gaps are listed below instead of a number.",
+      "I have not measured this: neither generator has an eval yet. I list the known gaps below instead of a number.",
     shots: [
       {
         live: "clat-graph",
-        title: "The curated CLAT knowledge graph the mock papers draw from",
-        caption: "Document, chapter, section, passage and concept, with hand-written prerequisite links. Legal Reasoning, one section opened out.",
+        title: "The CLAT knowledge graph I curated for the mock papers",
+        caption: "Document, chapter, section, passage and concept, with the prerequisite links I keep by hand. Legal Reasoning, one section opened out.",
         source: "python/scripts/clat_legal_reasoning_batch1-9.json, the files the generator loads into Neo4j. Counts are of the curated files, not a query of the production graph.",
       },
       {
@@ -443,24 +443,24 @@ export const PLATFORM_B: Project[] = [
     lessons: [
       {
         eyebrow: "MAY 2026",
-        title: "Two generators, not one with a flag",
-        body: "Adaptive practice and a fixed mock have different shapes, so they got separate generators. The reasoning is a decision record.",
+        title: "I built two generators, not one with a flag",
+        body: "Adaptive practice and a fixed mock have different shapes, so I gave them separate generators. I wrote the reasoning down as a decision record.",
       },
       {
         eyebrow: "OCT 2026",
-        title: "Where the model planner falls short",
-        body: "A review found it can return fewer questions than asked and that a default filter drops one question category. Both are logged with fixes designed.",
+        title: "Where my model planner falls short",
+        body: "A review showed me it can return fewer questions than asked and that a default filter drops one question category. I have logged both with fixes designed.",
       },
       {
         eyebrow: "THE ARC",
-        title: "Model-planned everywhere, then deterministic where the shape is fixed",
-        body: "The same lesson as the exam agent: put constraints in code. A deterministic, explainable selector is proposed for voice papers next.",
+        title: "I plan with a model first, then go deterministic where the shape is fixed",
+        body: "It is the same lesson as the exam agent: I put constraints in code. I have proposed a deterministic, explainable selector for voice papers next.",
       },
     ],
     limits: [
-      "The planner can return fewer questions than asked, and it runs on gpt-4.1, which retires on the same date as gpt-4.1-mini.",
-      "The mock blueprint totals 122 questions, not 120, and mocks do not yet exclude passages a student has already seen.",
-      "No eval for either generator.",
+      "My planner can return fewer questions than asked, and it runs on gpt-4.1, which retires on the same date as gpt-4.1-mini.",
+      "My mock blueprint totals 122 questions, not 120, and mocks do not yet exclude passages a student has already seen.",
+      "I have no eval for either generator.",
     ],
   },
 
@@ -473,12 +473,12 @@ export const PLATFORM_B: Project[] = [
     eyebrow: "PIPELINE · AUTOMATION",
     title: "GK Scraper Pipeline",
     blurb:
-      "Daily current-affairs content: curate, read the real article, write questions, fact-check with a second model, store.",
+      "My daily current-affairs content: curate, read the real article, write questions, fact-check with a second model, store.",
     summary:
-      "A scheduled pipeline pulls stories from news feeds, and a model curates them across categories. A headless-browser crawler fetches each article and extracts the body text; stories that cannot be read are skipped and backups take their place. A writer model turns each story into notes and questions, a different judge model fact-checks them against the source text, and near-duplicates are dropped before the stories land in their own Neo4j subgraph and are rendered as image cards.",
+      "My scheduled pipeline pulls stories from news feeds, and a model curates them across categories. A headless-browser crawler fetches each article and extracts the body text; I skip stories that cannot be read and let backups take their place. A writer model turns each story into notes and questions, a different judge model fact-checks them against the source text, and I drop near-duplicates before the stories land in their own Neo4j subgraph and are rendered as image cards.",
     status: "live",
     statusNote:
-      "Runs locally on a daily schedule. Not on the production server yet (no scheduler there), and the judge model is still being chosen.",
+      "I run it locally on a daily schedule. It is not on my production server yet (no scheduler there), and I am still choosing the judge model.",
     tags: ["LangGraph", "automation", "guardrails"],
     stack: [
       "Celery beat",
@@ -554,41 +554,41 @@ export const PLATFORM_B: Project[] = [
     how: [
       {
         eyebrow: "READ THE ARTICLE",
-        title: "Questions come from the real text",
-        body: "The body is extracted from the page by paragraph density and the paywall check runs on the body, not on the page header. A story that cannot be read is skipped and a backup from the curator's list takes its place, instead of falling back to a web search on the headline.",
+        title: "I make questions come from the real text",
+        body: "I extract the body from the page by paragraph density and run the paywall check on the body, not on the page header. A story that cannot be read is skipped and a backup from the curator's list takes its place; I no longer fall back to a web search on the headline.",
       },
       {
         eyebrow: "JUDGE",
-        title: "A second model checks the first",
-        body: "A different model from the writer fact-checks each card against the source text, so a card and its checker cannot simply agree with each other. If the judge is unreachable, cards are held back by default rather than published unchecked.",
+        title: "I have a second model check the first",
+        body: "I use a different model from the writer to fact-check each card against the source text, so a card and its checker cannot simply agree with each other. If the judge is unreachable, I hold cards back by default rather than publish them unchecked.",
       },
       {
         eyebrow: "REPAIR IN CODE",
-        title: "Questions are fixed, not trusted",
-        body: "Options are normalised, the key is stored as option text, and the order is shuffled with a seed. The quality gate drops a card without a usable question.",
+        title: "I fix questions instead of trusting them",
+        body: "I normalise the options, store the key as option text, and shuffle the order with a seed. My quality gate drops a card without a usable question.",
       },
       {
         eyebrow: "ISOLATION",
         title: "Its own subgraph",
-        body: "Scraped stories live under separate GK labels, so news content cannot leak into a student's document chat.",
+        body: "I keep scraped stories under separate GK labels, so news content cannot leak into a student's document chat.",
       },
       {
         eyebrow: "AUDIT",
-        title: "Every run is inspectable",
-        body: "The audit keeps the full source text, feed health, judge verdicts and estimated cost, which is how the bad cards were found by reading.",
+        title: "I can inspect every run",
+        body: "I keep the full source text, feed health, judge verdicts and estimated cost for each run, which is how I found the bad cards by reading.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0021",
-        title: "Read the article body, back up stories, fact-check with a judge",
+        title: "I read the article body, back up stories, and fact-check with a judge",
         status: "judge model open",
-        why: "Twelve stored runs read by hand showed the writer was being fed a search engine's summary of the headline instead of the article, and 4 of 9 recent cards were wrong. The judge was defined in the first commit and never called.",
+        why: "Reading twelve stored runs showed me the writer was being fed a search engine's summary of the headline instead of the article, and 4 of 9 recent cards were wrong. I had defined the judge in my first commit and never called it.",
       },
       {
         ref: "ADR 0009",
-        title: "GK lives in its own subgraph",
-        why: "Separate labels keep scraped news out of student retrieval while sharing the database.",
+        title: "I keep GK in its own subgraph",
+        why: "Separate labels keep scraped news out of student retrieval while I still share the database.",
       },
     ],
     metrics: [
@@ -602,7 +602,7 @@ export const PLATFORM_B: Project[] = [
           { cells: ["Cards contradicting their source (last run)", "4 of 9", "not yet re-measured on a full run"] },
         ],
         caveat:
-          "The first judge model spent its whole token budget thinking and failed 9 of 11 calls; the 2 that returned were right. A non-thinking judge has to be chosen and the same cards rechecked.",
+          "My first judge model spent its whole token budget thinking and failed 9 of 11 calls; the 2 that returned were right. I have to choose a non-thinking judge and recheck the same cards.",
         source: "ADR 0021",
       },
     ],
@@ -613,7 +613,7 @@ export const PLATFORM_B: Project[] = [
         caption: "The Daily GK page in the CLAT app: one story from the 24 November 2026 run.",
         notes: [
           { x: 16.5, y: 7, head: "One day, 11 stories", text: "Stories are grouped by the date of the run; the bar under it steps through them." },
-          { x: 78.5, y: 53.5, head: "Key facts", text: "Written from the fetched article text by the writer model." },
+          { x: 78.5, y: 53.5, head: "Key facts", text: "My writer model writes these from the fetched article text." },
           { x: 78.5, y: 79.8, head: "Why it matters for CLAT", text: "Ties the story to the constitutional articles and Acts a student would be examined on." },
         ],
         source: "captured on voxam.in.",
@@ -621,7 +621,7 @@ export const PLATFORM_B: Project[] = [
       {
         file: "/shots/gk/card.png",
         title: "A rendered card",
-        caption: "An image card from the Remotion renderer for the same story, rendered with a shortened list of three facts.",
+        caption: "An image card from my Remotion renderer for the same story, rendered with a shortened list of three facts.",
         width: 560,
         source: "rendered by the VOXAM Remotion renderer.",
       },
@@ -629,24 +629,24 @@ export const PLATFORM_B: Project[] = [
     lessons: [
       {
         eyebrow: "MAY 2026",
-        title: "Content shape matters",
-        body: "One question per story does not match the CLAT GK format, so curated multi-question passages were added separately for mock papers.",
+        title: "I learned content shape matters",
+        body: "One question per story did not match the CLAT GK format, so I added curated multi-question passages separately for mock papers.",
       },
       {
         eyebrow: "OCT 2026",
-        title: "The page that failed on every first load",
-        body: "A missing import crashed the Daily GK page on first load. It was fixed, and scrape jobs moved to the ingestion queue so they cannot delay exam reports.",
+        title: "My page failed on every first load",
+        body: "A missing import crashed the Daily GK page on first load. I fixed it, and moved scrape jobs to the ingestion queue so they cannot delay exam reports.",
       },
       {
         eyebrow: "NOV 2026",
-        title: "A hidden login dialog fooled the paywall check",
-        body: "The check read the first 1,000 characters of the page, where one publisher puts a hidden 'Subscribe now' dialog. Every article from it was flagged as paywalled although the body was on the page, and a search on the headline replaced it.",
+        title: "A hidden login dialog fooled my paywall check",
+        body: "My check read the first 1,000 characters of the page, where one publisher puts a hidden 'Subscribe now' dialog. It flagged every article from them as paywalled although the body was on the page, and a search on the headline replaced it.",
       },
     ],
     limits: [
-      "The judge model is not chosen yet; the current one fails closed and could empty a day's cards.",
+      "I have not chosen the judge model yet; the current one fails closed and could empty a day's cards.",
       "Some feeds are dead, and one publisher's premium teasers pass the length check.",
-      "The whole pipeline has not been run end to end on a fresh date since the fix.",
+      "I have not run the whole pipeline end to end on a fresh date since the fix.",
     ],
     commands: {
       heading: "Entry point",

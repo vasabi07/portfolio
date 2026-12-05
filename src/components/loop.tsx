@@ -73,7 +73,7 @@ export function LoopView({ loop }: { loop: Loop }) {
       </div>
       {loop.front.length > 0 && (
         <div className="mt-6">
-          <Eyebrow accent>WHAT THE FRONT END HANDLES</Eyebrow>
+          <Eyebrow accent>WHAT I HANDLE IN THE FRONT END</Eyebrow>
           <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             {loop.front.map((p) => (
               <div key={p.title}>

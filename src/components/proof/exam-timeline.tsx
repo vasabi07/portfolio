@@ -107,8 +107,8 @@ export function ExamTimeline() {
       </div>
       <p className="mt-4 mb-0 font-mono text-[11px] leading-[1.6] text-fg-3">
         Squares are cards sent to the screen (greeting, passage text, questions Q1 to Q6, done);
-        rings are follow-up subtitles. Bars are speech. A bot student speaks into a real
-        microphone track; the examiner runs the real pipeline.
+        rings are follow-up subtitles. Bars are speech. My bot student speaks into a real
+        microphone track and the examiner runs the real pipeline.
       </p>
     </Panel>
   );

@@ -19,7 +19,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Vasanthan A. · AI Engineer",
   description:
-    "Agent systems end to end: voice-first AI, agentic RAG over knowledge graphs, telephony agents, fine-tuning, and the tests that keep them honest.",
+    "I build agent systems end to end: voice-first AI, agentic RAG over knowledge graphs, telephony agents, fine-tuning, and the tests that keep them honest.",
   icons: {
     icon: "/favicon.svg",
   },

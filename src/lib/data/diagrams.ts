@@ -13,7 +13,7 @@ function head(x: number, title: string, line: string, kind: SvgBox["kind"]): Svg
 const EXAM_SYSTEM: SvgDiagram = {
   title: "The system around one voice exam",
   caption:
-    "The voice agent runs inside the API process. One model call per answer; question reads are templates. The report is made afterwards by a separate worker.",
+    "I run the voice agent inside the API process. It makes one model call per answer; question reads are templates. A separate worker makes the report afterwards.",
   height: 548,
   groups: [
     {
@@ -63,7 +63,7 @@ const EXAM_SYSTEM: SvgDiagram = {
 const EXAM_GRAPH: SvgDiagram = {
   title: "The exam graph: who decides what",
   caption:
-    "Teal boxes are rules in code. The model only chooses words and when to call a tool; code checks every move before it happens.",
+    "Teal boxes are my rules in code. The model only chooses words and when to call a tool; my code checks every move before it happens.",
   height: 336,
   boxes: [
     { x: 10, y: 136, w: 80, h: 40, pill: true, title: "START" },
@@ -91,7 +91,7 @@ const EXAM_GRAPH: SvgDiagram = {
 const EXAM_TURN: SvgDiagram = {
   title: "One spoken turn, with measured times",
   caption:
-    "From the student's last word to the examiner's voice. Times are medians from the eval runs on the production server and the 27 November latency study.",
+    "From the student's last word to the examiner's voice. The times are medians from my eval runs on the production server and my 27 November latency study.",
   height: 466,
   lifelines: [100, 290, 480, 670, 860].map((x) => ({ x, y1: 63, y2: 404 })),
   boxes: [
@@ -122,7 +122,7 @@ const EXAM_TURN: SvgDiagram = {
 const CHAT_SEQUENCE: SvgDiagram = {
   title: "One chat turn, from the browser to the graph and back",
   caption:
-    "The browser never calls the Python service directly: the Next.js route adds the login token and passes the event stream through untouched.",
+    "I never let the browser call the Python service directly: my Next.js route adds the login token and passes the event stream through untouched.",
   height: 530,
   lifelines: [120, 360, 600, 840].map((x) => ({ x, y1: 63, y2: 520 })),
   boxes: [
@@ -153,7 +153,7 @@ const CHAT_SEQUENCE: SvgDiagram = {
 const CHAT_GRAPH: SvgDiagram = {
   title: "The chat graph, node by node",
   caption:
-    "Two nodes are plain code. search_first is what turns two model calls into one: 147 of 154 eval turns needed a single model call.",
+    "Two nodes are plain code. My search_first node turns two model calls into one: 147 of 154 eval turns needed a single model call.",
   height: 318,
   boxes: [
     { x: 10, y: 124, w: 80, h: 40, pill: true, title: "START" },
@@ -182,7 +182,7 @@ const CHAT_GRAPH: SvgDiagram = {
 const CHAT_SEARCH: SvgDiagram = {
   title: "What one search does",
   caption:
-    "Both legs only ever see the student's own blocks. Fusing in Python means an empty leg can no longer empty the result.",
+    "Both legs only ever see the student's own blocks. I fuse in Python, so an empty leg can no longer empty the result.",
   height: 286,
   groups: [{ x: 380, y: 20, w: 300, h: 250, label: "Neo4j, only the student's blocks" }],
   boxes: [
@@ -210,7 +210,7 @@ const CHAT_SEARCH: SvgDiagram = {
 const INGESTION: SvgDiagram = {
   title: "From upload to graph",
   caption:
-    "The browser uploads straight to R2; the API only records the document and queues the job. One worker does the rest, one document at a time.",
+    "The browser uploads straight to R2; my API only records the document and queues the job. One worker does the rest, one document at a time.",
   height: 424,
   groups: [{ x: 400, y: 20, w: 550, h: 300, label: "worker-ingestion (Celery, one job at a time)" }],
   boxes: [
@@ -250,7 +250,7 @@ const INGESTION: SvgDiagram = {
 const CORRECTION: SvgDiagram = {
   title: "One report, and what happens when it fails",
   caption:
-    "Both paths end in the same step: every number is recomputed in code. A report that cannot be parsed never becomes a fake 0%.",
+    "Both paths end in the same step: I recompute every number in code. A report that cannot be parsed never becomes a fake 0%.",
   height: 350,
   boxes: [
     { x: 10, y: 30, w: 180, kind: "plain", title: "/end-exam", lines: ["charge once; queue one", "report (Redis SET NX)"] },
@@ -279,7 +279,7 @@ const CORRECTION: SvgDiagram = {
 // ── Question papers ─────────────────────────────────────────────────────
 const PAPERS: SvgDiagram = {
   title: "Two generators, side by side",
-  caption: "The practice paper lets a model choose, then code enforces the quota. The CLAT mock has no model at all.",
+  caption: "In my practice paper a model chooses, then my code enforces the quota. My CLAT mock has no model at all.",
   height: 276,
   boxes: [
     { x: 10, y: 40, w: 170, kind: "store", title: "Student mastery", lines: ["weak = attempted", "and scored low"] },
@@ -313,7 +313,7 @@ const PAPERS: SvgDiagram = {
 const GK: SvgDiagram = {
   title: "From news feed to checked card",
   caption:
-    "The writer and the judge are different models, so a card and its checker cannot simply agree. If the judge cannot be reached, cards are held back.",
+    "I use different models for writer and judge, so a card and its checker cannot simply agree. If the judge cannot be reached, I hold the cards back.",
   height: 350,
   boxes: [
     { x: 10, y: 30, w: 160, kind: "ext", title: "RSS feeds", lines: ["80 articles, taken", "in turns per feed"] },
@@ -348,7 +348,7 @@ const GK: SvgDiagram = {
 const DEPLOY: SvgDiagram = {
   title: "What runs where",
   caption:
-    "Customer data (accounts, sessions, reports) lives in managed Postgres. Everything on the droplet can crash and restart on its own; only nginx publishes ports.",
+    "I keep customer data (accounts, sessions, reports) in managed Postgres. Everything on the droplet can crash and restart on its own; only nginx publishes ports.",
   height: 458,
   groups: [
     { x: 240, y: 20, w: 470, h: 420, label: "Droplet · DigitalOcean NYC2 · 4 vCPU, 8 GB" },

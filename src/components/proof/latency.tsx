@@ -67,7 +67,7 @@ export function LatencyBeforeAfterTable() {
         ))}
       </table>
       <p className="mt-4 mb-0 font-mono text-[11px] leading-[1.6] text-fg-3">
-        The LLM is the same in every column; only where Neo4j runs changes.
+        I kept the same LLM in every column and changed only where Neo4j runs.
       </p>
     </Panel>
   );
@@ -114,7 +114,7 @@ export function LatencyBars() {
         <span>9 s</span>
       </div>
       <p className="mt-3 mb-0 font-mono text-[11px] leading-[1.6] text-fg-3">
-        Solid bar: median. Faint bar: p90. Same LLM throughout; only where Neo4j runs changes.
+        Solid bar: median. Faint bar: p90. I kept the same LLM throughout and changed only where Neo4j runs.
       </p>
     </Panel>
   );

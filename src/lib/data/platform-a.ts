@@ -16,20 +16,20 @@ export const PLATFORM_A: Project[] = [
     blurb:
       "An AI oral examiner. It asks, listens, probes the reasoning behind an answer, and never gives the answer away.",
     summary:
-      "A student takes a spoken exam in the browser. The examiner reads each question, listens to the answer, and asks a follow-up when the reasoning is thin. Code decides when to move on, how many follow-ups a question gets and what appears on screen; the model only writes the words. Passages, options and figures show on screen while the voice carries the conversation. After the exam a separate agent writes the report.",
+      "A student takes a spoken exam in the browser. My examiner reads each question, listens to the answer, and asks a follow-up when the reasoning is thin. I let code decide when to move on, how many follow-ups a question gets and what appears on screen; the model only writes the words. I put passages, options and figures on screen and keep the voice for the conversation. After the exam a separate agent of mine writes the report.",
     modes: [
       {
         name: "CLAT exam",
-        body: "Legal reasoning passages shown on screen. The examiner may say \"That's right\" or \"Not quite\", then points the student back to the relevant part of the passage without saying what it shows.",
+        body: "I show legal reasoning passages on screen. Here I let the examiner say \"That's right\" or \"Not quite\", then point the student back to the relevant part of the passage without saying what it shows.",
       },
       {
         name: "Workspace exam",
-        body: "Built from any document the student uploads. A neutral examiner: it never says whether an answer is right or wrong, and asks follow-ups about what is missing.",
+        body: "Built from any document the student uploads. I keep the examiner neutral here: it never says whether an answer is right or wrong, and asks follow-ups about what is missing.",
       },
     ],
     status: "live",
     statusNote:
-      "Running on the production server since 4 December 2026. The rebuilt examiner context on gpt-6-luna is built and measured; its decision record is awaiting review.",
+      "I have had it running on the production server since 4 December 2026. I have built and measured the rebuilt examiner context on gpt-6-luna; I still have to review its decision record.",
     tags: ["LiveKit", "Deepgram", "LangGraph"],
     stack: [
       "LiveKit Cloud (WebRTC)",
@@ -46,13 +46,13 @@ export const PLATFORM_A: Project[] = [
       {
         value: "44% → 81%",
         label:
-          "follow-up questions graded good, before and after the examiner context rebuild (replay, then 34 of 42 live on the production server)",
+          "follow-up questions graded good, before and after I rebuilt the examiner's context (replay, then 34 of 42 live on the production server)",
         source: "ADR 0034 · voice_exam_agent_eval_report §5c",
       },
       {
         value: "4.5 s → 3.2 s",
         label:
-          "median wait from the student's last word to the examiner's voice (p90 8.0 s → 4.0 s), bot student through LiveKit Cloud",
+          "median wait from the student's last word to the examiner's voice after my changes (p90 8.0 s → 4.0 s), bot student through LiveKit Cloud",
         source: "ADR 0025",
       },
       {
@@ -64,18 +64,18 @@ export const PLATFORM_A: Project[] = [
       {
         value: "0",
         label:
-          "follow-up caps exceeded in five live exams; code forced the move on 6 times and blocked 1 early advance",
+          "follow-up caps exceeded in five live exams; my code forced the move on 6 times and blocked 1 early advance",
         source: "voice_exam_agent_eval_report §1",
       },
       {
         value: "$0.149",
-        label: "OpenAI cost for five full exams (127 student turns, 46 questions)",
+        label: "OpenAI cost to me for five full exams (127 student turns, 46 questions)",
         source: "voice_exam_agent_eval_report §1",
       },
       {
         value: "3.85 s → 1.53 s",
         label:
-          "average turn time after code took over the exam's state; the February 2026 test had failed on 14 of 27 turns from hallucinated tool calls",
+          "average turn time after I moved the exam's state into code; my February 2026 test had failed on 14 of 27 turns from hallucinated tool calls",
         source: "ADR 0002",
       },
     ],
@@ -132,84 +132,84 @@ export const PLATFORM_A: Project[] = [
       {
         eyebrow: "TURN-TAKING",
         title: "One turn at a time",
-        body: "Deepgram Flux signals the end of each turn from the audio itself, so there are no hand-written silence timers. A turn lock stops overlapping speech from starting two model calls, and replies stream to text-to-speech sentence by sentence through a queue that barge-in can cancel.",
+        body: "I use Deepgram Flux to signal the end of each turn from the audio itself, so I have no hand-written silence timers. I added a turn lock so overlapping speech cannot start two model calls, and I stream replies to text-to-speech sentence by sentence through a queue that barge-in can cancel.",
       },
       {
         eyebrow: "CODE DECIDES",
-        title: "The model talks, code moves the exam",
-        body: "Reading a question is a template. Moving on is a tool call that code checks: a cap on follow-ups per Bloom level, no advance before at least one follow-up, skips honoured at once, and on CLAT a wrong pick is never moved on in silence. The model chooses what to ask; code owns the state.",
+        title: "The model talks, my code moves the exam",
+        body: "I made reading a question a template. Moving on is a tool call that my code checks: a cap on follow-ups per Bloom level, no advance before at least one follow-up, skips honoured at once, and on CLAT a wrong pick is never moved on in silence. The model chooses what to ask; my code owns the state.",
       },
       {
         eyebrow: "CONTEXT",
-        title: "It reads only what it needs",
-        body: "Each turn the examiner sees the current question (options lettered by position, the key points, the CLAT passage text), the messages about this question only, and one state line. A year of layered prompts and a running summary were removed in December; the model had been reading earlier answers as if they were about the current question.",
+        title: "I let it read only what it needs",
+        body: "Each turn I give the examiner the current question (options lettered by position, the key points, the CLAT passage text), the messages about this question only, and one state line. In December I removed a year of layered prompts and a running summary, because the model had been reading earlier answers as if they were about the current question.",
       },
       {
         eyebrow: "COVERAGE CHECK",
-        title: "It writes down its judgment first",
-        body: "Before speaking, the model writes a hidden line saying which key points are covered, missing or wrong. Code strips it before speech and uses it lightly: a complete answer moves on, and a follow-up that states a missing point or invents passage content is sent back once for a rephrase.",
+        title: "I make it write down its judgment first",
+        body: "Before speaking, the model writes a hidden line saying which key points are covered, missing or wrong. I strip it before speech and use it lightly: a complete answer moves on, and a follow-up that states a missing point or invents passage content is sent back once for a rephrase.",
       },
       {
         eyebrow: "ON SCREEN",
-        title: "Passages are read, not spoken",
-        body: "Reading a 300 to 500 word passage aloud took 60 to 90 seconds. Now the passage, options and figures render in the browser over the LiveKit data channel, the examiner says one line and waits for 'ready', and voice time goes to probing.",
+        title: "I show passages instead of reading them",
+        body: "Reading a 300 to 500 word passage aloud took 60 to 90 seconds. So I render the passage, options and figures in the browser over the LiveKit data channel, the examiner says one line and waits for 'ready', and voice time goes to probing.",
       },
       {
         eyebrow: "AFTER THE REPLY",
-        title: "Bookkeeping never sits in the wait",
-        body: "Credit checks, database writes and the student-profile load run in background threads after the reply is out. The voice agent shares the API's event loop, so any blocking call there would stall every live exam's audio.",
+        title: "I keep bookkeeping out of the wait",
+        body: "I run credit checks, database writes and the student-profile load in background threads after the reply is out. My voice agent shares the API's event loop, so any blocking call there would stall every live exam's audio.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0002",
-        title: "Code drives the exam's state machine; the model only writes language",
-        why: "In the February 2026 test 14 of 27 turns failed: phantom tool calls corrupted the history and three were read aloud. Moving question order, caps and advancing into code removed the errors and cut average turn time from 3.85 s to 1.53 s.",
+        title: "I let code drive the exam's state machine and the model only write the words",
+        why: "In my February 2026 test 14 of 27 turns failed: phantom tool calls corrupted the history and three were read aloud. I moved question order, caps and advancing into code, which removed the errors and cut average turn time from 3.85 s to 1.53 s.",
       },
       {
         ref: "ADR 0034",
-        title: "Examiner sees the current question only, the CLAT passage every turn, no running summary; gpt-6-luna",
+        title: "The examiner sees the current question only, the CLAT passage every turn, no running summary; I use gpt-6-luna",
         status: "proposed",
-        why: "Replayed on the same 118 graded turns: 44% good follow-ups on the old context, 73% after the rebuild on gpt-4.1-mini, 81% on gpt-6-luna, 69% on Cerebras gpt-oss (fastest at 0.83 s but it spoke its own reasoning). luna costs about 0.15 s more per turn and is the model that still exists after gpt-4.1-mini retires on 14 January 2027.",
+        why: "I replayed the same 118 graded turns: 44% good follow-ups on the old context, 73% after my rebuild on gpt-4.1-mini, 81% on gpt-6-luna, 69% on Cerebras gpt-oss (fastest at 0.83 s but it spoke its own reasoning). I accept about 0.15 s more per turn for luna, which is still available after gpt-4.1-mini retires on 14 January 2027.",
       },
       {
         ref: "ADR 0033",
-        title: "The model writes a hidden coverage check; code makes the action match it",
+        title: "The model writes a hidden coverage check; my code makes the action match it",
         status: "proposed",
-        why: "A rubric written before grading showed only 37% of follow-ups were targeted; most bad ones came from our own prompt templates. A scripted quiz was ruled out: the model stays in charge of what to ask, code only enforces its own stated judgment.",
+        why: "A rubric I had written before grading showed only 37% of follow-ups were targeted, and most bad ones came from my own prompt templates. I ruled out a scripted quiz: the model stays in charge of what to ask, and my code only enforces the model's own stated judgment.",
       },
       {
         ref: "ADR 0025",
-        title: "Summaries, credits and saves run after the reply, not on the way to it",
-        why: "One turn in five waited about 8 s because a summary ran first. Moving it after the reply, plus a lower end-of-turn threshold, took the median wait from 4.5 s to 3.2 s and turns over 5 s from 11 of 28 to 0 of 26.",
+        title: "I run summaries, credits and saves after the reply, not on the way to it",
+        why: "One turn in five waited about 8 s because a summary ran first. I moved it after the reply and lowered the end-of-turn threshold, which took the median wait from 4.5 s to 3.2 s and turns over 5 s from 11 of 28 to 0 of 26.",
       },
       {
         ref: "ADR 0024 · 0026",
-        title: "Cleanliness over raw speed when choosing the examiner model",
-        why: "Cerebras gpt-oss was twice as fast (0.56 s vs 1.18 s per call) but leaked tool text or reasoning in 2 of 100 replies, which would be spoken to the student. In a spoken exam a leaked note is worse than half a second of wait.",
+        title: "I chose cleanliness over raw speed for the examiner model",
+        why: "Cerebras gpt-oss was twice as fast (0.56 s vs 1.18 s per call) but leaked tool text or reasoning in 2 of 100 replies, which would be spoken to the student. In a spoken exam I would rather wait half a second than leak a note.",
       },
       {
         ref: "ADR 0006",
-        title: "Deepgram Flux for speech to text, Aura for speech; Sarvam for Indian languages",
-        why: "Flux gives end-of-turn events from the model, so no hand-rolled silence timers. Per-question keyterms (case names, statutes) took legal clip recognition from 3 of 7 to 6 of 7. Aura's first audio arrives in 300 to 410 ms.",
+        title: "I use Deepgram Flux for speech to text and Aura for speech; Sarvam for Indian languages",
+        why: "Flux gives me end-of-turn events from the model, so I need no hand-rolled silence timers. Adding per-question keyterms (case names, statutes) took legal clip recognition from 3 of 7 to 6 of 7. Aura's first audio arrives in 300 to 410 ms.",
       },
       {
         ref: "ADR 0007",
-        title: "Passages are shown on screen, not read aloud",
-        why: "Speaking a passage took 15 to 18 TTS chunks and 60 to 90 s while the student already had it on screen. Voice is for reasoning, not dictation.",
+        title: "I show passages on screen and do not read them aloud",
+        why: "Speaking a passage took 15 to 18 TTS chunks and 60 to 90 s while the student already had it on screen. I want the voice used for reasoning, not dictation.",
       },
       {
         ref: "ADR 0013",
-        title: "Voice agents run inside the API process, for now",
+        title: "I run voice agents inside the API process, for now",
         status: "accepted, revisit",
-        why: "Simplest path for one server: no dispatcher, shared clients. The cost is accepted knowingly: an API restart ends live exams and a blocking call stalls everyone's audio, so endpoints with blocking I/O run in a thread pool.",
+        why: "It was the simplest path for one server: no dispatcher, shared clients. I accept the cost knowingly: an API restart ends live exams and a blocking call stalls everyone's audio, so I run endpoints with blocking I/O in a thread pool.",
       },
     ],
     metrics: [
       {
         heading: "Follow-up quality, replayed and live",
         caption:
-          "Every graded examiner turn from five live exams was re-run from its saved checkpoint with the same student words. Claude played five students (strong, misconceptions, evasive, hint-seeker, bare letters) and graded each follow-up by reading. Good = aimed at a real gap, or cued by the question's own words, without giving the answer away.",
+          "I re-ran every graded examiner turn from five live exams from its saved checkpoint with the same student words. I had Claude play five students (strong, misconceptions, evasive, hint-seeker, bare letters) and grade each follow-up by reading. Good = aimed at a real gap, or cued by the question's own words, without giving the answer away.",
         headers: ["Setting", "Good follow-ups", "Examiner call, median"],
         rows: [
           { cells: ["Old context (2 Dec), gpt-4.1-mini", "44%", "1.3 s"] },
@@ -220,13 +220,13 @@ export const PLATFORM_A: Project[] = [
           { cells: ["Plus a background planner (luna)", "78%", "plan 3.3 s"] },
         ],
         caveat:
-          "One student actor and one grader (both Claude, rubric written first). The model is not fully deterministic at temperature 0, so one pass moves by roughly 5 points.",
+          "One student actor and one grader (both Claude, against a rubric written first). The model is not fully deterministic at temperature 0, so one pass moves by roughly 5 points.",
         source: "ADR 0034 · voice_exam_agent_eval_report §5c",
       },
       {
         heading: "Wait from the student's last word to the examiner's voice",
         caption:
-          "A bot student speaking through a real LiveKit Cloud room to the production voice agent, about 27 turns per setting.",
+          "I ran a bot student speaking through a real LiveKit Cloud room to my production voice agent, about 27 turns per setting.",
         headers: ["Setting", "Median", "p90", "Turns over 5 s"],
         rows: [
           { cells: ["Before: end-of-turn 0.85, summary inside the turn", "4.5 s", "8.0 s", "11 of 28"] },
@@ -234,7 +234,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["0.7 + summary after the reply", "3.2 s", "4.0 s", "0 of 26"], best: true },
         ],
         caveat:
-          "Synthetic voice, one exam per setting. The 0.7 threshold is proposed, not default: it needs a test with a real student who pauses mid-thought.",
+          "Synthetic voice, one exam per setting. I have proposed the 0.7 threshold but not made it the default: I still need to test it with a real student who pauses mid-thought.",
         source: "ADR 0025",
       },
       {
@@ -251,7 +251,7 @@ export const PLATFORM_A: Project[] = [
       },
       {
         heading: "Model comparison for the examiner (27 November)",
-        caption: "16 behaviour scenarios and one full 10-question exam per model, scripted student.",
+        caption: "I ran 16 behaviour scenarios and one full 10-question exam per model, with a scripted student.",
         headers: ["Model", "Call p50", "Problems seen"],
         rows: [
           { cells: ["gpt-4.1-mini", "1.18 s", "no leaked text; praise in 14 of 101 replies"], best: true },
@@ -260,7 +260,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["gpt-6-luna on the old context", "1.21 s", "advanced on 'I'm ready', skipped question 1"] },
         ],
         caveat:
-          "gpt-4.1-mini was chosen here; after the context rebuild (table above) gpt-6-luna overtook it, so the old-context luna result no longer applies.",
+          "I chose gpt-4.1-mini here; after I rebuilt the context (table above) gpt-6-luna overtook it, so the old-context luna result no longer applies.",
         source: "ADR 0024",
       },
     ],
@@ -273,67 +273,67 @@ export const PLATFORM_A: Project[] = [
       {
         live: "exam-probe",
         title: "A targeted follow-up in a transcript",
-        caption: "A misconception answer and the examiner's follow-up that goes at the belief without correcting it.",
+        caption: "A misconception answer, and my examiner's follow-up that goes at the belief without correcting it.",
         source: "python/evals/exam/results/replay_v5.jsonl (session phys_misconception, turn 13) and python/evals/exam/papers/physics.json. The student is one of five simulated personas.",
       },
       {
         live: "exam-eval",
-        title: "Eval report: good follow-ups by setting",
-        caption: "The replay table from the voice exam eval report.",
+        title: "My eval: good follow-ups by setting",
+        caption: "The replay table from my voice exam eval report.",
         source: "docs/topics/voice_exam_agent_eval_report.html, section 5c. Good counts targeted and cued follow-ups; leading, redundant and wrong ones count against. Run on 3 December 2026.",
       },
       {
         live: "exam-timeline",
         title: "Voice run timeline",
-        caption: "A full CLAT voice run on the server: all 10 data-channel cards arrived 330 to 580 ms before the examiner spoke them, with no order or sync issues.",
+        caption: "A full CLAT voice run on my server: all 10 data-channel cards arrived 330 to 580 ms before the examiner spoke them, with no order or sync issues.",
         source: "python/evals/exam/results/nyc/voice_clat_a_1203_1450.json, a real LiveKit run on 3 December 2026.",
       },
     ],
     lessons: [
       {
         eyebrow: "NOV 2025",
-        title: "The first version examined nobody",
-        body: "It read questions and replied 'Answer recorded'. The model navigated by passing question indexes to tools, and nothing ever advanced the index.",
+        title: "My first version examined nobody",
+        body: "It read questions and replied 'Answer recorded'. I had the model navigate by passing question indexes to tools, and nothing ever advanced the index.",
       },
       {
         eyebrow: "FEB 2026",
-        title: "The first realistic session broke",
-        body: "A scripted 10-question session failed on 14 of 27 turns: hallucinated tool calls corrupted the history, and three were read aloud. The fix was architectural: code drives the state machine and the model only writes language.",
+        title: "My first realistic session broke",
+        body: "A scripted 10-question session failed on 14 of 27 turns: hallucinated tool calls corrupted the history, and three were read aloud. I fixed it in the architecture: code drives the state machine and the model only writes the words.",
       },
       {
         eyebrow: "APR 2026",
-        title: "A real beta found what scripts missed",
-        body: "Lawyers in the beta were not being probed on most questions. A three-layer fix (prompt, a hard guard in code, recital detection) was verified by replaying the real beta transcripts.",
+        title: "A real beta found what my scripts missed",
+        body: "Lawyers in my beta were not being probed on most questions. I fixed it in three layers (prompt, a hard guard in code, recital detection) and checked the fix by replaying their real transcripts.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "The eval found data bugs worth more than prompt tweaks",
-        body: "1,070 of 1,121 stored multiple-choice questions had printed option letters out of order with the key, so the examiner could mark a right answer wrong; question 1 of a workspace exam never reached the screen; and a dropped Deepgram socket was never reopened. All three fixed and re-tested on 3 December.",
+        title: "My eval found data bugs worth more than prompt tweaks",
+        body: "1,070 of 1,121 stored multiple-choice questions had printed option letters out of order with the key, so the examiner could mark a right answer wrong; question 1 of a workspace exam never reached the screen; and a dropped Deepgram socket was never reopened. I fixed all three and re-tested them on 3 December.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "The bad follow-ups came from our own prompt",
-        body: "Under a rubric written before grading, only 37% of follow-ups were targeted. The causes were in our code: a 'You mentioned X, what about Y?' template that handed over the missing point, a rule forcing a follow-up after a complete answer, and stock CLAT examples that assumed facts.",
+        title: "The bad follow-ups came from my own prompt",
+        body: "Under a rubric written before grading, only 37% of follow-ups were targeted. The causes were in my code: a 'You mentioned X, what about Y?' template that handed over the missing point, a rule forcing a follow-up after a complete answer, and stock CLAT examples that assumed facts.",
       },
       {
         eyebrow: "DEC 2026",
         title: "A model that skipped a wrong answer in silence",
-        body: "On the server eval gpt-6-luna moved three wrong CLAT picks on without saying 'Not quite'. The advance node now refuses once in that case and tells the model to give feedback and a pointer; the model still chooses the words.",
+        body: "On my server eval gpt-6-luna moved three wrong CLAT picks on without saying 'Not quite'. I made the advance node refuse once in that case and tell the model to give feedback and a pointer; the model still chooses the words.",
       },
     ],
     callout: {
       title: "design rule",
-      body: "Put constraints in code and language in the model. Every time a rule lived only in the prompt, a real session found the gap.",
+      body: "I put constraints in code and language in the model. Every time I left a rule only in the prompt, a real session found the gap.",
     },
     limits: [
-      "Guardrails match exact text, so a paraphrased leak can pass. Leading follow-ups on a stuck student's second try still happen.",
+      "My guardrails match exact text, so a paraphrased leak can pass. I still see leading follow-ups on a stuck student's second try.",
       "Spoken option letters were lost in 3 of 6 CLAT voice answers ('C. Royappa' heard as 'See Royappa'); tapping the option is the reliable path.",
-      "English only on the live path. Voice agents share the API process, so a restart ends live exams (ADR 0013).",
-      "Latency numbers come from a bot student, one exam per setting; behaviour numbers from one actor and one grader.",
-      "gpt-4.1-mini retires on 14 January 2027; the examiner model is one environment variable, and this eval is the test to rerun on any replacement.",
+      "I only support English on the live path. My voice agents share the API process, so a restart ends live exams (ADR 0013).",
+      "My latency numbers come from a bot student, one exam per setting; the behaviour numbers from one actor and one grader.",
+      "gpt-4.1-mini retires on 14 January 2027; the examiner model is one environment variable, and this eval is the test I will rerun on any replacement.",
     ],
     demo: {
-      note: "Video pending: one full voice exam with follow-ups, then its report. Until then, the captures and the run timeline below are the proof.",
+      note: "Video pending: I still have to record one full voice exam with follow-ups, then its report. Until then, the captures and the run timeline below are my proof.",
     },
   },
 
@@ -348,10 +348,10 @@ export const PLATFORM_A: Project[] = [
     blurb:
       "Chat over a student's own documents: hybrid search in a knowledge graph, cited answers, and memory across chats.",
     summary:
-      "A LangGraph agent answers questions about the student's uploaded documents. For a content question, code runs the search before the model is called, so most answers need one model call. Search combines vector and keyword results with reciprocal rank fusion inside the student's own blocks, then hands the model whole sections with page numbers for citations. Answers stream to the browser; memory, saving and credits happen after the answer is out.",
+      "I built a LangGraph agent that answers questions about the student's uploaded documents. For a content question my code runs the search before the model is called, so most answers need one model call. I combine vector and keyword results with reciprocal rank fusion inside the student's own blocks, then hand the model whole sections with page numbers for citations. Answers stream to the browser; I do memory, saving and credits after the answer is out.",
     status: "live",
     statusNote:
-      "Running on the production server. gpt-4.1-mini stays the model through the demo; the offline eval is the test for its replacement.",
+      "Running on my production server. I am keeping gpt-4.1-mini through the demo; my offline eval is the test for its replacement.",
     tags: ["hybrid search", "Neo4j", "LangGraph"],
     stack: [
       "LangGraph",
@@ -369,7 +369,7 @@ export const PLATFORM_A: Project[] = [
       {
         value: "5.31 s → 1.67 s",
         label:
-          "median time to first word on document questions after Neo4j moved onto the production server (p90 8.59 s → 2.18 s, 14 paired questions)",
+          "median time to first word on document questions after I moved Neo4j onto the production server (p90 8.59 s → 2.18 s, 14 paired questions)",
         source: "deployment_notes §7 · chat_agent_eval_notes §1.0c",
       },
       {
@@ -384,17 +384,17 @@ export const PLATFORM_A: Project[] = [
       },
       {
         value: "91.6% → 98.6%",
-        label: "recall@5 after the retrieval fixes (5 crashes and 3 empty results down to 0)",
+        label: "recall@5 after my retrieval fixes (5 crashes and 3 empty results down to 0)",
         source: "ADR 0020",
       },
       {
         value: "-24%",
-        label: "cost per turn from moving the changing part of the prompt after the history (cached input 25% → 54%)",
+        label: "cost per turn saved by moving the changing part of the prompt after the history (cached input 25% → 54%)",
         source: "ADR 0029",
       },
       {
         value: "$0.0032",
-        label: "OpenAI cost per answered question",
+        label: "OpenAI cost to me per answered question",
         source: "chat_agent_eval_report §1",
       },
     ],
@@ -450,82 +450,82 @@ export const PLATFORM_A: Project[] = [
     how: [
       {
         eyebrow: "SEARCH FIRST",
-        title: "Code searches before the model thinks",
-        body: "For a content question with a document attached, code runs the search with the student's own words and hands the result to the model, so it answers in one call instead of first spending a call deciding to search. 147 of 154 eval turns needed one model call.",
+        title: "My code searches before the model thinks",
+        body: "For a content question with a document attached, I run the search with the student's own words and hand the result to the model, so it answers in one call instead of first spending a call deciding to search. 147 of 154 eval turns needed one model call.",
       },
       {
         eyebrow: "HYBRID",
-        title: "Vector and keyword, fused",
-        body: "The vector leg scores cosine similarity over only the student's blocks; the keyword leg runs a sanitised full-text query. Reciprocal rank fusion in Python merges them, and each hit is replaced by its whole section so an answer is not cut off mid-section.",
+        title: "I fuse vector and keyword search",
+        body: "My vector leg scores cosine similarity over only the student's blocks; my keyword leg runs a sanitised full-text query. I merge them with reciprocal rank fusion in Python and replace each hit with its whole section, so an answer is not cut off mid-section.",
       },
       {
         eyebrow: "GRAPH",
-        title: "Concepts for comparisons, Cypher for structure",
-        body: "'Compare X and Y' walks block → concept ← block edges instead of hoping both topics land in one top-k. 'How many chapters' becomes a Cypher query written by the model, checked for write words and run in a read-only transaction.",
+        title: "I use concepts for comparisons and Cypher for structure",
+        body: "For 'Compare X and Y' I walk block → concept ← block edges instead of hoping both topics land in one top-k. 'How many chapters' becomes a Cypher query written by the model, which I check for write words and run in a read-only transaction.",
       },
       {
         eyebrow: "GROUNDING",
-        title: "Say what the document does not cover",
-        body: "The prompt says: state only what the passages support, and if they do not answer, say so in the first sentence. Removing the score cut-off without this rule made the agent answer uncovered questions from weak passages.",
+        title: "I make it say what the document does not cover",
+        body: "My prompt says: state only what the passages support, and if they do not answer, say so in the first sentence. When I removed the score cut-off without this rule, the agent answered uncovered questions from weak passages.",
       },
       {
         eyebrow: "MEMORY",
-        title: "Three layers of memory",
-        body: "The last 8 turns as conversation only; a typed thread memory (goal, facts the student gave, checked answers with who made the claim) where the model returns changes and code merges them so nothing is silently deleted; and a recall tool that finds earlier chats by their summaries, then searches their messages.",
+        title: "I gave it three layers of memory",
+        body: "The last 8 turns as conversation only; a typed thread memory (goal, facts the student gave, checked answers with who made the claim) where the model returns changes and my code merges them so nothing is silently deleted; and a recall tool that finds earlier chats by their summaries, then searches their messages.",
       },
       {
         eyebrow: "STREAMING",
-        title: "Streams, then tidies up",
-        body: "Tokens stream over SSE through a Next.js route, so the login token never reaches the Python service from the browser. Saving, memory, embeddings and the credit deduction run after the stream closes, and a per-thread lock makes the next message wait for them.",
+        title: "I stream first, then tidy up",
+        body: "I stream tokens over SSE through a Next.js route, so the login token never reaches the Python service from the browser. I save, build memory, embed and deduct credits after the stream closes, and a per-thread lock makes the next message wait for that.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0004",
-        title: "Fix the plumbing before swapping models",
-        why: "Hours went into model swaps before profiling found a Neo4j driver rebuilt on every search and a document list fetched twice per turn. Caching both cut factoid time to first byte from 4,664 ms to 1,996 ms with no model change.",
+        title: "I fix the plumbing before swapping models",
+        why: "I spent hours swapping models before profiling showed a Neo4j driver rebuilt on every search and a document list fetched twice per turn. Caching both cut factoid time to first byte from 4,664 ms to 1,996 ms with no model change.",
       },
       {
         ref: "ADR 0020",
-        title: "Score inside the student's blocks, never drop a leg, ground the answer",
-        why: "The old single query crashed on maths symbols in Lucene syntax (5 of 154), returned nothing if either leg was empty, and had a cut-off above the best single-leg score. Fixing all four took recall@5 from 91.6% to 98.6%.",
+        title: "I score inside the student's blocks, never drop a leg, and ground the answer",
+        why: "My old single query crashed on maths symbols in Lucene syntax (5 of 154), returned nothing if either leg was empty, and had a cut-off above the best single-leg score. Fixing all four took recall@5 from 91.6% to 98.6%.",
       },
       {
         ref: "ADR 0027",
-        title: "Offline eval with gold page labels and hand grading, no model as judge",
-        why: "A gpt-4.1 judge cost about $4.7, disagreed with reading on 13 answers, and was an OpenAI model grading an OpenAI agent. Gold pages make retrieval metrics free and repeatable; answers are graded by reading.",
+        title: "I evaluate offline with gold page labels and grading by reading, with no model judge in the pipeline",
+        why: "I tried a gpt-4.1 judge: it cost about $4.7, disagreed with reading on 13 answers, and was an OpenAI model grading an OpenAI agent. Gold pages make my retrieval metrics free and repeatable, and answers are graded by reading.",
       },
       {
         ref: "ADR 0023 · 0031",
-        title: "Conversation-only history plus a structured thread memory",
-        why: "The old 16-message window held about 3 search turns because tool results filled it. Now 8 turns fit, and details live in typed memory items. One 43-turn chat: 14 of 15 memory probes right, after recording who made each claim.",
+        title: "I keep conversation-only history plus a structured thread memory",
+        why: "My old 16-message window held about 3 search turns because tool results filled it. Now 8 turns fit, and details live in typed memory items. One 43-turn chat scored 14 of 15 memory probes right, after I recorded who made each claim.",
       },
       {
         ref: "ADR 0030",
-        title: "Recall finds chats by their summary first, then searches their messages",
-        why: "Scanning every message took about 6.5 s at 20,000 messages. Searching chat summaries first, then only the chosen chats, took 36 ms with the same 12 of 12 answers right.",
+        title: "My recall finds chats by their summary first, then searches their messages",
+        why: "Scanning every message took about 6.5 s at 20,000 messages. I search chat summaries first, then only the chosen chats, which took 36 ms with the same 12 of 12 answers right.",
       },
       {
         ref: "ADR 0029",
-        title: "Put the changing part of the prompt after the history",
-        why: "So OpenAI's prompt cache can cover the tools, the static rules and the history. Cost per turn fell 24%; first-word time did not improve, and the record says so.",
+        title: "I put the changing part of the prompt after the history",
+        why: "I did it so OpenAI's prompt cache can cover the tools, the static rules and the history. Cost per turn fell 24%; first-word time did not improve, and my record says so.",
       },
       {
         ref: "ADR 0026",
-        title: "gpt-4.1-mini stays the chat model for the demo",
-        why: "It routed correctly and did not make an extra rules call on any of five questions, where gpt-6-luna did on every turn. Switching models before a demo adds risk and no value.",
+        title: "I am keeping gpt-4.1-mini as the chat model for the demo",
+        why: "It routed correctly and did not make an extra rules call on any of five questions, where gpt-6-luna did on every turn. I see risk and no value in switching models before a demo.",
       },
       {
         ref: "ADR 0009",
-        title: "One graph, isolated subgraphs",
-        why: "Curated CLAT content, scraped news and uploads share one schema and index. Isolation is by entry point: student queries start at (User)-[:UPLOADED]->(Document), which no curated document has.",
+        title: "I use one graph with isolated subgraphs",
+        why: "My curated CLAT content, scraped news and uploads share one schema and index. I isolate them by entry point: student queries start at (User)-[:UPLOADED]->(Document), which no curated document has.",
       },
     ],
     metrics: [
       {
         heading: "Latency on the production server, before and after moving Neo4j onto the box",
         caption:
-          "Same harness, same 18 questions, same settings. Only the location of the graph database changed.",
+          "Same harness, same 18 questions, same settings. I changed only where the graph database runs.",
         headers: ["Turns that search (14 paired)", "Home + Aura", "Server + Aura Singapore", "Server + Neo4j on the box"],
         rows: [
           { cells: ["First word, median", "4.29 s", "5.31 s", "1.67 s"], best: true },
@@ -540,7 +540,7 @@ export const PLATFORM_A: Project[] = [
       },
       {
         heading: "Retrieval quality: does search find the right section?",
-        caption: "145 answerable questions over 8 documents, gold pages labelled from the source.",
+        caption: "145 answerable questions over 8 documents, with gold pages labelled from the source.",
         headers: ["Ranking", "hit@1", "hit@5", "MRR", "nDCG@5"],
         rows: [
           { cells: ["Random order (chance)", "0.129", "0.501", "0.302", "0.277"] },
@@ -549,7 +549,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["Hybrid with RRF, as shipped", "0.828", "0.986", "0.897", "0.751"], best: true },
         ],
         caveat:
-          "Hybrid beats keyword alone significantly (sign test p = 0.012) but not vector alone (p = 0.14). Small documents make hit@5 easy, which is why the random baseline is shown. Labels by the builder, one grader.",
+          "Hybrid beats keyword alone significantly (sign test p = 0.012) but not vector alone (p = 0.14). Small documents make hit@5 easy, which is why I show the random baseline. The labels are by the builder of the set, with one grader.",
         source: "ADR 0027 · chat_agent_eval_report §3",
       },
       {
@@ -610,55 +610,55 @@ export const PLATFORM_A: Project[] = [
         caption: "Question: \"How does nuclear fission release energy in a reactor?\" asked in a chat scoped to the current-electricity chapter.",
         notes: [
           { x: 61, y: 29.7, head: "Outside the document", text: "Nuclear fission is not in this chapter." },
-          { x: 62.5, y: 34.8, head: "Says so in the first sentence", text: "The search still ran (0.22 s) and returned 3 blocks from the chapter. The model judged that they do not answer the question and said so first, as the grounding rule in the prompt requires." },
-          { x: 93, y: 82, head: "Marked as general knowledge", text: "No page chips, and the answer ends with the line the prompt requires for anything that does not come from the student's documents." },
+          { x: 62.5, y: 34.8, head: "Says so in the first sentence", text: "The search still ran (0.22 s) and returned 3 blocks from the chapter. The model judged that they do not answer the question and said so first, as my grounding rule requires." },
+          { x: 93, y: 82, head: "Marked as general knowledge", text: "No page chips, and the answer ends with the line I require for anything that does not come from the student's documents." },
         ],
         source: "Captured on voxam.in (production), 5 Dec 2026, document: NCERT Physics chapter 3, Current Electricity. Timings and context sizes from the API log for this conversation.",
       },
       {
         live: "chat-latency",
         title: "Latency before and after moving Neo4j",
-        caption: "The server latency run from the deployment notes.",
+        caption: "My latency run on the server, from my deployment notes.",
         source: "docs/topics/deployment_notes.html, section 7, and python/scripts/neo4j_latency_bench.py.",
       },
     ],
     lessons: [
       {
         eyebrow: "NOV 2025",
-        title: "The first retrieval searched every document",
-        body: "The fixed pipeline had no user or document scoping. It was harmless with one developer and a data leak with two users, so scoping arrived with auth in December.",
+        title: "My first retrieval searched every document",
+        body: "My pipeline had no user or document scoping. It was harmless with one developer and a data leak with two users, so I added scoping with auth in December.",
       },
       {
         eyebrow: "MAY 2026",
-        title: "Fix the plumbing before swapping models",
-        body: "A profiling pass found a Neo4j driver rebuilt on every request and a lookup repeated every turn. Caching them cut factoid time to first byte by 57% on the same model.",
+        title: "I fix the plumbing before swapping models",
+        body: "Profiling showed me a Neo4j driver rebuilt on every request and a lookup repeated every turn. Caching them cut factoid time to first byte by 57% on the same model.",
       },
       {
         eyebrow: "NOV 2026",
         title: "Search silently returned nothing",
-        body: "A question with 'ρ = m/(ne²τ)' was a Lucene syntax error; the exception was swallowed and the agent was told 'No relevant content found'. If either search leg was empty the whole query returned no rows. 10 of 154 turns got no passages back.",
+        body: "A question with 'ρ = m/(ne²τ)' was a Lucene syntax error; I was swallowing the exception and telling the agent 'No relevant content found'. If either search leg was empty the whole query returned no rows. 10 of 154 turns got no passages back.",
       },
       {
         eyebrow: "NOV 2026",
         title: "A retired model, failing quietly",
-        body: "The summary and title model had been retired by its provider, so summaries never ran and every title read 'New chat'. The memory was redesigned instead of patched.",
+        body: "My summary and title model had been retired by its provider, so summaries never ran and every title read 'New chat'. I redesigned the memory instead of patching it.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "The server was slower than the laptop",
-        body: "On the New York server chat was about 2 s slower than at home because Neo4j was in Singapore: 216 ms per round trip, several per search. Moving Neo4j onto the box took first word from 5.31 s to 1.67 s.",
+        title: "My server was slower than my laptop",
+        body: "On the New York server chat was about 2 s slower than at home because Neo4j was in Singapore: 216 ms per round trip, several per search. I moved Neo4j onto the box and the first word went from 5.31 s to 1.67 s.",
       },
     ],
     callout: {
       title: "measure, then decide",
-      body: "Model choice, the retrieval mix and the memory design were each settled by a harness run and written up as a decision record, including the options that lost.",
+      body: "I settle model choice, the retrieval mix and the memory design with a harness run, and write each one up as a decision record, including the options that lost.",
     },
     limits: [
-      "In general chat a question the documents do not cover is often answered from outside knowledge without a warning (5 of 6 test cases).",
-      "The model calls the recall tool for about half the questions that need it (3 of 6); a code-side 'recall first' step is proposed.",
-      "Two copies of one chapter take most of the five search slots; uploads are not deduplicated.",
-      "The eval corpus is small and labelled by its builder; one grader, one run per question.",
-      "No stop button yet; a tab closed mid-answer probably loses that turn's save (read from code, untested).",
+      "In general chat, a question the documents do not cover is often answered from outside knowledge without a warning (5 of 6 of my test cases).",
+      "The model calls the recall tool for about half the questions that need it (3 of 6); I have proposed a code-side 'recall first' step.",
+      "Two copies of one chapter take most of the five search slots; I do not deduplicate uploads yet.",
+      "My eval corpus is small and labelled by its builder; one grader, one run per question.",
+      "I have no stop button yet; a tab closed mid-answer probably loses that turn's save (I read this from the code and have not tested it).",
     ],
   },
 
@@ -673,10 +673,10 @@ export const PLATFORM_A: Project[] = [
     blurb:
       "PDF in, knowledge graph out: every page read by a vision model, then sections, figures, concepts and questions in Neo4j.",
     summary:
-      "The browser uploads straight to object storage through a presigned URL. A Celery worker renders every page and sends it to a vision model (Qwen3-VL-30B), 16 pages at a time, which returns Markdown with headings, LaTeX and figure boxes. The worker rebuilds chapters and sections, crops figures, writes a short context line for each block, embeds it, extracts concepts, generates questions tagged to those concepts, and writes it all to Neo4j. Status lives in Postgres: READY or FAILED, and pages are charged only on success.",
+      "The browser uploads straight to object storage through a presigned URL. My Celery worker renders every page and sends it to a vision model (Qwen3-VL-30B), 16 pages at a time, which returns Markdown with headings, LaTeX and figure boxes. I rebuild chapters and sections, crop figures, write a short context line for each block, embed it, extract concepts, generate questions tagged to those concepts, and write it all to Neo4j. Status lives in Postgres as READY or FAILED, and I charge pages only on success.",
     status: "live",
     statusNote:
-      "Running on the production server; a real PDF went from upload to READY in 60 seconds there.",
+      "Running on my production server; a real PDF went from upload to READY in 60 seconds there.",
     tags: ["vision OCR", "Celery", "Neo4j"],
     stack: [
       "Presigned uploads",
@@ -716,7 +716,7 @@ export const PLATFORM_A: Project[] = [
       },
       {
         value: "1,070 / 1,121",
-        label: "stored MCQs whose printed letters disagreed with the key after shuffling; found by the exam eval and fixed",
+        label: "stored MCQs whose printed letters disagreed with the key after shuffling; my exam eval found it and I fixed it",
         source: "voice_exam_agent_eval_report §5",
       },
     ],
@@ -762,61 +762,61 @@ export const PLATFORM_A: Project[] = [
     how: [
       {
         eyebrow: "READ EVERY PAGE",
-        title: "One path, no per-page rules",
-        body: "Every page goes to a vision model. The alternative, a router that sends prose pages to the text layer and maths pages to vision, turns into dozens of rules ('if it has an equation, if it is a scan, if it is two columns') that each need a test. One path is simpler to run, test and explain.",
+        title: "I use one path, with no per-page rules",
+        body: "I send every page to a vision model. The alternative, a router that sends prose pages to the text layer and maths pages to vision, turns into dozens of rules ('if it has an equation, if it is a scan, if it is two columns') that each need a test. One path is simpler for me to run, test and explain.",
       },
       {
         eyebrow: "STRUCTURE",
-        title: "Headings come from the page",
-        body: "The model returns Markdown with heading levels, LaTeX inside $...$ and figure boxes, so the hierarchy comes from the document instead of an LLM guessing it from flat text. 'Example' and 'Solution' headings fold into their section.",
+        title: "I take headings from the page",
+        body: "The model returns Markdown with heading levels, LaTeX inside $...$ and figure boxes, so I get the hierarchy from the document instead of having an LLM guess it from flat text. I fold 'Example' and 'Solution' headings into their section.",
       },
       {
         eyebrow: "CONTEXT",
         title: "Contextual retrieval",
-        body: "Each block gets a short model-written line saying where it sits in the document before it is embedded, which helps chunks that make no sense on their own.",
+        body: "Before embedding, I give each block a short model-written line saying where it sits in the document, which helps chunks that make no sense on their own.",
       },
       {
         eyebrow: "QUESTIONS",
-        title: "Questions tagged to concepts",
-        body: "Each block produces questions across Bloom levels, tagged with the concepts they test, with options shuffled to remove the bias towards 'A'. The tags feed the student's mastery graph after each exam.",
+        title: "I tag questions to concepts",
+        body: "For each block I generate questions across Bloom levels, tagged with the concepts they test, with options shuffled to remove the bias towards 'A'. The tags feed the student's mastery graph after each exam.",
       },
       {
         eyebrow: "SWAPPABLE",
-        title: "The OCR provider is one setting",
-        body: "The vision path returns pages in the same shape as Mistral OCR, so everything after OCR is unchanged. Mistral stays the default in code; OCR_PROVIDER=vlm selects the vision model.",
+        title: "I made the OCR provider one setting",
+        body: "My vision path returns pages in the same shape as Mistral OCR, so everything after OCR is unchanged. Mistral stays the default in code; OCR_PROVIDER=vlm selects the vision model.",
       },
       {
         eyebrow: "HONEST STATUS",
-        title: "Fails loudly, charges on success",
-        body: "The document ends READY or FAILED in Postgres, and pages are deducted only when it succeeds. A silent failure found while measuring (empty context lines when OpenAI returned an error) now logs the status.",
+        title: "I fail loudly and charge on success",
+        body: "A document ends READY or FAILED in Postgres, and I deduct pages only when it succeeds. While measuring I found a silent failure (empty context lines when OpenAI returned an error); it now logs the status.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0032",
-        title: "Read every page with vision; keep the rule-based hybrid as an untested experiment",
-        why: "On a 26-page physics chapter the legacy path recovered 5 of 12 headings, flattened 17 exponents, kept 148 noise lines and attached 0 of 55 figures. Vision got 11 to 12 headings, about 690 LaTeX expressions, 0 noise lines. The hybrid was not built; the record says 'full OCR is better' has not been tested.",
+        title: "I read every page with vision and keep the rule-based hybrid as an untested experiment",
+        why: "On a 26-page physics chapter my old text path recovered 5 of 12 headings, flattened 17 exponents, kept 148 noise lines and attached 0 of 55 figures. Vision got 11 to 12 headings, about 690 LaTeX expressions, 0 noise lines. I did not build the hybrid, so I have not tested the claim that full OCR is better than it.",
       },
       {
         ref: "ADR 0019",
-        title: "Qwen3-VL-30B for OCR after a bake-off",
-        why: "The Mistral key had no quota. olmOCR dropped headings and figures, DeepSeek-OCR invented an image URL, gemma was fastest but dropped a minus sign in an equation. Qwen3-VL-30B got the equation right at $0.007 for 13 pages; the 235B model was no better and slower.",
+        title: "I chose Qwen3-VL-30B for OCR after a bake-off",
+        why: "My Mistral key had no quota. olmOCR dropped headings and figures, DeepSeek-OCR invented an image URL, gemma was fastest but dropped a minus sign in an equation. Qwen3-VL-30B got the equation right at $0.007 for 13 pages; the 235B model was no better and slower.",
       },
       {
         ref: "ADR 0009",
-        title: "Uploads share one schema with curated content",
-        why: "One retrieval and mastery stack serves both. Upload concepts are extracted by a model, but prerequisite links are never auto-generated for uploads, because extraction over arbitrary documents hallucinates them.",
+        title: "My uploads share one schema with curated content",
+        why: "I want one retrieval and mastery stack to serve both. A model extracts concepts for uploads, but I never auto-generate prerequisite links for them, because extraction over arbitrary documents hallucinates them.",
       },
       {
         ref: "ADR 0017",
-        title: "Archive, don't delete",
-        why: "The legacy pipelines moved to an archive folder with a record of why, so the comparison stays reproducible. A test checks nothing live imports from it.",
+        title: "I archive instead of deleting",
+        why: "I moved the old pipelines to an archive folder with a record of why, so I can still reproduce the comparison. A test checks that nothing live imports from it.",
       },
     ],
     metrics: [
       {
         heading: "Legacy text path vs reading every page with vision",
-        caption: "Chapter 3 of NCERT Class XII Physics (26 pages), scored against the PDF's own text layer. Vision was run twice; ranges cover both runs.",
+        caption: "Chapter 3 of NCERT Class XII Physics (26 pages), which I scored against the PDF's own text layer. I ran vision twice; ranges cover both runs.",
         headers: ["Measure", "Legacy (PyMuPDF + model-guessed hierarchy)", "Vision on every page"],
         rows: [
           { cells: ["Headings recovered", "5 of 12", "11 to 12 of 12"], best: true },
@@ -829,7 +829,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["OCR time for 26 pages", "a few seconds", "about 60 to 75 s"] },
         ],
         caveat:
-          "Output varies run to run (15 blocks on one run, 14 on the other). Whether each formula is exactly right still needs a sample checked against page images.",
+          "Output varies run to run (15 blocks on one run, 14 on the other). I still need to check a sample of formulas against page images to know each one is exactly right.",
         source: "ADR 0032",
       },
       {
@@ -857,7 +857,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["Queued to READY", "60 s"], best: true },
         ],
         caveat:
-          "Checked on all three stores afterwards, then cleaned up: the graph went back to exactly 7,252 nodes.",
+          "I checked all three stores afterwards, then cleaned up: the graph went back to exactly 7,252 nodes.",
         source: "deployment_notes §8",
       },
     ],
@@ -870,7 +870,7 @@ export const PLATFORM_A: Project[] = [
       {
         live: "ingestion-ocr",
         title: "A physics page, and what the model returned for it",
-        caption: "NCERT Class XII Physics, chapter 3, page 5. The vision model (Qwen3-VL-30B) reads the rendered page and returns markdown; this is the text as stored.",
+        caption: "NCERT Class XII Physics, chapter 3, page 5. The vision model I use (Qwen3-VL-30B) reads the rendered page and returns markdown; this is the text as I stored it.",
         source: "ContentBlock.text_content in production Neo4j (document ncert_xii_physics_current_electricity, ingested 2 December 2026), first part of the block. Page image captured from the chat's PDF viewer on voxam.in.",
       },
       {
@@ -883,30 +883,30 @@ export const PLATFORM_A: Project[] = [
     lessons: [
       {
         eyebrow: "DEC 2025 → MAY 2026",
-        title: "A bake-off before committing",
-        body: "The pipeline went through Unstructured, alternative pipelines on two vision models, a local document model and several OCR services, scored on structure, maths, figures and cost.",
+        title: "I held a bake-off before committing",
+        body: "I tried Unstructured, alternative pipelines on two vision models, a local document model and several OCR services, and scored them on structure, maths, figures and cost.",
       },
       {
         eyebrow: "FEB 2026",
-        title: "Inspect the output, not the logs",
-        body: "Reading generated questions showed answer options skewed toward one letter, questions linked to too many concepts and empty model answers on long-form questions. All three were fixed in one pass.",
+        title: "I inspect the output, not the logs",
+        body: "Reading the generated questions showed me answer options skewed toward one letter, questions linked to too many concepts and empty model answers on long-form questions. I fixed all three in one pass.",
       },
       {
         eyebrow: "NOV 2026",
         title: "A key with zero quota looked fine",
-        body: "The Mistral key passed an auth check because listing models is not metered, while every real call returned 429. The rate-limit header said 0 per minute. The vision path was built in the same sprint.",
+        body: "My Mistral key passed an auth check because listing models is not metered, while every real call returned 429. The rate-limit header said 0 per minute. I built the vision path in the same sprint.",
       },
       {
         eyebrow: "DEC 2026",
-        title: "Shuffled options kept their old letters",
-        body: "Ingestion shuffled 'A. ...' options to fix letter bias but left the printed labels, so 1,070 of 1,121 questions showed 'C. V = R/I' next to 'Correct answer: C'. The screen relabelled by position; the examiner and grader did not. Fixed by relabelling wherever a model reads options.",
+        title: "My shuffled options kept their old letters",
+        body: "I shuffled 'A. ...' options at ingestion to fix letter bias but left the printed labels, so 1,070 of 1,121 questions showed 'C. V = R/I' next to 'Correct answer: C'. The screen relabelled by position; the examiner and grader did not. I fixed it by relabelling wherever a model reads options.",
       },
     ],
     limits: [
-      "One 4,139-line module; splitting it is planned.",
-      "No extraction-quality eval beyond the chapter above; Qwen drops printed equation numbers, which caused one wrong chat answer.",
-      "Re-ingesting a document leaves stale concepts, because concepts are keyed by a model-chosen name.",
-      "Figures are cropped from model-supplied boxes, so some crops are clipped or include text.",
+      "It is still one 4,139-line module; I plan to split it.",
+      "I have no extraction-quality eval beyond the chapter above; Qwen drops printed equation numbers, which caused one wrong chat answer.",
+      "Re-ingesting a document leaves stale concepts, because I key concepts by a model-chosen name.",
+      "I crop figures from model-supplied boxes, so some crops are clipped or include text.",
     ],
   },
 ];

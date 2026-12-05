@@ -26,14 +26,14 @@ export function Hero() {
         I built VOXAM end to end: an exam and study platform with voice exams
         and document chat, from the Next.js app through the agents and
         pipelines to the server they run on.
-        Each part below has its own page: proof from the running system first
-        where it exists, then the decisions behind it.
+        Each part below has its own page: I show it running first, where I can,
+        and then what I decided and why.
       </p>
       <div className="mt-6 max-w-[660px] flex gap-3 items-start rounded-[6px] border border-ok/30 bg-ok/[0.05] px-4 py-3">
         <span className="mt-[6px] w-2 h-2 rounded-full bg-ok shrink-0" />
         <p className="m-0 font-mono text-[13px] leading-[1.6] text-fg-1">
-          VOXAM runs in production; the backend is paused to save cost and is
-          turned on for recruiters on request.{" "}
+          I run VOXAM in production. I have paused the backend to save cost and
+          I turn it on for recruiters on request.{" "}
           <a
             href="https://www.voxam.in"
             target="_blank"
