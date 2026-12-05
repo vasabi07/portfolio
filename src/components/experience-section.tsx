@@ -11,10 +11,8 @@ const ENTRIES: {
     place: "Building VOXAM",
     dates: "August 2025 to now",
     lines: [
-      "My most advanced production work so far: one person, built and run in production.",
-      "CLAT content and exam calibration worked through with a lawyer (20+ hours); voice exam beta tested with about ten lawyers and changed on their feedback.",
-      "Agents for voice exams, document chat, report writing and question papers, plus document ingestion into a knowledge graph.",
-      "Backend on one DigitalOcean server with Docker Compose and HTTPS; Next.js front end on Vercel.",
+      "Built and run by one person: voice and chat agents, document ingestion, the Next.js app and the server.",
+      "Law entrance (CLAT) voice exam beta tested with about ten lawyers and changed on their feedback.",
     ],
   },
   {

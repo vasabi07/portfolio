@@ -23,7 +23,7 @@ export function CurrentlyStrip() {
         <div>
           <Eyebrow>CONTACT</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            Open to freelance work: voice agents, RAG, LLM integrations.
+            Looking for a full-time AI engineering role.
           </p>
           {links.length === 0 && (
             <p className="mt-2 font-mono text-[12px] text-warn">TODO: add email and LinkedIn.</p>
