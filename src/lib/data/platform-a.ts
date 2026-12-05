@@ -170,7 +170,7 @@ export const PLATFORM_A: Project[] = [
         ref: "ADR 0034",
         title: "The examiner sees the current question only, the CLAT passage every turn, no running summary; I use gpt-6-luna",
         status: "proposed",
-        why: "I replayed the same 118 graded turns: 44% good follow-ups on the old context, 73% after my rebuild on gpt-4.1-mini, 81% on gpt-6-luna, 69% on Cerebras gpt-oss (fastest at 0.83 s but it spoke its own reasoning). I accept about 0.15 s more per turn for luna, which is still available after gpt-4.1-mini retires on 14 January 2027.",
+        why: "Replayed on the same 118 graded turns: 44% good follow-ups on the old context, 73% after my rebuild on gpt-4.1-mini, 81% on gpt-6-luna, 69% on Cerebras gpt-oss (fastest at 0.83 s but it spoke its own reasoning). I accept about 0.15 s more per turn for luna, which is still available after gpt-4.1-mini retires on 14 January 2027.",
       },
       {
         ref: "ADR 0033",
@@ -492,7 +492,7 @@ export const PLATFORM_A: Project[] = [
       },
       {
         ref: "ADR 0027",
-        title: "I evaluate offline with gold page labels and grading by reading, with no model judge in the pipeline",
+        title: "I chose offline evals with gold page labels and grading by reading, with no model judge in the pipeline",
         why: "I tried a gpt-4.1 judge: it cost about $4.7, disagreed with reading on 13 answers, and was an OpenAI model grading an OpenAI agent. Gold pages make my retrieval metrics free and repeatable, and answers are graded by reading.",
       },
       {
@@ -658,7 +658,7 @@ export const PLATFORM_A: Project[] = [
       "The model calls the recall tool for about half the questions that need it (3 of 6); I have proposed a code-side 'recall first' step.",
       "Two copies of one chapter take most of the five search slots; I do not deduplicate uploads yet.",
       "My eval corpus is small and labelled by its builder; one grader, one run per question.",
-      "I have no stop button yet; a tab closed mid-answer probably loses that turn's save (I read this from the code and have not tested it).",
+      "I have no stop button yet; a tab closed mid-answer probably loses that turn's save (read from the code, untested).",
     ],
   },
 
@@ -788,7 +788,7 @@ export const PLATFORM_A: Project[] = [
       {
         eyebrow: "HONEST STATUS",
         title: "I fail loudly and charge on success",
-        body: "A document ends READY or FAILED in Postgres, and I deduct pages only when it succeeds. While measuring I found a silent failure (empty context lines when OpenAI returned an error); it now logs the status.",
+        body: "A document ends READY or FAILED in Postgres, and I deduct pages only when it succeeds. Measuring turned up a silent failure (empty context lines when OpenAI returned an error); it now logs the status.",
       },
     ],
     decisions: [
@@ -816,7 +816,7 @@ export const PLATFORM_A: Project[] = [
     metrics: [
       {
         heading: "Legacy text path vs reading every page with vision",
-        caption: "Chapter 3 of NCERT Class XII Physics (26 pages), which I scored against the PDF's own text layer. I ran vision twice; ranges cover both runs.",
+        caption: "Chapter 3 of NCERT Class XII Physics (26 pages), scored against the PDF's own text layer. Vision was run twice; ranges cover both runs.",
         headers: ["Measure", "Legacy (PyMuPDF + model-guessed hierarchy)", "Vision on every page"],
         rows: [
           { cells: ["Headings recovered", "5 of 12", "11 to 12 of 12"], best: true },
@@ -857,7 +857,7 @@ export const PLATFORM_A: Project[] = [
           { cells: ["Queued to READY", "60 s"], best: true },
         ],
         caveat:
-          "I checked all three stores afterwards, then cleaned up: the graph went back to exactly 7,252 nodes.",
+          "Checked on all three stores afterwards, then cleaned up: the graph went back to exactly 7,252 nodes.",
         source: "deployment_notes §8",
       },
     ],
@@ -888,8 +888,8 @@ export const PLATFORM_A: Project[] = [
       },
       {
         eyebrow: "FEB 2026",
-        title: "I inspect the output, not the logs",
-        body: "Reading the generated questions showed me answer options skewed toward one letter, questions linked to too many concepts and empty model answers on long-form questions. I fixed all three in one pass.",
+        title: "I trust the output over the logs",
+        body: "Reading the generated questions showed answer options skewed toward one letter, questions linked to too many concepts and empty model answers on long-form questions. I fixed all three in one pass.",
       },
       {
         eyebrow: "NOV 2026",

@@ -17,7 +17,7 @@ export function CurrentlyStrip() {
         <div>
           <Eyebrow>MY NUMBERS</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            I measured every number on these pages and name the eval report or
+            Every number on these pages was measured, and I name the eval report or
             decision record it comes from. Where I have not measured something, I say so.
           </p>
         </div>

@@ -174,7 +174,7 @@ export const PLATFORM_B: Project[] = [
           { cells: ["CLAT, bare letters", "60.0", "418 s", "fair"] },
         ],
         caveat:
-          "I have checked agreement on only a few transcripts. The two physics reports graded the same wrong-keyed question two opposite ways; the bug is the key itself.",
+          "Agreement has been checked on only a few transcripts. The two physics reports graded the same wrong-keyed question two opposite ways; the bug is the key itself.",
         source: "voice_exam_agent_eval_report §5c",
       },
     ],
@@ -226,7 +226,7 @@ export const PLATFORM_B: Project[] = [
     limits: [
       "A report still takes about a minute (48 to 65 s on replayed transcripts), and the student waits for it after the exam.",
       "I have not yet measured the new model on CLAT text mocks of 120 questions.",
-      "I have shown agreement with a careful reading on a handful of transcripts only.",
+      "Agreement with a careful reading is shown on a handful of transcripts only.",
       "On voice exams I still let the model grade the option pick; I could score it in code from the answer the screen registered.",
       "I do not score the quality of the examiner's own follow-ups.",
       "Each report is paid from a prepaid OpenAI balance. When a balance ran out on DeepInfra on 27 November, reports failed (as FAILED, not as fake reports).",
@@ -334,7 +334,7 @@ export const PLATFORM_B: Project[] = [
       {
         eyebrow: "OCT 2026",
         title: "I had never saved a single summary",
-        body: "An insert was missing required ids, so no learn summary had ever been persisted. I found it in a review and fixed it. Still open: the summary only runs when the graph decides teaching is done, so a student who hangs up gets none.",
+        body: "An insert was missing required ids, so no learn summary had ever been persisted. A review found it and I fixed it. Still open: the summary only runs when the graph decides teaching is done, so a student who hangs up gets none.",
       },
       {
         eyebrow: "DEC 2026",
@@ -587,15 +587,15 @@ export const PLATFORM_B: Project[] = [
       {
         eyebrow: "AUDIT",
         title: "I can inspect every run",
-        body: "I keep the full source text, feed health, judge verdicts and estimated cost for each run, which is how I found the bad cards by reading.",
+        body: "I keep the full source text, feed health, judge verdicts and estimated cost for each run, which is how the bad cards were found, by reading.",
       },
     ],
     decisions: [
       {
         ref: "ADR 0021",
-        title: "I read the article body, back up stories, and fact-check with a judge",
+        title: "I made it read the article body, back up stories, and fact-check with a judge",
         status: "judge model open",
-        why: "Reading twelve stored runs showed me the writer was being fed a search engine's summary of the headline instead of the article, and 4 of 9 recent cards were wrong. I had defined the judge in my first commit and never called it.",
+        why: "Reading twelve stored runs showed that the writer was being fed a search engine's summary of the headline instead of the article, and 4 of 9 recent cards were wrong. I had defined the judge in my first commit and never called it.",
       },
       {
         ref: "ADR 0009",

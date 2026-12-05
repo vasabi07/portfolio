@@ -45,7 +45,7 @@ export const PRODUCTION: Project[] = [
       },
       {
         value: "1 s / 6 s",
-        label: "I killed a worker with kill -9: it was running again in 1 s and healthy in 6 s, and the API never missed a health check",
+        label: "A worker killed with kill -9 was running again in 1 s and healthy in 6 s, and the API never missed a health check",
         source: "deployment_notes §8",
       },
       {
@@ -181,7 +181,7 @@ export const PRODUCTION: Project[] = [
           { cells: ["Turns with no search (3), first word", "0.95 s", "0.46 s", "0.52 s"] },
         ],
         caveat:
-          "Every one of the 14 searched questions got faster, by 2.4 to 6.9 s. 12 of 15 cited exactly the same documents; I read the other 3 and they are correct. OpenAI cost of the run: $0.054.",
+          "Every one of the 14 searched questions got faster, by 2.4 to 6.9 s. 12 of 15 cited exactly the same documents; the other 3 were read and are correct. OpenAI cost of the run: $0.054.",
         source: "deployment_notes §7",
       },
       {
@@ -228,7 +228,7 @@ export const PRODUCTION: Project[] = [
       {
         file: "/shots/deploy/crash-test.png",
         title: "The crash test",
-        caption: "I run kill -9 on the worker, Docker restarts it, and the API's health checks stay unbroken.",
+        caption: "kill -9 on the worker, Docker restarting it, the API's health checks unbroken.",
       },
       {
         live: "deploy-https",

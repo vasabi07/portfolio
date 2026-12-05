@@ -103,8 +103,8 @@ export const PRINCIPLES: Principle[] = [
     body: "I moved Neo4j onto the server only after a benchmark showed 216 ms per round trip, and reran the same 18 questions after (first word 5.31 s to 1.67 s).",
   },
   {
-    title: "I judge by reading, not with a model judge",
-    body: "My evals use gold labels and grading by reading. I tried a model judge once: it cost money, disagreed with careful reading on 13 answers, and I dropped it.",
+    title: "Judged by reading, not by a model judge",
+    body: "My evals use gold labels, and answers are graded by reading. I tried a model judge once: it cost money, disagreed with careful reading on 13 answers, and I dropped it.",
   },
   {
     title: "I archive instead of deleting",
