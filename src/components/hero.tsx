@@ -23,9 +23,10 @@ export function Hero() {
         {SITE.name}
       </h1>
       <p className="mt-5 max-w-[660px] font-mono text-[15px] md:text-[16px] leading-[1.6] text-fg-1">
-        I built VOXAM end to end: an exam and study platform with voice exams,
-        document chat, the pipelines behind them and the server they run on.
-        Each agent below has its own page: proof from the running system first
+        I built VOXAM end to end: an exam and study platform with voice exams
+        and document chat, from the Next.js app through the agents and
+        pipelines to the server they run on.
+        Each part below has its own page: proof from the running system first
         where it exists, then the decisions behind it.
       </p>
       <div className="mt-6 max-w-[660px] flex gap-3 items-start rounded-[6px] border border-ok/30 bg-ok/[0.05] px-4 py-3">
@@ -48,7 +49,7 @@ export function Hero() {
           system map
         </Button>
         <Button variant="secondary" arrow="right" href="/#work">
-          the agents
+          the pages
         </Button>
         <Button variant="ghost" arrow="right" href="/#contact">
           contact

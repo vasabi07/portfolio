@@ -10,6 +10,7 @@ import { NumbersSlot } from "@/components/numbers-slot";
 import { Terminal } from "@/components/terminal";
 import { DecisionList, LimitsList, MetricTables, StatGrid } from "@/components/project-sections";
 import { ProofList } from "@/components/proof/proof-list";
+import { LoopView } from "@/components/loop";
 import { PROJECTS, getNeighbours, getProjectBySlug } from "@/lib/projects";
 import type { Point } from "@/lib/types";
 import type { Metadata } from "next";
@@ -62,7 +63,7 @@ export default async function ProjectPage({ params }: PageProps) {
         href="/#work"
         className="text-fg-2 font-mono text-[12px] mb-8 inline-block whitespace-nowrap no-underline hover:text-fg-0 border-none transition-colors duration-[120ms]"
       >
-        &larr; all agents
+        &larr; all work
       </Link>
 
       <div className="flex items-baseline gap-3 mb-2">
@@ -159,6 +160,12 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </div>
 
+        {d.loop && (
+          <div className="mt-10">
+            <LoopView loop={d.loop} />
+          </div>
+        )}
+
         <div className="mt-10">
           {d.diagrams && d.diagrams.length > 0 ? (
             <div className="flex flex-col gap-10">
@@ -166,9 +173,9 @@ export default async function ProjectPage({ params }: PageProps) {
                 <SvgDiagramView key={i} diagram={dg} id={`${d.id}-${i}`} />
               ))}
             </div>
-          ) : (
+          ) : d.flow.lanes.length > 0 ? (
             <FlowDiagram flow={d.flow} />
-          )}
+          ) : null}
         </div>
 
         {d.callout && (
@@ -178,9 +185,11 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         )}
 
-        <div className="mt-10">
-          <PointGrid points={d.how} />
-        </div>
+        {d.how.length > 0 && (
+          <div className="mt-10">
+            <PointGrid points={d.how} />
+          </div>
+        )}
       </section>
 
       {d.decisions && d.decisions.length > 0 && (

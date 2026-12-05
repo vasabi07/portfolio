@@ -4,7 +4,7 @@ export const METHOD: Project[] = [
   // ── 10 PROCTOR FINE-TUNE ──────────────────────────────────────────────
   {
     id: "finetune",
-    num: "11",
+    num: "12",
     mark: "F/",
     group: "method",
     eyebrow: "MODELS · FINE-TUNING",
@@ -103,7 +103,7 @@ export const METHOD: Project[] = [
   // ── 11 TEST & EVAL HARNESSES ──────────────────────────────────────────
   {
     id: "evals",
-    num: "12",
+    num: "13",
     mark: "T/",
     group: "method",
     eyebrow: "ENGINEERING · TESTING",

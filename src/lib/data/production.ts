@@ -7,7 +7,7 @@ import type { Project } from "../types";
 export const PRODUCTION: Project[] = [
   {
     id: "deploy",
-    num: "08",
+    num: "09",
     mark: "D/",
     group: "production",
     eyebrow: "INFRA · PRODUCTION",

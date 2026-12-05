@@ -132,7 +132,7 @@ export interface Shot {
 
 // Hand-placed SVG diagrams (the style of the VOXAM study notes). Coordinates
 // are in a 960-wide viewBox; the component handles colours, text and arrows.
-export type BoxKind = "user" | "core" | "code" | "ext" | "store" | "plain" | "planned";
+export type BoxKind = "user" | "web" | "core" | "code" | "ext" | "store" | "plain" | "planned";
 
 export interface SvgBox {
   x: number;
@@ -185,6 +185,16 @@ export interface SvgDiagram {
   texts?: SvgText[];
 }
 
+// One flow from the browser to the backend and back, shown as a swimlane.
+export type LoopLane = "browser" | "next" | "api" | "data";
+
+export interface Loop {
+  title: string;
+  steps: { at: LoopLane; title: string; detail: string; file?: string }[];
+  // What the front end decides or handles in this flow.
+  front: Point[];
+}
+
 export interface Project {
   id: string;
   num: string;
@@ -215,6 +225,7 @@ export interface Project {
   metricsNote?: string;
   shots?: Shot[];
   limits?: string[];
+  loop?: Loop;
 }
 
 export interface Group {

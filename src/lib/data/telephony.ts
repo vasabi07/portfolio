@@ -4,7 +4,7 @@ export const TELEPHONY: Project[] = [
   // ── 08 INBOUND PHONE AGENT ────────────────────────────────────────────
   {
     id: "phone",
-    num: "09",
+    num: "10",
     mark: "P/",
     group: "telephony",
     eyebrow: "VOICE · TELEPHONY",
@@ -112,7 +112,7 @@ export const TELEPHONY: Project[] = [
   // ── 09 OUTBOUND COLD-CALL AGENT ───────────────────────────────────────
   {
     id: "outbound",
-    num: "10",
+    num: "11",
     mark: "O/",
     group: "telephony",
     eyebrow: "VOICE · TELEPHONY",

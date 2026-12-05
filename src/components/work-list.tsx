@@ -6,7 +6,7 @@ export function WorkList() {
   return (
     <section id="work" className="px-7 pt-6 pb-12 scroll-mt-16 max-w-[1100px] mx-auto">
       <div className="flex justify-between items-baseline mb-2 border-b border-border-1 pb-3">
-        <Eyebrow>THE AGENTS · ONE PAGE EACH</Eyebrow>
+        <Eyebrow>THE PARTS · ONE PAGE EACH</Eyebrow>
         <span className="text-fg-3 font-mono text-[11px]">
           {String(PROJECTS.length).padStart(2, "0")} projects
         </span>

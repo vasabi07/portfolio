@@ -3,6 +3,7 @@ import type { BoxKind, SvgDiagram } from "@/lib/types";
 // Colours per role, on the site's dark palette.
 const KIND: Record<BoxKind, { fill: string; stroke: string; dash?: string; label: string }> = {
   user: { fill: "rgba(96,165,250,0.08)", stroke: "#60a5fa", label: "student / browser" },
+  web: { fill: "rgba(232,121,249,0.08)", stroke: "#e879f9", label: "Next.js app (Vercel)" },
   core: { fill: "rgba(124,92,255,0.11)", stroke: "#7c5cff", label: "our services and agents" },
   code: { fill: "rgba(94,234,212,0.07)", stroke: "#5eead4", label: "rules enforced in code" },
   ext: { fill: "rgba(251,191,36,0.07)", stroke: "#fbbf24", label: "models and outside APIs" },
