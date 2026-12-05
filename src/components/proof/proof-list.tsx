@@ -100,7 +100,7 @@ export function ProofList({ shots }: { shots: Shot[] }) {
               <Placeholder shot={s} />
             )}
             {s.source && (
-              <p className="mt-3 font-mono text-[10.5px] leading-[1.55] text-fg-3">source: {s.source}</p>
+              <p className="mt-3 font-mono text-[10.5px] leading-[1.55] text-fg-3 [overflow-wrap:anywhere]">source: {s.source}</p>
             )}
           </figure>
         );
