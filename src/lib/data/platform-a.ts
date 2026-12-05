@@ -316,7 +316,7 @@ export const PLATFORM_A: Project[] = [
       {
         eyebrow: "APR 2026",
         title: "A real beta found what scripts missed",
-        body: "Lawyers in the beta were not being probed on most questions. A three-layer fix (prompt, a hard guard in code, recital detection) was verified by replaying the real beta transcripts.",
+        body: "About ten lawyers beta tested the CLAT voice exam. In the 2 April session, 8 of 10 questions got no follow-up. A three-layer fix (prompt, a hard guard in code, recital detection) was verified by replaying the real beta transcripts: 10 of 10 probed.",
       },
       {
         eyebrow: "DEC 2026",
