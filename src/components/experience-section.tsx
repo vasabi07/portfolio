@@ -1,7 +1,7 @@
 import { Eyebrow } from "./eyebrow";
 
-// Facts as given. TODO(experience): the exact job title and the start month
-// are still missing; they are shown as marked blanks until confirmed.
+// Facts as given. TODO(experience): the start month is still missing; it is
+// shown as a marked blank until confirmed.
 const ENTRIES: {
   place: string;
   role?: string;
@@ -11,8 +11,9 @@ const ENTRIES: {
 }[] = [
   {
     place: "Cognizant",
+    role: "Associate (joined as Programmer Analyst Trainee)",
     dates: "to July 2024",
-    missing: "TODO: job title and start month",
+    missing: "TODO: start month",
     lines: [
       "Built internal dashboards for managers on a Prudential project (insurance): create, read, update and delete web apps with React, Node.js and MongoDB.",
       "The first six months were full-stack training. I also taught myself Next.js during this time.",
