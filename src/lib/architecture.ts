@@ -166,10 +166,10 @@ export const SYSTEM_MAP: SvgDiagram = {
     { d: "M595 444 V462" },
     { d: "M830 444 V452 H660 V462" },
     { d: "M600 562 V584", arrow: false },
-    { d: "M120 584 H585", arrow: false },
+    { d: "M120 584 H600", arrow: false },
     { d: "M120 584 V604" },
     { d: "M350 584 V604" },
     { d: "M585 584 V604" },
-    { d: "M835 606 V566", label: "stories to Neo4j, cards to R2", lx: 828, ly: 588, anchor: "end" },
+    { d: "M835 606 V562", label: "stories to Neo4j, cards to R2", lx: 828, ly: 588, anchor: "end" },
   ],
 };
