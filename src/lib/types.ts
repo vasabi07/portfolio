@@ -116,6 +116,8 @@ export interface SvgBox {
   kind?: BoxKind;
   pill?: boolean;
   center?: boolean;
+  // Makes the whole box a link (used by the system map on the home page).
+  href?: string;
 }
 
 export interface SvgGroup {

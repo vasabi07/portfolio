@@ -1,4 +1,4 @@
-import type { Flow } from "./types";
+import type { Flow, SvgDiagram } from "./types";
 
 export const ARCH_FLOW: Flow = {
   lanes: [
@@ -118,3 +118,56 @@ export const TRADEOFFS: string[] = [
   "gpt-4.1-mini, used by chat, retires on 14 January 2027. Each agent's model is one environment variable, and each has an eval to rerun on the replacement.",
   "Evals are small and graded by one reader. Every page gives the sample size, and the ranges where they matter.",
 ];
+
+// The system map on the home page, in the same hand-placed SVG style as the
+// per-agent diagrams. Every agent box links to its page.
+export const SYSTEM_MAP: SvgDiagram = {
+  title: "VOXAM: every agent, where it runs and what it talks to",
+  caption:
+    "Tap an agent to open its page. Voice agents run inside the API process; reports and ingestion run in their own worker containers; the daily GK pipeline still runs on my machine.",
+  height: 552,
+  groups: [
+    { x: 250, y: 14, w: 700, h: 388, label: "One DigitalOcean droplet, New York · Docker Compose · nginx + HTTPS (api.voxam.in)" },
+    { x: 262, y: 40, w: 448, h: 244, label: "FastAPI process" },
+    { x: 722, y: 40, w: 216, h: 244, label: "Celery workers" },
+  ],
+  boxes: [
+    {
+      x: 10, y: 40, w: 220, kind: "user", title: "Student's browser",
+      lines: ["voxam.in (Next.js, Vercel)", "exam room: mic, speaker,", "passage and question cards", "chat: answer streams (SSE)"],
+    },
+    { x: 10, y: 192, w: 220, kind: "ext", title: "LiveKit Cloud", lines: ["WebRTC room per session:", "audio both ways, a data", "channel for the cards; the", "voice agents join it"] },
+    { x: 10, y: 306, w: 220, kind: "ext", title: "Deepgram", lines: ["Flux: speech to text", "Aura-2: text to speech", "(Sarvam for Indian languages)"] },
+
+    { x: 274, y: 66, w: 205, h: 92, kind: "core", title: "Voice Exam Agent", href: "/work/exam", lines: ["CLAT passages or any", "uploaded document; code", "moves the exam"] },
+    { x: 493, y: 66, w: 205, h: 92, kind: "core", title: "Learn Agent", href: "/work/learn", lines: ["voice tutor over the", "student's notes; web", "search when they run out"] },
+    { x: 274, y: 176, w: 205, h: 92, kind: "core", title: "Document Chat Agent", href: "/work/chat", lines: ["search first, then the", "model; cites pages, says", "what is not covered"] },
+    { x: 493, y: 176, w: 205, h: 92, kind: "core", title: "Question-Paper Agents", href: "/work/papers", lines: ["model planner for practice,", "fixed blueprint for", "CLAT mocks"] },
+    { x: 734, y: 66, w: 192, h: 92, kind: "core", title: "Correction Agent", href: "/work/correction", lines: ["code scores, the model", "writes feedback;", "updates mastery"] },
+    { x: 734, y: 176, w: 192, h: 92, kind: "core", title: "Ingestion", href: "/work/ingestion", lines: ["vision OCR per page,", "sections, concepts,", "questions to the graph"] },
+
+    { x: 274, y: 304, w: 205, kind: "store", title: "Neo4j", lines: ["content graph, vectors,", "GK subgraph, mastery"] },
+    { x: 493, y: 304, w: 205, kind: "store", title: "Redis Stack", lines: ["checkpoints, paper cache,", "Celery broker, progress"] },
+    { x: 734, y: 304, w: 192, kind: "plain", title: "How it runs", href: "/work/deploy", lines: ["health checks, limits,", "restart policies"] },
+
+    { x: 10, y: 446, w: 220, kind: "store", title: "Postgres (Supabase)", lines: ["users, credits, sessions,", "reports, chat threads"] },
+    { x: 250, y: 446, w: 200, kind: "store", title: "R2 object storage", lines: ["uploads, figures,", "rendered GK cards"] },
+    { x: 470, y: 446, w: 230, kind: "ext", title: "Model APIs", lines: ["OpenAI, DeepInfra and", "others; one setting each"] },
+    { x: 720, y: 446, w: 230, kind: "core", title: "GK Scraper Pipeline", href: "/work/gk", lines: ["runs daily on my machine:", "news to notes and questions"] },
+  ],
+  edges: [
+    { d: "M230 84 H260", label: "HTTPS", lx: 235, ly: 76 },
+    { d: "M120 134 V190", label: "audio + cards", lx: 128, ly: 166 },
+    { d: "M230 232 H244 V106 H272" },
+    { d: "M230 345 H254 V136 H272", dashed: true },
+    { d: "M376 284 V302" },
+    { d: "M595 284 V302" },
+    { d: "M830 284 V292 H660 V302" },
+    { d: "M600 402 V424", arrow: false },
+    { d: "M120 424 H585", arrow: false },
+    { d: "M120 424 V444" },
+    { d: "M350 424 V444" },
+    { d: "M585 424 V444" },
+    { d: "M835 446 V406", label: "stories to Neo4j, cards to R2", lx: 828, ly: 428, anchor: "end" },
+  ],
+};

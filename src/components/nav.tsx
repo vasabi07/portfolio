@@ -5,9 +5,10 @@ import Link from "next/link";
 import { Wordmark } from "./wordmark";
 import { SITE } from "@/lib/site";
 
-const NAV_LINKS = [
+const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
+  { label: "system", href: "/#architecture" },
   { label: "work", href: "/#work" },
-  { label: "architecture", href: "/architecture" },
+  { label: "experience", href: "/#experience", wide: true },
   { label: "contact", href: "/#contact" },
 ];
 
@@ -15,20 +16,19 @@ export function Nav() {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
-    if (href === "/#work") return pathname === "/" || pathname.startsWith("/work");
-    if (href === "/#contact") return false;
-    return pathname.startsWith(href);
+    if (href === "/#work") return pathname.startsWith("/work");
+    return false;
   };
 
   return (
     <nav className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 md:px-7 border-b border-border-0 h-14 bg-bg-0/70 backdrop-blur-[12px]">
       <Wordmark />
-      <div className="flex gap-4 md:gap-[22px]">
+      <div className="flex gap-3 sm:gap-4 md:gap-[22px]">
         {NAV_LINKS.map((l) => (
           <Link
             key={l.label}
             href={l.href}
-            className={`text-[13px] font-mono no-underline pb-0.5 border-b transition-colors duration-[120ms] ${
+            className={`${l.wide ? "hidden sm:inline " : ""}text-[12px] sm:text-[13px] font-mono no-underline pb-0.5 border-b transition-colors duration-[120ms] ${
               isActive(l.href)
                 ? "text-fg-0 border-accent"
                 : "text-fg-2 border-transparent hover:text-fg-0"

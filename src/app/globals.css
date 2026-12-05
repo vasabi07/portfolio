@@ -121,3 +121,8 @@ body {
   background: var(--color-border-1);
   border-radius: 3px;
 }
+
+/* Linked boxes in the SVG diagrams (the system map on the home page). */
+.svg-link rect { transition: stroke-width 120ms, filter 120ms; }
+.svg-link:hover rect, .svg-link:focus-visible rect { stroke-width: 2.6; filter: brightness(1.5); }
+.svg-link { cursor: pointer; outline: none; }

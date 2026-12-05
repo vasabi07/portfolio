@@ -111,8 +111,8 @@ export function SvgDiagramView({ diagram, id }: { diagram: SvgDiagram; id: strin
             const anchor = b.center ? "middle" : "start";
             const titleY = b.pill ? b.y + h / 2 + 4.5 : b.y + 21;
             const firstLine = b.title ? b.y + 39 : b.y + 21;
-            return (
-              <g key={`b${i}`}>
+            const body = (
+              <>
                 <rect
                   x={b.x}
                   y={b.y}
@@ -134,6 +134,7 @@ export function SvgDiagramView({ diagram, id }: { diagram: SvgDiagram; id: strin
                     fill="#f5f5f7"
                   >
                     {b.title}
+                    {b.href && <tspan fill="#9478ff">{" →"}</tspan>}
                   </text>
                 )}
                 {lines.map((t, li) => (
@@ -148,7 +149,14 @@ export function SvgDiagramView({ diagram, id }: { diagram: SvgDiagram; id: strin
                     {t}
                   </text>
                 ))}
-              </g>
+              </>
+            );
+            return b.href ? (
+              <a key={`b${i}`} href={b.href} className="svg-link" aria-label={b.title}>
+                {body}
+              </a>
+            ) : (
+              <g key={`b${i}`}>{body}</g>
             );
           })}
 

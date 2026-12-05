@@ -4,13 +4,14 @@ import { contactLinks } from "@/lib/site";
 export function CurrentlyStrip() {
   const links = contactLinks();
   return (
-    <section id="contact" className="max-w-[1100px] mx-auto px-7 pb-20">
+    <section id="contact" className="max-w-[1100px] mx-auto px-7 pb-20 scroll-mt-16">
       <div className="bg-bg-1 border border-border-0 rounded-[6px] p-5 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <Eyebrow>CURRENTLY</Eyebrow>
           <p className="mt-2 text-fg-1 font-mono text-[13px] leading-[1.55]">
-            VOXAM runs in production at api.voxam.in. Recording demos and adding
-            screenshots to each page.
+            VOXAM is deployed at api.voxam.in; the backend is paused to save
+            cost and turned on for recruiters on request. Code is available on
+            request.
           </p>
         </div>
         <div>
