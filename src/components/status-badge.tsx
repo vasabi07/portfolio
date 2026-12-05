@@ -1,7 +1,7 @@
 import type { Status } from "@/lib/types";
 
 const STYLES: Record<Status, string> = {
-  beta: "text-ok border-ok/40",
+  live: "",
   prototype: "text-info border-info/40",
   paused: "text-warn border-warn/40",
   experiment: "text-magenta border-magenta/40",
@@ -9,6 +9,7 @@ const STYLES: Record<Status, string> = {
 };
 
 export function StatusBadge({ status }: { status: Status }) {
+  if (status === "live") return null;
   return (
     <span
       className={`inline-block font-mono text-[11px] px-2 py-[2px] rounded-sm border whitespace-nowrap ${STYLES[status]}`}

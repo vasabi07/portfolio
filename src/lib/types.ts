@@ -1,4 +1,5 @@
-export type Status = "beta" | "prototype" | "paused" | "experiment" | "internal";
+// "live" parts of VOXAM show no badge; the status line says what runs.
+export type Status = "live" | "prototype" | "paused" | "experiment" | "internal";
 export type GroupId = "platform" | "production" | "telephony" | "method";
 
 export interface FlowNode {

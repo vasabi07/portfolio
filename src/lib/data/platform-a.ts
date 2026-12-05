@@ -17,7 +17,7 @@ export const PLATFORM_A: Project[] = [
       "An AI oral examiner. It asks, listens, probes the reasoning behind an answer, and never gives the answer away.",
     summary:
       "A student takes a spoken exam in the browser. The examiner reads each question, listens to the answer, and asks a follow-up when the reasoning is thin. Code decides when to move on, how many follow-ups a question gets and what appears on screen; the model only writes the words. Passages, options and figures show on screen while the voice carries the conversation. After the exam a separate agent writes the report.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Running on the production server since 4 December 2026. The rebuilt examiner context on gpt-6-luna is built and measured; its decision record is awaiting review.",
     tags: ["LiveKit", "Deepgram", "LangGraph"],
@@ -336,7 +336,7 @@ export const PLATFORM_A: Project[] = [
       "Chat over a student's own documents: hybrid search in a knowledge graph, cited answers, and memory across chats.",
     summary:
       "A LangGraph agent answers questions about the student's uploaded documents. For a content question, code runs the search before the model is called, so most answers need one model call. Search combines vector and keyword results with reciprocal rank fusion inside the student's own blocks, then hands the model whole sections with page numbers for citations. Answers stream to the browser; memory, saving and credits happen after the answer is out.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Running on the production server. gpt-4.1-mini stays the model through the demo; the offline eval is the test for its replacement.",
     tags: ["hybrid search", "Neo4j", "LangGraph"],
@@ -643,7 +643,7 @@ export const PLATFORM_A: Project[] = [
       "PDF in, knowledge graph out: every page read by a vision model, then sections, figures, concepts and questions in Neo4j.",
     summary:
       "The browser uploads straight to object storage through a presigned URL. A Celery worker renders every page and sends it to a vision model (Qwen3-VL-30B), 16 pages at a time, which returns Markdown with headings, LaTeX and figure boxes. The worker rebuilds chapters and sections, crops figures, writes a short context line for each block, embeds it, extracts concepts, generates questions tagged to those concepts, and writes it all to Neo4j. Status lives in Postgres: READY or FAILED, and pages are charged only on success.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Running on the production server; a real PDF went from upload to READY in 60 seconds there.",
     tags: ["vision OCR", "Celery", "Neo4j"],

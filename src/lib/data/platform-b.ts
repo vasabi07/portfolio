@@ -13,7 +13,7 @@ export const PLATFORM_B: Project[] = [
       "Writes the exam report. Code computes every number; the model grades reasoning and writes feedback; failure is loud.",
     summary:
       "When an exam ends, a Celery worker loads the question paper and the session: structured answers from a text mock, or the whole transcript from a voice exam. Multiple-choice answers on a mock are scored in code with CLAT's negative marking. For voice, the model grades each answer from the transcript, because the reasoning matters, and then every total and breakdown is recomputed in code. The report is saved to Postgres and the student's mastery graph in Neo4j is updated.",
-    status: "beta",
+    status: "live",
     statusNote:
       "A full exam on the production server produced its report end to end on 4 December 2026 (479 s).",
     tags: ["evaluation", "Celery", "mastery graph"],
@@ -229,7 +229,7 @@ export const PLATFORM_B: Project[] = [
       "A voice tutor over the student's notes. It falls back to web search, and says so first.",
     summary:
       "A conversational flow (greeting, pick a document, pick a topic, teach) with a model router for content and web search when the notes do not cover a question. It announces the search before running it, then saves a summary of what the student struggled with. It started as a second prompt inside the exam agent and is now its own graph.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Not part of the demo path. Session summaries are saved; feeding them into a student-memory model is still a proposal.",
     tags: ["voice", "LangGraph", "tutoring"],
@@ -343,7 +343,7 @@ export const PLATFORM_B: Project[] = [
       "Two generators on purpose: a model planner for adaptive practice, a deterministic blueprint for mock exams.",
     summary:
       "The workspace and voice generator lets a model rank and pick questions from the graph, then enforces in code that 40% of the paper targets the student's weak concepts. The CLAT mock generator builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Both generators run. Neither has an eval yet; the known gaps are written down below.",
     tags: ["selection", "mastery-aware", "deterministic"],
@@ -466,7 +466,7 @@ export const PLATFORM_B: Project[] = [
       "Daily current-affairs content: curate, read the real article, write questions, fact-check with a second model, store.",
     summary:
       "A scheduled pipeline pulls stories from news feeds, and a model curates them across categories. A headless-browser crawler fetches each article and extracts the body text; stories that cannot be read are skipped and backups take their place. A writer model turns each story into notes and questions, a different judge model fact-checks them against the source text, and near-duplicates are dropped before the stories land in their own Neo4j subgraph and are rendered as image cards.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Runs locally on a daily schedule. Not on the production server yet (no scheduler there), and the judge model is still being chosen.",
     tags: ["LangGraph", "automation", "guardrails"],

@@ -16,7 +16,7 @@ export const PRODUCTION: Project[] = [
       "One DigitalOcean server running the whole backend in Docker Compose, with the graph database moved next to the API and HTTPS in front.",
     summary:
       "Everything that is ours runs on one DigitalOcean droplet in New York: the API with the voice agent, two background workers, Redis and Neo4j, behind nginx with a Let's Encrypt certificate at api.voxam.in. Data that matters to customers (accounts, payments, exam sessions, reports) stays in managed Postgres; everything on the box is either rebuildable or backed up. Each service has a pinned image, a restart policy, a health check and a memory limit, so any one of them can crash and come back without taking the others down.",
-    status: "beta",
+    status: "live",
     statusNote:
       "Live at api.voxam.in since 4 December 2026. Nightly backups to R2, a tested restore, an outside uptime check and the runbook are the next steps.",
     tags: ["Docker Compose", "nginx", "DigitalOcean"],
