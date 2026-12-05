@@ -6,8 +6,8 @@ export const SITE = {
   role: "AI Engineer",
   location: "Chennai",
   github: "", // not linked yet: code is available on request
-  email: "", // add before launch
-  linkedin: "", // add before launch
+  email: "vasanthan.prof@gmail.com",
+  linkedin: "https://www.linkedin.com/in/vasanthan-arutselvan",
   upwork: "", // add before launch
 } as const;
 
