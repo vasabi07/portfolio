@@ -1,19 +1,16 @@
 import { Eyebrow } from "./eyebrow";
 
-// Facts as given. TODO(experience): the start month is still missing; it is
-// shown as a marked blank until confirmed.
+// Facts as given.
 const ENTRIES: {
   place: string;
   role?: string;
   dates: string;
-  missing?: string;
   lines: string[];
 }[] = [
   {
     place: "Cognizant",
     role: "Associate (joined as Programmer Analyst Trainee)",
-    dates: "to July 2024",
-    missing: "TODO: start month",
+    dates: "February 2022 to July 2024",
     lines: [
       "Built internal dashboards for managers on a Prudential project (insurance): create, read, update and delete web apps with React, Node.js and MongoDB.",
       "The first six months were full-stack training. I also taught myself Next.js during this time.",
@@ -43,7 +40,6 @@ export function ExperienceSection() {
             <div className="font-mono text-[15px] font-medium text-fg-0">{e.place}</div>
             {e.role && <div className="mt-0.5 font-mono text-[12px] text-fg-1">{e.role}</div>}
             <div className="mt-0.5 font-mono text-[11px] text-fg-3">{e.dates}</div>
-            {e.missing && <div className="mt-1 font-mono text-[11px] text-warn">{e.missing}</div>}
           </div>
           <div className="flex flex-col gap-1.5 font-mono text-[13px] leading-[1.6] text-fg-1">
             {e.lines.map((l) => (
