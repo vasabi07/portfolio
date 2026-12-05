@@ -169,9 +169,16 @@ export const PLATFORM_B: Project[] = [
     ],
     shots: [
       {
-        file: "/shots/correction/report.png",
+        file: "/shots/correction/report.jpg",
         title: "A report after a voice exam",
-        caption: "Per-question scores and feedback: a right option scored 50% because the explanation and the follow-up missed the point, with the key points covered and missed.",
+        caption: "Workspace exam on \"short story.pdf\", 4 December 2026: 83%, grade A overall. Question 2 opened to show what the grader read and decided.",
+        notes: [
+          { x: 90, y: 38.4, head: "50% for a right option", text: "The option was right, but the explanation covered only the personal side, so the score weighs the reasoning as well as the letter." },
+          { x: 90, y: 52.7, head: "The follow-up counts", text: "The grader reads the whole spoken exchange from the exam's LangGraph checkpoint, including the examiner's follow-up about the community and the student not taking it up." },
+          { x: 52, y: 73, head: "Key points covered and missed", text: "Each question carries key points from the paper; the report splits them by what the spoken answer actually covered." },
+          { x: 87, y: 85.7, head: "One next step per question", text: "Plus five study steps for the whole exam higher up the page, and a short version of the report by email." },
+        ],
+        source: "Captured on voxam.in (production), 5 Dec 2026. This report was written on 4 Dec by the correction model of the time (Kimi K2.6 on DeepInfra, about 8 minutes); reports now come from gpt-6.2-sol in under a minute (ADR 0036).",
       },
       {
         file: "/shots/correction/passage-breakdown.png",
@@ -418,7 +425,13 @@ export const PLATFORM_B: Project[] = [
       {
         file: "/shots/papers/create-exam.png",
         title: "Creating a practice paper",
-        caption: "The create-exam wizard on a student's own document.",
+        caption: "The create-exam wizard on voxam.in: a spoken exam made from a student's own document.",
+        notes: [
+          { x: 50, y: 37, head: "Three steps", text: "Document, then mode and length, then the questions." },
+          { x: 50, y: 47, head: "Exam or learn", text: "Exam is timed, with no hints and strict marking. Learn allows hints and the examiner guides the student." },
+          { x: 74, y: 66.3, head: "Length set for speech", text: "Minutes and question count, with the advice to allow about 3 minutes a question, because answers are spoken and may get follow-ups." },
+        ],
+        source: "captured on voxam.in (production).",
       },
     ],
     lessons: [
@@ -591,12 +604,20 @@ export const PLATFORM_B: Project[] = [
       {
         file: "/shots/gk/daily-page.png",
         title: "Daily GK page",
-        caption: "The day's stories in the CLAT app.",
+        caption: "The Daily GK page in the CLAT app: one story from the 24 November 2026 run.",
+        notes: [
+          { x: 16.5, y: 7, head: "One day, 11 stories", text: "Stories are grouped by the date of the run; the bar under it steps through them." },
+          { x: 78.5, y: 53.5, head: "Key facts", text: "Written from the fetched article text by the writer model." },
+          { x: 78.5, y: 79.8, head: "Why it matters for CLAT", text: "Ties the story to the constitutional articles and Acts a student would be examined on." },
+        ],
+        source: "captured on voxam.in.",
       },
       {
         file: "/shots/gk/card.png",
         title: "A rendered card",
-        caption: "An image card produced by the Remotion renderer.",
+        caption: "An image card from the Remotion renderer for the same story, rendered with a shortened list of three facts.",
+        width: 560,
+        source: "rendered by the VOXAM Remotion renderer.",
       },
     ],
     lessons: [

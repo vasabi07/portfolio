@@ -571,19 +571,39 @@ export const PLATFORM_A: Project[] = [
     ],
     shots: [
       {
-        file: "/shots/chat/answer-with-sources.png",
+        file: "/shots/chat/answer-with-sources.jpg",
         title: "A cited answer",
-        caption: "An answer with page chips; clicking one opens that page of the PDF beside the chat.",
+        caption: "Question: \"What is drift velocity, and how is it related to the current in a conductor?\"",
+        notes: [
+          { x: 90, y: 14.7, head: "Search runs before the model", text: "Hybrid search on this document (vector and keyword, merged with RRF): 2.31 s, 2 whole sections, about 15,000 characters. gpt-4.1-mini writes the answer from those sections only." },
+          { x: 85, y: 36.9, head: "Equations as math", text: "The model writes LaTeX; the chat renders it with KaTeX." },
+          { x: 44, y: 40.9, head: "Section 3.5, Drift of electrons", text: "Where the answer comes from. The PDF beside the chat turned to page 5 when the chip was clicked." },
+          { x: 58.5, y: 81.8, head: "Page chip", text: "Built from the sources the search returned (p.5-8). Clicking it opens that page in the viewer." },
+        ],
+        source: "Captured on voxam.in (production), 5 Dec 2026, document: NCERT Physics chapter 3, Current Electricity. Timings and context sizes from the API log for this conversation.",
       },
       {
-        file: "/shots/chat/comparison.png",
+        file: "/shots/chat/comparison.jpg",
         title: "A comparison question",
-        caption: "The concept search tool pulling sections that teach the same concept.",
+        caption: "Question: \"Compare Kirchhoff's junction rule with the loop rule. What does each one conserve?\"",
+        notes: [
+          { x: 95, y: 23.5, head: "Routed to concept-aware search", text: "A comparison needs every section that teaches the concepts, not just the closest passage, so this turn used search_documents_concept instead of plain search." },
+          { x: 88.5, y: 27.6, head: "2 sections, 0.57 s", text: "The concept search returned 2 whole sections, about 13,000 characters, from two different parts of the chapter." },
+          { x: 26, y: 52, head: "Section 3.12, Kirchhoff's rules", text: "The first source, opened from its chip: page 17." },
+          { x: 66, y: 81.8, head: "Two page ranges", text: "p.17-20 and p.24-26: both came back from one concept search, so the answer draws on both." },
+        ],
+        source: "Captured on voxam.in (production), 5 Dec 2026, document: NCERT Physics chapter 3, Current Electricity. Timings and context sizes from the API log for this conversation.",
       },
       {
-        file: "/shots/chat/not-covered.png",
+        file: "/shots/chat/not-covered.jpg",
         title: "A question the document does not cover",
-        caption: "The agent saying so in the first sentence.",
+        caption: "Question: \"How does nuclear fission release energy in a reactor?\" asked in a chat scoped to the current-electricity chapter.",
+        notes: [
+          { x: 61, y: 29.7, head: "Outside the document", text: "Nuclear fission is not in this chapter." },
+          { x: 62.5, y: 34.8, head: "Says so in the first sentence", text: "The search still ran (0.22 s) and returned 3 blocks from the chapter. The model judged that they do not answer the question and said so first, as the grounding rule in the prompt requires." },
+          { x: 93, y: 82, head: "Marked as general knowledge", text: "No page chips, and the answer ends with the line the prompt requires for anything that does not come from the student's documents." },
+        ],
+        source: "Captured on voxam.in (production), 5 Dec 2026, document: NCERT Physics chapter 3, Current Electricity. Timings and context sizes from the API log for this conversation.",
       },
       {
         live: "chat-latency",
@@ -838,9 +858,10 @@ export const PLATFORM_A: Project[] = [
         caption: "A PDF moving from PENDING to READY in the documents page.",
       },
       {
-        file: "/shots/ingestion/ocr-markdown.png",
-        title: "Vision OCR output",
-        caption: "A physics page with headings and LaTeX as returned by the model.",
+        live: "ingestion-ocr",
+        title: "A physics page, and what the model returned for it",
+        caption: "NCERT Class XII Physics, chapter 3, page 5. The vision model (Qwen3-VL-30B) reads the rendered page and returns markdown; this is the text as stored.",
+        source: "ContentBlock.text_content in production Neo4j (document ncert_xii_physics_current_electricity, ingested 2 December 2026), first part of the block. Page image captured from the chat's PDF viewer on voxam.in.",
       },
       {
         live: "ingestion-graph",

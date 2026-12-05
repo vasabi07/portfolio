@@ -16,7 +16,7 @@ function shotExists(file: string): boolean {
 // explanations as a numbered list below, so it reads at phone width.
 function Capture({ shot }: { shot: Shot & { file: string } }) {
   return (
-    <div>
+    <div style={{ maxWidth: shot.width ?? 920 }}>
       <a
         href={shot.file}
         target="_blank"
@@ -35,13 +35,13 @@ function Capture({ shot }: { shot: Shot & { file: string } }) {
           <span
             key={i}
             aria-hidden
-            className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-6 h-6 md:w-7 md:h-7 rounded-full bg-accent text-white font-mono text-[12px] md:text-[13px] font-semibold ring-2 ring-bg-0 shadow-[0_0_0_4px_rgba(124,92,255,0.25)]"
+            className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-[18px] h-[18px] md:w-7 md:h-7 rounded-full bg-accent text-white font-mono text-[10px] md:text-[13px] font-semibold ring-1 md:ring-2 ring-white/80"
             style={{ left: `${n.x}%`, top: `${n.y}%` }}
           >
             {i + 1}
           </span>
         ))}
-        <span className="absolute right-2 bottom-2 rounded-sm bg-bg-0/80 px-2 py-1 font-mono text-[10px] text-fg-1 opacity-90 group-hover:opacity-100">
+        <span className="hidden sm:inline absolute right-2 bottom-2 rounded-sm bg-bg-0/80 px-2 py-1 font-mono text-[10px] text-fg-1 opacity-90 group-hover:opacity-100">
           open full size &#8599;
         </span>
       </a>

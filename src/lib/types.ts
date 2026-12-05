@@ -114,6 +114,7 @@ export type LiveProof =
   | "deploy-compose"
   | "deploy-https"
   | "ingestion-graph"
+  | "ingestion-ocr"
   | "clat-graph";
 
 // One proof item: a capture (with optional numbered notes), a live component
@@ -124,6 +125,8 @@ export interface Shot {
   title: string;
   caption: string;
   notes?: ProofNote[];
+  // Widest the capture is drawn, in px.
+  width?: number;
   source?: string;
 }
 

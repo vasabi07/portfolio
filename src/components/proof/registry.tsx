@@ -4,6 +4,7 @@ import { ExamEval } from "./exam-eval";
 import { ExamProbe } from "./exam-probe";
 import { ExamTimeline } from "./exam-timeline";
 import { IngestionGraph } from "./ingestion-graph";
+import { IngestionOcr } from "./ingestion-ocr";
 import { LatencyBars, LatencyBeforeAfterTable } from "./latency";
 import { ComposePs, HttpsHealth } from "./terminal-proof";
 
@@ -17,4 +18,5 @@ export const LIVE: Partial<Record<LiveProof, ComponentType>> = {
   "deploy-compose": ComposePs,
   "deploy-https": HttpsHealth,
   "ingestion-graph": IngestionGraph,
+  "ingestion-ocr": IngestionOcr,
 };
