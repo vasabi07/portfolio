@@ -306,7 +306,7 @@ export const PRODUCTION: Project[] = [
       body: "Chat was 2 seconds slower on the server than on a laptop. The benchmark showed why (216 ms per round trip to Singapore, several per search) before anything moved, and the same 18 questions were rerun after.",
     },
     limits: [
-      "One box is one point of failure. Recovery is a new droplet, the runbook, and last night's dump from R2.",
+      "One box is one point of failure: losing it means a new server and a restore from the last dump taken by hand.",
       "Nightly backups, a tested restore and an outside uptime check are not done yet.",
       "Production mode is still inferred from the CORS setting; an explicit ENV=production switch is planned.",
       "The server's .env has 47 keys, more than the services need; trimming to least privilege is noted.",

@@ -64,7 +64,7 @@ export const PLATFORM_A: Project[] = [
     ],
     status: "live",
     statusNote:
-      "Running on the production server since 4 December 2026. The rebuilt examiner context on gpt-6-luna is built and measured; I still have to sign off its decision record.",
+      "Ran on the production server from 4 December 2026; the server is now paused to save cost. The rebuilt examiner context on gpt-6-luna is built and measured; I still have to sign off its decision record.",
     tags: ["LiveKit", "Deepgram", "LangGraph"],
     stack: [
       "LiveKit Cloud (WebRTC)",
@@ -436,7 +436,7 @@ export const PLATFORM_A: Project[] = [
     },
     status: "live",
     statusNote:
-      "Running on the production server. gpt-4.1-mini is the model today; the offline eval is the test for its replacement.",
+      "Ran on the production server, now paused to save cost. gpt-4.1-mini is the chat model; the offline eval is the test for its replacement.",
     tags: ["hybrid search", "Neo4j", "LangGraph"],
     stack: [
       "LangGraph",
@@ -807,7 +807,7 @@ export const PLATFORM_A: Project[] = [
     },
     status: "live",
     statusNote:
-      "Running on the production server; a real PDF went from upload to READY in 60 seconds there.",
+      "Ran on the production server, now paused to save cost; a real PDF went from upload to READY in 60 seconds there.",
     tags: ["vision OCR", "Celery", "Neo4j"],
     stack: [
       "Presigned uploads",
