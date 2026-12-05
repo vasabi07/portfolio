@@ -279,11 +279,11 @@ const CORRECTION: SvgDiagram = {
 // ── Question papers ─────────────────────────────────────────────────────
 const PAPERS: SvgDiagram = {
   title: "Two generators, side by side",
-  caption: "The practice paper lets a model choose, then code enforces the quota. The CLAT mock has no model at all.",
+  caption: "A practice paper picks from questions written when the document was ingested: a model chooses, then code enforces the quota. The CLAT mock has no model at all.",
   height: 276,
   boxes: [
     { x: 10, y: 40, w: 170, kind: "store", title: "Student mastery", lines: ["weak = attempted", "and scored low"] },
-    { x: 200, y: 40, w: 150, kind: "store", title: "Neo4j", lines: ["questions on", "the topic"] },
+    { x: 200, y: 40, w: 150, kind: "store", title: "Neo4j", lines: ["questions written at", "ingestion, per block"] },
     { x: 370, y: 40, w: 180, kind: "ext", title: "Model ranks", lines: ["structured output:", "question ids"] },
     { x: 570, y: 40, w: 190, kind: "code", title: "Quota enforcer", lines: ["40% on weak concepts,", "swaps in if short"] },
     { x: 780, y: 40, w: 170, kind: "core", title: "Group + store", lines: ["by passage; Redis", "and Postgres"] },

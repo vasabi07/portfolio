@@ -353,16 +353,26 @@ export const PLATFORM_B: Project[] = [
     eyebrow: "GENERATION · SELECTION",
     title: "Question-Paper Agents",
     blurb:
-      "Two generators on purpose: a model planner for adaptive practice, a deterministic blueprint for mock exams.",
+      "Two paths: practice papers picked from questions written at ingestion, and CLAT mocks built from a blueprint.",
     summary:
-      "The workspace and voice generator lets a model rank and pick questions from the graph, then enforces in code that 40% of the paper targets the student's weak concepts. The CLAT mock generator builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
+      "In the workspace, questions are written when the student's document is ingested, for each content block, and stored in Neo4j linked to that block. A paper is then picked from those: a model ranks them, and code enforces that 40% targets the student's weak concepts. The CLAT mock builds a full paper of about 120 questions from a fixed blueprint of sections, quotas and whole passages, with no model at all, reproducible from a seed.",
+    modes: [
+      {
+        name: "Workspace: from the student's own document",
+        body: "Questions are written during ingestion, per content block, and stored in Neo4j linked to their block. A paper is picked from them, leaning towards weak concepts (qp_agent.py).",
+      },
+      {
+        name: "CLAT mock: from a blueprint",
+        body: "Fixed sections and quotas, filled with whole passages from the curated bank, with no model call (mock_qp_agent.py).",
+      },
+    ],
     status: "live",
     statusNote:
       "Both generators run. Neither has an eval yet; the known gaps are written down below.",
     tags: ["selection", "mastery-aware", "deterministic"],
     stack: ["LangGraph", "Structured outputs", "Neo4j", "Redis", "Postgres"],
     facts: [
-      { label: "generators", value: "two: learn and mock" },
+      { label: "generators", value: "two: practice and mock" },
       { label: "weak-concept quota", value: "40%, enforced in code" },
       { label: "mock paper", value: "deterministic blueprint, seeded" },
     ],
@@ -393,6 +403,11 @@ export const PLATFORM_B: Project[] = [
       caption: "// two generators, not one with a flag",
     },
     how: [
+      {
+        eyebrow: "INGESTION",
+        title: "Questions exist before any paper",
+        body: "When a document is ingested, each content block gets its own questions across Bloom levels, tagged with the concepts they test. A practice paper is a selection from those, not something written on demand.",
+      },
       {
         eyebrow: "PLANNER",
         title: "The model picks, code verifies",
@@ -430,15 +445,10 @@ export const PLATFORM_B: Project[] = [
       "Not measured: neither generator has an eval yet. The known gaps are listed below instead of a number.",
     shots: [
       {
-        live: "clat-graph",
-        title: "The curated CLAT knowledge graph the mock papers draw from",
-        caption: "Document, chapter, section, passage and concept, with hand-written prerequisite links. Legal Reasoning, one section opened out.",
-        source: "python/scripts/clat_legal_reasoning_batch1-9.json, the files the generator loads into Neo4j. Counts are of the curated files, not a query of the production graph.",
-      },
-      {
-        file: "/shots/papers/mock-paper.png",
-        title: "A generated CLAT mock",
-        caption: "Sections and whole passages in the text-exam runner.",
+        live: "ingestion-graph",
+        title: "Workspace: one uploaded chapter and the questions written from it",
+        caption: "A real upload, NCERT Science \"Control and Coordination\": chapter, sections, content block, concepts and the questions stored against the block.",
+        source: "queried from the production Neo4j, 5 December 2026.",
       },
       {
         file: "/shots/papers/create-exam.png",
@@ -450,6 +460,17 @@ export const PLATFORM_B: Project[] = [
           { x: 74, y: 66.3, head: "Length set for speech", text: "Minutes and question count, with the advice to allow about 3 minutes a question, because answers are spoken and may get follow-ups." },
         ],
         source: "captured on voxam.in (production).",
+      },
+      {
+        live: "clat-graph",
+        title: "CLAT: the curated knowledge graph the mock papers draw from",
+        caption: "Document, chapter, section, passage and concept, with hand-written prerequisite links. Legal Reasoning, one section opened out.",
+        source: "python/scripts/clat_legal_reasoning_batch1-9.json, the files the generator loads into Neo4j. Counts are of the curated files, not a query of the production graph.",
+      },
+      {
+        file: "/shots/papers/mock-paper.png",
+        title: "A generated CLAT mock",
+        caption: "Sections and whole passages in the text-exam runner.",
       },
     ],
     lessons: [
