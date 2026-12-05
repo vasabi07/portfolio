@@ -117,8 +117,8 @@ export type LiveProof =
   | "ingestion-ocr"
   | "clat-graph";
 
-// One proof item: a capture (with optional numbered notes), a live component
-// drawn from real data, or, until the file exists, a marked placeholder.
+// One proof item: a capture (with optional numbered notes) or a live component
+// drawn from real data.
 export interface Shot {
   file?: string;
   live?: LiveProof;

@@ -226,11 +226,6 @@ export const PRODUCTION: Project[] = [
         source: "live output from the production server, 5 December 2026.",
       },
       {
-        file: "/shots/deploy/crash-test.png",
-        title: "The crash test",
-        caption: "kill -9 on the worker, Docker restarting it, the API's health checks unbroken.",
-      },
-      {
         live: "deploy-https",
         title: "HTTPS health check",
         caption: "api.voxam.in/health answering over TLS 1.3 with a Let's Encrypt certificate.",

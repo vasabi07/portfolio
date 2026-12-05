@@ -284,11 +284,6 @@ export const PLATFORM_A: Project[] = [
     ],
     shots: [
       {
-        file: "/shots/exam/exam-room.png",
-        title: "Exam room during a CLAT question",
-        caption: "Passage on the left, question card and options, the examiner's subtitle.",
-      },
-      {
         live: "exam-probe",
         title: "A targeted follow-up in a transcript",
         caption: "A misconception answer and the examiner's follow-up that goes at the belief without correcting it.",
@@ -887,11 +882,6 @@ export const PLATFORM_A: Project[] = [
       },
     ],
     shots: [
-      {
-        file: "/shots/ingestion/upload-progress.png",
-        title: "Upload and progress",
-        caption: "A PDF moving from PENDING to READY in the documents page.",
-      },
       {
         live: "ingestion-ocr",
         title: "A physics page, and what the model returned for it",

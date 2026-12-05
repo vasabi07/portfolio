@@ -1,16 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import { Eyebrow } from "../eyebrow";
 import { LIVE } from "./registry";
 import type { Shot } from "@/lib/types";
-
-function shotExists(file: string): boolean {
-  try {
-    return fs.existsSync(path.join(process.cwd(), "public", file));
-  } catch {
-    return false;
-  }
-}
 
 // A capture with numbered markers placed over it (percent positions) and the
 // explanations as a numbered list below, so it reads at phone width.
@@ -64,24 +53,12 @@ function Capture({ shot }: { shot: Shot & { file: string } }) {
   );
 }
 
-function Placeholder({ shot }: { shot: Shot }) {
-  return (
-    <div className="rounded-[6px] border border-dashed border-warn/50 bg-warn/[0.03] p-4 flex flex-col gap-2">
-      <Eyebrow>SCREENSHOT · TO ADD</Eyebrow>
-      {shot.file && (
-        <div className="font-mono text-[10px] text-fg-3 break-all">add file: public{shot.file}</div>
-      )}
-    </div>
-  );
-}
-
 // Proof, full width, one item per row.
 export function ProofList({ shots }: { shots: Shot[] }) {
   return (
     <div className="flex flex-col gap-12">
       {shots.map((s, i) => {
         const Live = s.live ? LIVE[s.live] : undefined;
-        const present = !Live && s.file ? shotExists(s.file) : false;
         return (
           <figure key={i} className="m-0">
             <figcaption className="mb-3">
@@ -94,11 +71,9 @@ export function ProofList({ shots }: { shots: Shot[] }) {
             </figcaption>
             {Live ? (
               <Live />
-            ) : present && s.file ? (
+            ) : s.file ? (
               <Capture shot={{ ...s, file: s.file }} />
-            ) : (
-              <Placeholder shot={s} />
-            )}
+            ) : null}
             {s.source && (
               <p className="mt-3 font-mono text-[10.5px] leading-[1.55] text-fg-3 [overflow-wrap:anywhere]">source: {s.source}</p>
             )}

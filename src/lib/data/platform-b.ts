@@ -191,11 +191,6 @@ export const PLATFORM_B: Project[] = [
         ],
         source: "Captured on voxam.in (production), 5 Dec 2026. This report was written on 4 Dec by the correction model of the time (Kimi K2.6 on DeepInfra, about 8 minutes); reports moved to gpt-6.2-sol the next day (ADR 0036).",
       },
-      {
-        file: "/shots/correction/passage-breakdown.png",
-        title: "CLAT passage breakdown",
-        caption: "Per-passage and per-concept results on a CLAT report.",
-      },
     ],
     lessons: [
       {
@@ -318,13 +313,6 @@ export const PLATFORM_B: Project[] = [
     ],
     metricsNote:
       "Not measured. The learn agent has no eval yet and is not finished, so this page makes no performance claims.",
-    shots: [
-      {
-        file: "/shots/learn/session.png",
-        title: "A tutoring session",
-        caption: "The tutor teaching from a chosen topic, including the web-search heads-up.",
-      },
-    ],
     lessons: [
       {
         eyebrow: "NOV 2025 → JAN 2026",
@@ -466,11 +454,6 @@ export const PLATFORM_B: Project[] = [
         title: "CLAT: the curated knowledge graph the mock papers draw from",
         caption: "Document, chapter, section, passage and concept, with hand-written prerequisite links. Legal Reasoning, one section opened out.",
         source: "python/scripts/clat_legal_reasoning_batch1-9.json, the files the generator loads into Neo4j. Counts are of the curated files, not a query of the production graph.",
-      },
-      {
-        file: "/shots/papers/mock-paper.png",
-        title: "A generated CLAT mock",
-        caption: "Sections and whole passages in the text-exam runner.",
       },
     ],
     lessons: [
