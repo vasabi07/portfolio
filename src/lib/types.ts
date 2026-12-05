@@ -95,12 +95,36 @@ export interface Decision {
   status?: string;
 }
 
-// A proof screenshot. Drop the file at public{file} and it shows up;
-// until then the page shows a marked placeholder.
+// A numbered marker over a capture. x and y are percentages of the image
+// size, so the marker stays on its spot at any width.
+export interface ProofNote {
+  x: number;
+  y: number;
+  head: string;
+  text: string;
+}
+
+// Proof charts and tables drawn from data, by key (see components/proof/).
+export type LiveProof =
+  | "exam-timeline"
+  | "exam-eval"
+  | "exam-probe"
+  | "chat-latency"
+  | "deploy-latency"
+  | "deploy-compose"
+  | "deploy-https"
+  | "ingestion-graph"
+  | "clat-graph";
+
+// One proof item: a capture (with optional numbered notes), a live component
+// drawn from real data, or, until the file exists, a marked placeholder.
 export interface Shot {
-  file: string;
+  file?: string;
+  live?: LiveProof;
   title: string;
   caption: string;
+  notes?: ProofNote[];
+  source?: string;
 }
 
 // Hand-placed SVG diagrams (the style of the VOXAM study notes). Coordinates

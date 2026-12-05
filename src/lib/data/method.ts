@@ -98,9 +98,6 @@ export const METHOD: Project[] = [
         { type: "cmd", text: "python evaluate_proctor.py --base-url http://localhost:8000/v1" },
       ],
     },
-    demo: {
-      note: "Write-up pending: results from a re-run, with the base model next to the adapter.",
-    },
   },
 
   // ── 11 TEST & EVAL HARNESSES ──────────────────────────────────────────
@@ -198,8 +195,5 @@ export const METHOD: Project[] = [
         body: "Options tried, what was measured, what was picked and what it cost, with links to the code or run behind it.",
       },
     ],
-    demo: {
-      note: "Screen recording pending: one scripted session end to end with its report.",
-    },
   },
 ];

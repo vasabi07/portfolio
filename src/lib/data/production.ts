@@ -279,8 +279,5 @@ export const PRODUCTION: Project[] = [
       "Images are built on the server; a registry with commit-tagged images would make rollback one command.",
       "Container memory limits add up to more than the box has; they are ceilings, and a 90% memory alert is the backstop.",
     ],
-    demo: {
-      note: "Demo recording pending: a walk through the Compose file and the crash test.",
-    },
   },
 ];

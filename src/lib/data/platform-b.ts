@@ -212,9 +212,6 @@ export const PLATFORM_B: Project[] = [
       "It does not score the quality of the examiner's own follow-ups.",
       "Depends on a prepaid DeepInfra balance; when it ran out on 27 November, reports failed (as FAILED, not as fake reports).",
     ],
-    demo: {
-      note: "Demo recording pending: the results page after a finished exam.",
-    },
   },
 
   // ── 05 LEARN AGENT ────────────────────────────────────────────────────
@@ -326,9 +323,6 @@ export const PLATFORM_B: Project[] = [
         body: "A front-end audit found the document page's 'Learn Mode' button opened a page that needs a live session, so it showed an error on every click. Logged on the fix list.",
       },
     ],
-    demo: {
-      note: "Demo recording pending: a short tutoring session, including a web-search fallback.",
-    },
   },
 
   // ── 06 QUESTION-PAPER AGENTS ──────────────────────────────────────────
@@ -449,9 +443,6 @@ export const PLATFORM_B: Project[] = [
       "The mock blueprint totals 122 questions, not 120, and mocks do not yet exclude passages a student has already seen.",
       "No eval for either generator.",
     ],
-    demo: {
-      note: "Demo recording pending: generating a mock paper and a mastery-aware practice paper.",
-    },
   },
 
   // ── 07 GK SCRAPER ─────────────────────────────────────────────────────
@@ -633,9 +624,6 @@ export const PLATFORM_B: Project[] = [
     commands: {
       heading: "Entry point",
       lines: [{ type: "cmd", text: "cd python && uv run python agents/gk_scraper_agent.py" }],
-    },
-    demo: {
-      note: "Demo recording pending: one full scrape, stage by stage, then the Daily GK page and a card.",
     },
   },
 ];

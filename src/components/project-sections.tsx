@@ -1,7 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
 import { Eyebrow } from "./eyebrow";
-import type { Decision, MetricTable, Shot, Stat } from "@/lib/types";
+import type { Decision, MetricTable, Stat } from "@/lib/types";
 
 // Headline numbers. Each tile names its source so a reader can check it.
 export function StatGrid({ stats }: { stats: Stat[] }) {
@@ -120,51 +118,6 @@ export function DecisionList({ decisions }: { decisions: Decision[] }) {
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-function shotExists(file: string): boolean {
-  try {
-    return fs.existsSync(path.join(process.cwd(), "public", file));
-  } catch {
-    return false;
-  }
-}
-
-// Proof screenshots. A file present under public/ is shown; a missing one is a
-// clearly marked placeholder that says exactly which file to add.
-export function ShotGrid({ shots }: { shots: Shot[] }) {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {shots.map((s, i) => {
-        const present = shotExists(s.file);
-        return (
-          <figure key={i} className="m-0">
-            {present ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={s.file}
-                alt={s.title}
-                loading="lazy"
-                className="w-full rounded-[6px] border border-border-0 bg-bg-code"
-              />
-            ) : (
-              <div className="aspect-video rounded-[6px] border border-dashed border-warn/50 bg-warn/[0.03] p-4 flex flex-col justify-between">
-                <Eyebrow>SCREENSHOT · TO ADD</Eyebrow>
-                <div className="font-mono text-[13px] leading-[1.5] text-fg-1">{s.title}</div>
-                <div className="font-mono text-[10px] text-fg-3 break-all">
-                  add file: public{s.file}
-                </div>
-              </div>
-            )}
-            <figcaption className="mt-2 font-mono text-[12px] leading-[1.55] text-fg-2">
-              {present && <span className="text-fg-0">{s.title}. </span>}
-              {s.caption}
-            </figcaption>
-          </figure>
-        );
-      })}
     </div>
   );
 }

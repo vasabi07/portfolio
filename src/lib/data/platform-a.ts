@@ -320,7 +320,7 @@ export const PLATFORM_A: Project[] = [
       "gpt-4.1-mini retires on 14 January 2027; the examiner model is one environment variable, and this eval is the test to rerun on any replacement.",
     ],
     demo: {
-      note: "Demo recording pending: a full voice exam with probing, then the report.",
+      note: "Video pending: one full voice exam with follow-ups, then its report. Until then, the captures and the run timeline below are the proof.",
     },
   },
 
@@ -626,9 +626,6 @@ export const PLATFORM_A: Project[] = [
       "The eval corpus is small and labelled by its builder; one grader, one run per question.",
       "No stop button yet; a tab closed mid-answer probably loses that turn's save (read from code, untested).",
     ],
-    demo: {
-      note: "Demo recording pending: upload a PDF, then ask a factoid, a comparison and a question the document does not cover.",
-    },
   },
 
   // ── 03 INGESTION ──────────────────────────────────────────────────────
@@ -875,8 +872,5 @@ export const PLATFORM_A: Project[] = [
       "Re-ingesting a document leaves stale concepts, because concepts are keyed by a model-chosen name.",
       "Figures are cropped from model-supplied boxes, so some crops are clipped or include text.",
     ],
-    demo: {
-      note: "Demo recording pending: a PDF going from upload to a populated graph.",
-    },
   },
 ];

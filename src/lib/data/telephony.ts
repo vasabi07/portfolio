@@ -107,9 +107,6 @@ export const TELEPHONY: Project[] = [
         body: "Calls from a VM in India to a US-hosted model were slow, so the model decision was deferred until a re-test from a US-region server.",
       },
     ],
-    demo: {
-      note: "Demo recording pending: needs a fresh deployment, then one booked call.",
-    },
   },
 
   // ── 09 OUTBOUND COLD-CALL AGENT ───────────────────────────────────────
@@ -212,8 +209,5 @@ export const TELEPHONY: Project[] = [
         body: "The remaining step is one recorded test call end to end, ideally with the handoff, before this page claims more.",
       },
     ],
-    demo: {
-      note: "Demo recording pending: a test call with a human handoff.",
-    },
   },
 ];
