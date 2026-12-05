@@ -17,6 +17,40 @@ export const PLATFORM_A: Project[] = [
       "An AI oral examiner. It asks, listens, probes the reasoning behind an answer, and never gives the answer away.",
     summary:
       "A student takes a spoken exam in the browser. The examiner reads each question, listens to the answer, and asks a follow-up when the reasoning is thin. I kept the control in code: it decides when to move on, how many follow-ups a question gets and what appears on screen, and the model only writes the words. Passages, options and figures show on screen while the voice carries the conversation. After the exam a separate agent writes the report.",
+    brief: {
+      stats: [
+        {
+          value: "44% → 81%",
+          label: "good follow-up questions after rebuilding what the examiner reads (replayed turns, simulated students)",
+          source: "ADR 0034 · voice_exam_agent_eval_report §5c",
+        },
+        {
+          value: "4.5 s → 3.2 s",
+          label: "median wait from the student's last word to the examiner's voice, with a bot student",
+          source: "ADR 0025",
+        },
+        {
+          value: "$0.149",
+          label: "OpenAI cost for five full exams (127 student turns, 46 questions)",
+          source: "voice_exam_agent_eval_report §1",
+        },
+      ],
+      diagram: 1,
+      points: [
+        {
+          title: "Code runs the exam, the model writes the words",
+          body: "In February 2026, 14 of 27 turns failed: the model drove the exam and made up tool calls. Moving question order, follow-up caps and advancing into code removed the errors and cut average turn time from 3.85 s to 1.53 s.",
+        },
+        {
+          title: "Follow-ups had to be calibrated with people",
+          body: "In the 2 April beta, 8 of 10 questions got no follow-up. Once probing was enforced, follow-ups proved too hard for class 11 and 12 aspirants, so the cap went from up to four a question to at most two.",
+        },
+        {
+          title: "The eval found my own mistakes",
+          body: "Under a rubric written first, only 37% of follow-ups were targeted, mostly because of my own prompt templates. It also found 1,070 of 1,121 stored multiple-choice questions with option letters out of step with the answer key.",
+        },
+      ],
+    },
     modes: [
       {
         name: "CLAT exam",

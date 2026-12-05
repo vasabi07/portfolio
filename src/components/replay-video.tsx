@@ -36,9 +36,11 @@ export function ReplayVideo({ replay }: { replay: Replay }) {
         <h3 className="m-0 font-mono text-[15px] md:text-[16px] font-medium text-fg-0 leading-[1.4]">
           {replay.title}
         </h3>
-        <p className="mt-1 max-w-[760px] font-mono text-[12.5px] leading-[1.6] text-fg-2">
-          {replay.caption}
-        </p>
+        {replay.caption && (
+          <p className="mt-1 max-w-[760px] font-mono text-[12.5px] leading-[1.6] text-fg-2">
+            {replay.caption}
+          </p>
+        )}
       </figcaption>
       <video
         ref={ref}

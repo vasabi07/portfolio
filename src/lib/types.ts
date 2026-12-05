@@ -205,7 +205,17 @@ export interface Replay {
   caption: string;
 }
 
+// The short view of a long page: a few things worth talking about first, with
+// the rest folded below.
+export interface Brief {
+  stats: Stat[];
+  // Index of the one diagram shown up front.
+  diagram: number;
+  points: { title: string; body: string }[];
+}
+
 export interface Project {
+  brief?: Brief;
   id: string;
   num: string;
   mark: string;

@@ -11,6 +11,7 @@ import { Terminal } from "@/components/terminal";
 import { DecisionList, LimitsList, MetricTables, StatGrid } from "@/components/project-sections";
 import { ProofList } from "@/components/proof/proof-list";
 import { LoopView } from "@/components/loop";
+import { BriefView, Fold } from "@/components/brief-view";
 import { PROJECTS, getNeighbours, getProjectBySlug } from "@/lib/projects";
 import type { Point } from "@/lib/types";
 import type { Metadata } from "next";
@@ -57,6 +58,94 @@ export default async function ProjectPage({ params }: PageProps) {
   if (!d) notFound();
   const { prev, next } = getNeighbours(slug);
 
+  const numbers = (
+    <>
+        {d.stats && d.stats.length > 0 && <StatGrid stats={d.stats} />}
+        {d.metrics && d.metrics.length > 0 ? (
+          <div className="mt-10">
+            <h3 className="mb-1.5 font-mono text-[17px] font-medium text-fg-0">
+              {d.measured?.heading ?? "Before and after"}
+            </h3>
+            <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
+              Copied from the eval reports and decision records, with the sample size.
+              Highlighted rows are what runs today. Answers were graded by reading them,
+              with no model judge in the pipeline.
+            </p>
+            <MetricTables tables={d.metrics} />
+          </div>
+        ) : (
+          <div className={d.stats && d.stats.length > 0 ? "mt-6" : ""}>
+            <NumbersSlot measured={d.measured} note={d.metricsNote} />
+          </div>
+        )}
+    </>
+  );
+  const how = (
+    <>
+        <p className="max-w-[760px] font-mono text-[14px] leading-[1.7] text-fg-1">{d.summary}</p>
+
+        <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 border-t border-dashed border-border-1 border-b py-[18px] gap-y-4">
+          {d.facts.map((m, i) => (
+            <div
+              key={i}
+              className={i > 0 ? "sm:border-l sm:border-dashed sm:border-border-1 sm:pl-5" : ""}
+            >
+              <Eyebrow>{m.label}</Eyebrow>
+              <div className="mt-1.5 font-mono text-[14px] leading-[1.45] text-fg-0">{m.value}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6">
+          <Eyebrow>STACK</Eyebrow>
+          <div className="mt-2.5">
+            <StackList items={d.stack} />
+          </div>
+        </div>
+
+        {d.loop && (
+          <div className="mt-10">
+            <LoopView loop={d.loop} />
+          </div>
+        )}
+
+        <div className="mt-10">
+          {d.diagrams && d.diagrams.length > 0 ? (
+            <div className="flex flex-col gap-10">
+              {d.diagrams.map((dg, i) =>
+                i === d.brief?.diagram ? null : (
+                  <SvgDiagramView key={i} diagram={dg} id={`${d.id}-${i}`} />
+                ),
+              )}
+            </div>
+          ) : d.flow.lanes.length > 0 ? (
+            <FlowDiagram flow={d.flow} />
+          ) : null}
+        </div>
+
+        {d.callout && (
+          <div className="mt-10 border border-accent/30 bg-accent/[0.05] rounded-[6px] p-5">
+            <Eyebrow accent>{d.callout.title}</Eyebrow>
+            <p className="mt-2 font-mono text-[14px] leading-[1.65] text-fg-1">{d.callout.body}</p>
+          </div>
+        )}
+
+        {d.how.length > 0 && (
+          <div className="mt-10">
+            <PointGrid points={d.how} />
+          </div>
+        )}
+    </>
+  );
+  const limits = d.limits && d.limits.length > 0 && (
+        <div className="mt-12 border border-border-1 bg-bg-1 rounded-[6px] p-5">
+          <Eyebrow>WHAT IT CANNOT DO YET</Eyebrow>
+          <div className="mt-3">
+            <LimitsList items={d.limits} />
+          </div>
+        </div>
+      );
+
   return (
     <div className="px-7 pt-10 pb-20 max-w-[1100px] mx-auto">
       <Link
@@ -90,6 +179,43 @@ export default async function ProjectPage({ params }: PageProps) {
 
       {d.stub ? (
         <p className="mt-8 max-w-[760px] font-mono text-[14px] leading-[1.7] text-fg-1">{d.summary}</p>
+      ) : d.brief ? (
+        <>
+      {d.modes && (
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+          {d.modes.map((m) => (
+            <div key={m.name} className="border border-border-1 bg-bg-1 rounded-[6px] p-4">
+              <Eyebrow accent>{m.name}</Eyebrow>
+              <p className="mt-2 m-0 font-mono text-[13px] leading-[1.65] text-fg-1">{m.body}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+          <BriefView project={d} brief={d.brief} />
+          <div className="mt-14 border-t border-border-1">
+            {d.shots && d.shots.length > 0 && (
+              <Fold title="More proof" note="transcript, eval table, voice timeline">
+                <ProofList shots={d.shots} />
+              </Fold>
+            )}
+            <Fold title="All the numbers" note="before and after, with sample sizes">
+              {numbers}
+            </Fold>
+            <Fold title="How I built it" note="the flow, the other diagrams, the parts">
+              {how}
+            </Fold>
+            {d.decisions && (
+              <Fold title="Every decision" note={`${d.decisions.length} decision records`}>
+                <DecisionList decisions={d.decisions} />
+              </Fold>
+            )}
+            <Fold title="What broke, and the limits" note="every incident, and what it cannot do yet">
+              <PointGrid points={d.lessons} />
+              {limits}
+            </Fold>
+          </div>
+        </>
       ) : (
         <>
       {d.modes && (
@@ -124,79 +250,12 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <section className="mt-14">
         <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">The numbers</h2>
-        {d.stats && d.stats.length > 0 && <StatGrid stats={d.stats} />}
-        {d.metrics && d.metrics.length > 0 ? (
-          <div className="mt-10">
-            <h3 className="mb-1.5 font-mono text-[17px] font-medium text-fg-0">
-              {d.measured?.heading ?? "Before and after"}
-            </h3>
-            <p className="mb-6 max-w-[680px] font-mono text-[12px] leading-[1.6] text-fg-3">
-              Copied from the eval reports and decision records, with the sample size.
-              Highlighted rows are what runs today. Answers were graded by reading them,
-              with no model judge in the pipeline.
-            </p>
-            <MetricTables tables={d.metrics} />
-          </div>
-        ) : (
-          <div className={d.stats && d.stats.length > 0 ? "mt-6" : ""}>
-            <NumbersSlot measured={d.measured} note={d.metricsNote} />
-          </div>
-        )}
+        {numbers}
       </section>
 
       <section className="mt-14">
         <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">How I built it</h2>
-        <p className="max-w-[760px] font-mono text-[14px] leading-[1.7] text-fg-1">{d.summary}</p>
-
-        <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 border-t border-dashed border-border-1 border-b py-[18px] gap-y-4">
-          {d.facts.map((m, i) => (
-            <div
-              key={i}
-              className={i > 0 ? "sm:border-l sm:border-dashed sm:border-border-1 sm:pl-5" : ""}
-            >
-              <Eyebrow>{m.label}</Eyebrow>
-              <div className="mt-1.5 font-mono text-[14px] leading-[1.45] text-fg-0">{m.value}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6">
-          <Eyebrow>STACK</Eyebrow>
-          <div className="mt-2.5">
-            <StackList items={d.stack} />
-          </div>
-        </div>
-
-        {d.loop && (
-          <div className="mt-10">
-            <LoopView loop={d.loop} />
-          </div>
-        )}
-
-        <div className="mt-10">
-          {d.diagrams && d.diagrams.length > 0 ? (
-            <div className="flex flex-col gap-10">
-              {d.diagrams.map((dg, i) => (
-                <SvgDiagramView key={i} diagram={dg} id={`${d.id}-${i}`} />
-              ))}
-            </div>
-          ) : d.flow.lanes.length > 0 ? (
-            <FlowDiagram flow={d.flow} />
-          ) : null}
-        </div>
-
-        {d.callout && (
-          <div className="mt-10 border border-accent/30 bg-accent/[0.05] rounded-[6px] p-5">
-            <Eyebrow accent>{d.callout.title}</Eyebrow>
-            <p className="mt-2 font-mono text-[14px] leading-[1.65] text-fg-1">{d.callout.body}</p>
-          </div>
-        )}
-
-        {d.how.length > 0 && (
-          <div className="mt-10">
-            <PointGrid points={d.how} />
-          </div>
-        )}
+        {how}
       </section>
 
       {d.decisions && d.decisions.length > 0 && (
@@ -219,14 +278,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <PointGrid points={d.lessons} />
       </section>
 
-      {d.limits && d.limits.length > 0 && (
-        <div className="mt-12 border border-border-1 bg-bg-1 rounded-[6px] p-5">
-          <Eyebrow>WHAT IT CANNOT DO YET</Eyebrow>
-          <div className="mt-3">
-            <LimitsList items={d.limits} />
-          </div>
-        </div>
-      )}
+      {limits}
 
       {d.commands && (
         <div className="mt-12">
