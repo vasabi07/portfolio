@@ -8,6 +8,15 @@ const ENTRIES: {
   lines: string[];
 }[] = [
   {
+    place: "Building VOXAM",
+    dates: "August 2025 to now",
+    lines: [
+      "My most advanced production work so far: one person, built and run in production.",
+      "Agents for voice exams, document chat, report writing and question papers, plus document ingestion into a knowledge graph.",
+      "Backend on one DigitalOcean server with Docker Compose and HTTPS; Next.js front end on Vercel.",
+    ],
+  },
+  {
     place: "Cognizant",
     role: "Associate (joined as Programmer Analyst Trainee)",
     dates: "February 2022 to July 2024",

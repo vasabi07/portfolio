@@ -9,9 +9,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <ExperienceSection />
       <ArchitectureSection />
       <WorkList />
-      <ExperienceSection />
       <StackStrip />
       <CurrentlyStrip />
     </>

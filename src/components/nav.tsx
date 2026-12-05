@@ -6,9 +6,9 @@ import { Wordmark } from "./wordmark";
 import { SITE } from "@/lib/site";
 
 const NAV_LINKS: { label: string; href: string; wide?: boolean }[] = [
-  { label: "system", href: "/#architecture" },
+  { label: "experience", href: "/#experience" },
+  { label: "system", href: "/#architecture", wide: true },
   { label: "work", href: "/#work" },
-  { label: "experience", href: "/#experience", wide: true },
   { label: "contact", href: "/#contact" },
 ];
 
