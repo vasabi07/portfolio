@@ -245,9 +245,9 @@ export const PLATFORM_B: Project[] = [
       "A voice tutor over the student's notes. It falls back to web search, and says so first.",
     summary:
       "A conversational flow (greeting, pick a document, pick a topic, teach) with a model router for content and web search when the notes do not cover a question. It announces the search before running it, then saves a summary of what the student struggled with. I started it as a second prompt inside the exam agent; it is now its own graph.",
-    status: "live",
+    status: "in progress",
     statusNote:
-      "Not part of the demo path. Session summaries are saved; feeding them into a student-memory model is still a proposal.",
+      "Not finished. Session summaries are saved; feeding them into the student memory is not built yet.",
     tags: ["voice", "LangGraph", "tutoring"],
     stack: [
       "LiveKit",
@@ -317,7 +317,7 @@ export const PLATFORM_B: Project[] = [
       },
     ],
     metricsNote:
-      "Not measured. The learn agent has no eval yet and is not on the demo path, so this page makes no performance claims.",
+      "Not measured. The learn agent has no eval yet and is not finished, so this page makes no performance claims.",
     shots: [
       {
         file: "/shots/learn/session.png",

@@ -1,5 +1,5 @@
 // "live" parts of VOXAM show no badge; the status line says what runs.
-export type Status = "live" | "prototype" | "paused" | "experiment" | "internal";
+export type Status = "live" | "in progress" | "prototype" | "paused" | "experiment" | "internal";
 export type GroupId = "platform" | "production" | "telephony" | "method";
 
 export interface FlowNode {
@@ -227,6 +227,8 @@ export interface Project {
   callout?: { title: string; body: string };
   commands?: { heading: string; lines: TerminalLine[] };
   replays?: Replay[];
+  // Something not built enough for a full page: the summary and status only.
+  stub?: boolean;
   measured?: Measured;
   diagrams?: SvgDiagram[];
   stats?: Stat[];

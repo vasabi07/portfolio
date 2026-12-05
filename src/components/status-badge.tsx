@@ -2,6 +2,7 @@ import type { Status } from "@/lib/types";
 
 const STYLES: Record<Status, string> = {
   live: "",
+  "in progress": "text-warn border-warn/40",
   prototype: "text-info border-info/40",
   paused: "text-warn border-warn/40",
   experiment: "text-magenta border-magenta/40",

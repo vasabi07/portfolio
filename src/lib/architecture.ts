@@ -141,7 +141,7 @@ export const SYSTEM_MAP: SvgDiagram = {
     { x: 10, y: 466, w: 220, kind: "ext", title: "Deepgram", lines: ["Flux: speech to text", "Aura-2: text to speech", "(Sarvam for Indian languages)"] },
 
     { x: 274, y: 226, w: 205, h: 92, kind: "core", title: "Voice Exam Agent", href: "/work/exam", lines: ["CLAT passages or any", "uploaded document; code", "moves the exam"] },
-    { x: 493, y: 226, w: 205, h: 92, kind: "core", title: "Learn Agent", href: "/work/learn", lines: ["voice tutor over the", "student's notes; web", "search when they run out"] },
+    { x: 493, y: 226, w: 205, h: 92, kind: "core", title: "Learn Agent", href: "/work/learn", lines: ["in progress: a voice", "tutor over the student's", "notes"] },
     { x: 274, y: 336, w: 205, h: 92, kind: "core", title: "Document Chat Agent", href: "/work/chat", lines: ["search first, then the", "model; cites pages, says", "what is not covered"] },
     { x: 493, y: 336, w: 205, h: 92, kind: "core", title: "Question-Paper Agents", href: "/work/papers", lines: ["model planner for practice,", "fixed blueprint for", "CLAT mocks"] },
     { x: 734, y: 226, w: 192, h: 92, kind: "core", title: "Correction Agent", href: "/work/correction", lines: ["code scores, the model", "writes feedback;", "updates mastery"] },

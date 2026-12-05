@@ -88,6 +88,10 @@ export default async function ProjectPage({ params }: PageProps) {
         <span className="font-mono text-[12px] leading-[1.55] text-fg-2">{d.statusNote}</span>
       </div>
 
+      {d.stub ? (
+        <p className="mt-8 max-w-[760px] font-mono text-[14px] leading-[1.7] text-fg-1">{d.summary}</p>
+      ) : (
+        <>
       {d.modes && (
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
           {d.modes.map((m) => (
@@ -229,6 +233,8 @@ export default async function ProjectPage({ params }: PageProps) {
           <h2 className="mb-4 font-mono text-[22px] font-medium text-fg-0">{d.commands.heading}</h2>
           <Terminal lines={d.commands.lines} />
         </div>
+      )}
+        </>
       )}
 
       <nav
